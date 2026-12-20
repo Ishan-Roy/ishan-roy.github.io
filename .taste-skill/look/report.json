@@ -1,0 +1,508 @@
+{
+ "format": "taste-look/1",
+ "kind": "portfolio",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 8382,
+   "firstBytes": 400087,
+   "samples": 0,
+   "shape": {
+    "type": [
+     84,
+     600,
+     100,
+     -30
+    ],
+    "bands": [
+     72,
+     900,
+     1764,
+     5695,
+     6563,
+     7007,
+     7735,
+     8386
+    ],
+    "menu": [
+     [
+      4,
+      2,
+      3,
+      4
+     ],
+     [
+      74,
+      2,
+      2,
+      5
+     ],
+     [
+      78,
+      2,
+      3,
+      5
+     ],
+     [
+      82,
+      2,
+      3,
+      5
+     ],
+     [
+      87,
+      2,
+      8,
+      5
+     ]
+    ],
+    "heading": [
+     4,
+     24,
+     25,
+     9
+    ],
+    "media": [
+     4,
+     66,
+     91,
+     29
+    ],
+    "action": [
+     4,
+     46,
+     10,
+     5
+    ],
+    "rhythm": [
+     92,
+     96,
+     437,
+     97,
+     49,
+     81
+    ],
+    "tones": [
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     26,
+     28,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     29,
+     29,
+     30,
+     30,
+     28,
+     28,
+     28,
+     28,
+     28,
+     29
+    ],
+    "accent": null
+   },
+   "controls": 57,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 1355,
+   "image": "desktop.jpg",
+   "frames": [
+    0,
+    435,
+    871,
+    1306,
+    1741,
+    2177,
+    2612,
+    3048,
+    3483,
+    3918,
+    4354,
+    4789,
+    5224,
+    5660,
+    6095,
+    6531,
+    6966,
+    7401,
+    7837,
+    8382
+   ],
+   "elapsedMs": 5475
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 10710,
+   "firstBytes": 343060,
+   "samples": 0,
+   "shape": {
+    "type": [
+     44,
+     600,
+     100,
+     -30
+    ],
+    "bands": [
+     72,
+     1209,
+     2225,
+     7228,
+     8202,
+     8679,
+     9631,
+     10408
+    ],
+    "menu": [
+     [
+      4,
+      2,
+      9,
+      4
+     ],
+     [
+      57,
+      2,
+      8,
+      5
+     ],
+     [
+      69,
+      2,
+      10,
+      5
+     ],
+     [
+      83,
+      2,
+      13,
+      5
+     ]
+    ],
+    "heading": [
+     4,
+     16,
+     48,
+     5
+    ],
+    "media": [
+     4,
+     41,
+     92,
+     34
+    ],
+    "action": [
+     4,
+     80,
+     92,
+     6
+    ],
+    "rhythm": [
+     135,
+     120,
+     593,
+     115,
+     57,
+     113
+    ]
+   },
+   "controls": 49,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 1269,
+   "image": "phone.jpg",
+   "frames": [
+    0,
+    935,
+    1871,
+    2806,
+    3741,
+    4677,
+    5612,
+    6548,
+    7483,
+    8418,
+    9354,
+    10710
+   ],
+   "elapsedMs": 3452
+  },
+  {
+   "height": 768,
+   "width": 1024,
+   "reduced": false,
+   "scroll": 7752,
+   "firstBytes": 343060,
+   "samples": 0,
+   "shape": {
+    "type": [
+     67,
+     600,
+     100,
+     -30
+    ],
+    "menu": [
+     [
+      6,
+      2,
+      4,
+      5
+     ],
+     [
+      63,
+      2,
+      3,
+      6
+     ],
+     [
+      69,
+      2,
+      4,
+      6
+     ],
+     [
+      75,
+      2,
+      5,
+      6
+     ],
+     [
+      82,
+      2,
+      12,
+      6
+     ]
+    ],
+    "heading": [
+     6,
+     26,
+     28,
+     9
+    ],
+    "media": [
+     44,
+     13,
+     53,
+     57
+    ],
+    "action": [
+     6,
+     50,
+     14,
+     6
+    ],
+    "rhythm": [
+     91,
+     96,
+     440,
+     118,
+     63,
+     97
+    ]
+   },
+   "controls": 57,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 1239,
+   "image": "1024x768.jpg",
+   "elapsedMs": 1286
+  },
+  {
+   "height": 1024,
+   "width": 768,
+   "reduced": false,
+   "scroll": 10507,
+   "firstBytes": 343060,
+   "samples": 0,
+   "shape": {
+    "type": [
+     54,
+     600,
+     100,
+     -30
+    ],
+    "menu": [
+     [
+      3,
+      2,
+      5,
+      4
+     ],
+     [
+      57,
+      1,
+      4,
+      4
+     ],
+     [
+      64,
+      1,
+      5,
+      4
+     ],
+     [
+      72,
+      1,
+      6,
+      4
+     ],
+     [
+      82,
+      1,
+      15,
+      4
+     ]
+    ],
+    "heading": [
+     3,
+     13,
+     30,
+     5
+    ],
+    "media": [
+     23,
+     35,
+     54,
+     32
+    ],
+    "action": [
+     3,
+     71,
+     94,
+     5
+    ],
+    "rhythm": [
+     117,
+     103,
+     543,
+     91,
+     37,
+     86
+    ]
+   },
+   "controls": 50,
+   "findings": [
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#build > div:nth-of-type(1) > div:nth-of-type(2)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    }
+   ],
+   "counts": {
+    "triplet": 1
+   },
+   "inspectMs": 1219,
+   "image": "768x1024.jpg",
+   "elapsedMs": 1265
+  },
+  {
+   "height": 720,
+   "width": 320,
+   "reduced": true,
+   "scroll": 10541,
+   "firstBytes": 343060,
+   "samples": 0,
+   "shape": {
+    "type": [
+     44,
+     600,
+     100,
+     -30
+    ],
+    "menu": [
+     [
+      5,
+      2,
+      11,
+      5
+     ],
+     [
+      47,
+      2,
+      10,
+      6
+     ],
+     [
+      62,
+      2,
+      12,
+      6
+     ],
+     [
+      80,
+      2,
+      15,
+      6
+     ]
+    ],
+    "heading": [
+     5,
+     19,
+     58,
+     6
+    ],
+    "media": [
+     5,
+     48,
+     90,
+     32
+    ],
+    "action": [
+     5,
+     86,
+     90,
+     7
+    ],
+    "rhythm": [
+     150,
+     139,
+     695,
+     143,
+     71,
+     132
+    ]
+   },
+   "controls": 49,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 171,
+   "image": "320x720.jpg",
+   "reflow": [
+    {
+     "standard": 16,
+     "root": 16,
+     "extra": 0
+    },
+    {
+     "standard": 20,
+     "root": 20,
+     "extra": 0
+    },
+    {
+     "standard": 32,
+     "root": 32,
+     "extra": 0
+    }
+   ],
+   "elapsedMs": 377
+  }
+ ],
+ "readyMs": 2148,
+ "sampledMs": 14003,
+ "elapsedMs": 14313,
+ "page": "page.jpg",
+ "overview": "overview.jpg"
+}

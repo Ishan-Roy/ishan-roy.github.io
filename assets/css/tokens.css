@@ -1,0 +1,35 @@
+:root {
+  /* spacing: Hallmark scale, 4px base like the Astryx spacing scale */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem); --text-statement: clamp(1.125rem, 7.2vw, 7rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+
+  /* motion: Astryx entrance curve and duration bands (fast 175, medium 410), one slow band for the route draw */
+  --ease-out: cubic-bezier(0.24, 1, 0.4, 1); --ease-in: cubic-bezier(0.3, 0, 0.6, 0.6); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 175ms; --dur-long: 410ms; --dur-draw: 900ms;
+
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* colour: map-white ground, one deep signage-green field, ink, one red route */
+  --color-paper: oklch(95.7% 0.007 132); --color-paper-2: oklch(92% 0.013 142); --color-paper-3: oklch(88.5% 0.017 148);
+  --color-ink: oklch(20.8% 0.021 168); --color-ink-2: oklch(39% 0.022 169); --color-muted: oklch(52.9% 0.024 165);
+  --color-rule: oklch(85.7% 0.014 156);
+  --color-accent: oklch(57.9% 0.198 29); --color-accent-ink: oklch(99% 0.003 128); --color-focus: oklch(56% 0.21 29);
+  --color-field: oklch(40.4% 0.087 163); --color-field-deep: oklch(32.9% 0.069 165); --color-field-ink: oklch(99% 0.003 128); --color-field-ink-2: oklch(87.7% 0.024 163); --color-field-rule: oklch(50% 0.075 163);
+  --color-route-on-field: oklch(70.8% 0.186 32);
+  --color-shadow: oklch(20% 0.02 168 / 0.12);
+
+  --font-display: "Overpass", "Helvetica Neue", Arial, system-ui, sans-serif; --font-body: "Overpass", "Helvetica Neue", Arial, system-ui, sans-serif; --font-outlier: var(--font-body);
+  --display-weight: 600;
+  /* radii: Astryx levels, inner 4, element 8, container 12 */
+  --radius-inner: 4px; --radius-element: 8px; --radius-card: 12px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.03em;
+
+  /* surface roles, swapped inside .field */
+  --text: var(--color-ink); --text-2: var(--color-ink-2); --line: var(--color-rule); --focus: var(--color-focus);
+  --surface: var(--color-paper); --surface-2: var(--color-paper-2); --route: var(--color-accent);
+  --plate-bg: var(--color-field); --plate-ink: var(--color-field-ink); --plate-gap: var(--color-paper);
+}

@@ -1,680 +1,433 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Ishan Roy || PORTFOLIO </title>
+    <title>Ishan Roy | Android and web developer</title>
+    <meta name="description" content="Ishan Roy builds Android apps and websites. ShrinkPic is on Google Play and AYNA is live. MSc Business Information Technology, University of Twente.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#eff2ed">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://royishan.github.io/">
 
-    <meta name="robots" content="noindex, follow" />
-    <meta name="description" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <!-- Favicon -->
-    <link rel="shortcut icon" type="image/x-icon" href="assets/images/logo/IR.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ishan Roy">
+    <meta property="og:title" content="Ishan Roy | Android and web developer">
+    <meta property="og:description" content="Android apps and websites. Two are live: ShrinkPic on Google Play and AYNA. Try a few ideas on the page.">
+    <meta property="og:url" content="https://royishan.github.io/">
+    <meta property="og:image" content="https://royishan.github.io/assets/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ishan Roy, Android and web developer, with a red route through six numbered project plates.">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <!-- CSS Style -->
-    <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/css/plugins/feature.css">
-    <link rel="stylesheet" href="assets/css/vendor/slick.css">
-    <link rel="stylesheet" href="assets/css/vendor/slick-theme.css">
-    <link rel="stylesheet" href="assets/css/vendor/lightbox.css">
-    <link rel="stylesheet" href="assets/css/vendor/fontawesome.css">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo/IR.png">
+    <link rel="apple-touch-icon" href="assets/images/logo/IR.png">
+    <link rel="preload" href="assets/fonts/ir/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>document.documentElement.classList.add("js");if("IntersectionObserver"in window){document.documentElement.classList.add("rv-on");window.__irRv=setTimeout(function(){document.documentElement.classList.add("rv-fail")},4000)}</script>
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/ir.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ishan Roy","jobTitle":"Android and web developer","url":"https://royishan.github.io/","image":"https://royishan.github.io/assets/images/about/about-8.jpg","sameAs":["https://www.linkedin.com/in/ishan-roy-a06347192/","https://github.com/RoyIshan"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Twente"},{"@type":"CollegeOrUniversity","name":"Vellore Institute of Technology, Bhopal"}]}</script>
 </head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-mail" viewBox="0 -960 960 960"><path d="M140-160q-24 0-42-18t-18-42v-520q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H140Zm680-525L496-473q-4 2-7.5 3.5T480-468q-5 0-8.5-1.5T464-473L140-685v465h680v-465ZM480-522l336-218H145l335 218ZM140-685v7-39.32.73V-740v23-.91V-678v-7 465-465Z"/></symbol><symbol id="i-check" viewBox="0 -960 960 960"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></symbol><symbol id="i-shop" viewBox="0 -960 960 960"><path d="m430-275 182-119q14-8.79 14-24.89Q626-435 612-444L431-564q-15-10-31-1.63-16 8.37-16 26.63v239q0 18.26 15.5 26.63Q415-265 430-275ZM140-120q-24 0-42-18t-18-42v-510q0-12.75 8.63-21.38Q97.25-720 110-720h210v-100q0-24 18-42t42-18h200q24 0 42 18t18 42v100h210q12.75 0 21.38 8.62Q880-702.75 880-690v510q0 24-18 42t-42 18H140Zm0-60h680v-480H140v480Zm240-540h200v-100H380v100ZM140-180v-480 480Z"/></symbol><symbol id="i-language" viewBox="0 -960 960 960"><path d="M323-111.5Q250-143 196-197t-85-127.5Q80-398 80-482t31-156.5Q142-711 196-765t127-84.5Q396-880 480-880t157 30.5Q710-819 764-765t85 126.5Q880-566 880-482t-31 157.5Q818-251 764-197t-127 85.5Q564-80 480-80t-157-31.5ZM480-138q35-36 58.5-82.5T577-331H384q14 60 37.5 108t58.5 85Zm-85-12q-25-38-43-82t-30-99H172q38 71 88 111.5T395-150Zm171-1q72-23 129.5-69T788-331H639q-13 54-30.5 98T566-151ZM152-391h159q-3-27-3.5-48.5T307-482q0-25 1-44.5t4-43.5H152q-7 24-9.5 43t-2.5 45q0 26 2.5 46.5T152-391Zm221 0h215q4-31 5-50.5t1-40.5q0-20-1-38.5t-5-49.5H373q-4 31-5 49.5t-1 38.5q0 21 1 40.5t5 50.5Zm275 0h160q7-24 9.5-44.5T820-482q0-26-2.5-45t-9.5-43H649q3 35 4 53.5t1 34.5q0 22-1.5 41.5T648-391Zm-10-239h150q-33-69-90.5-115T565-810q25 37 42.5 80T638-630Zm-254 0h194q-11-53-37-102.5T480-820q-32 27-54 71t-42 119Zm-212 0h151q11-54 28-96.5t43-82.5q-75 19-131 64t-91 115Z"/></symbol><symbol id="i-slideshow" viewBox="0 -960 960 960"><path d="M629-467q7-4.5 7-12.75T629-493L410-634q-8-5-15.5-.5T387-621v282q0 9 7.5 13.5t15.5-.5l219-141ZM180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0-600v600-600Z"/></symbol><symbol id="i-person" viewBox="0 -960 960 960"><path d="M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-160v-94q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v94H160Zm60-60h520v-34q0-16-9.5-30.5T707-306q-64-31-117-42.5T480-360q-57 0-111 11.5T252-306q-14 7-23 21.5t-9 30.5v34Zm324.5-346.5Q570-592 570-631t-25.5-64.5Q519-721 480-721t-64.5 25.5Q390-670 390-631t25.5 64.5Q441-541 480-541t64.5-25.5ZM480-631Zm0 411Z"/></symbol><symbol id="i-copy" viewBox="0 -960 960 960"><path d="M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300Zm0-60h440v-560H300v560ZM180-80q-24 0-42-18t-18-42v-620h60v620h500v60H180Zm120-180v-560 560Z"/></symbol></defs></svg>
+    <a class="skip" href="#about">Skip to content</a>
 
-<style>
-    .typed-out{
-      overflow: hidden;
-      border-right: .15em solid rgb(0, 0, 0);
-      white-space: nowrap;
-      animation: 
-      typing 1.5s steps(20, end) forwards;
-      font-size: 1.6rem;
-      width: 0;
-    }
-    @keyframes typing {
-      from { width: 0 }
-      to { width: 70% }
-    }
-</style>
+    <header class="bar" id="bar">
+        <div class="container bar__in">
+            <a class="bar__brand" href="#top" aria-label="Ishan Roy, back to top">
+                <img src="assets/images/logo/IR.png" alt="" width="36" height="36">
+            </a>
+            <nav class="bar__nav" aria-label="Main">
+                <a href="#work">Work</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <a class="btn btn--line" href="mailto:ishanroy99@yahoo.com">Email me</a>
+            </nav>
+        </div>
+    </header>
 
-<body class="position-relative spybody" data-spy="scroll" data-target=".navbar-example2" data-offset="150">
-    <div class="active-dark bg_color--9">
+    <nav class="rail" id="rail" aria-label="Route progress">
+        <ol>
+            <li><a href="#p1" title="ShrinkPic" aria-label="Junction 1, ShrinkPic">1<svg class="tick" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></a></li>
+            <li><a href="#p2" title="AYNA" aria-label="Junction 2, AYNA">2<svg class="tick" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></a></li>
+            <li><a href="#p3" title="Anubhav" aria-label="Junction 3, Anubhav">3<svg class="tick" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></a></li>
+            <li><a href="#p4" title="GeoPos" aria-label="Junction 4, GeoPos">4<svg class="tick" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></a></li>
+            <li><a href="#p5" title="Keep In Check" aria-label="Junction 5, Keep In Check">5<svg class="tick" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></a></li>
+            <li><a href="#p6" title="CountDown" aria-label="Junction 6, CountDown">6<svg class="tick" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></a></li>
+            <li><a href="#contact" title="Email" aria-label="End of the route, email"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></a></li>
+        </ol>
+    </nav>
 
-        <!-- Header Area Start -->
-        <header class="header-area header-style-two header--fixed header--sticky color-black">
-            <div class="header-wrapper">
-                <div class="header-left d-flex align-items-center">
-                    <div class="logo"><a href="index.html"><img src="assets/images/logo/IR.png" alt="Digital Agency"></a></div>
-                    <nav class="mainmenunav d-none d-lg-block ml--50 navbar-example2">
-                        <ul class="mainmenu nav nav-pills">
-                            <li class="nav-item"><a class="nav-link smoth-animation active" href="#home">Home</a></li>
-                            <li class="nav-item"><a class="nav-link smoth-animation" href="#about">About</a></li>
-                            <li class="nav-item"><a class="nav-link smoth-animation" href="#service">Service</a></li>
-                            <li class="nav-item"><a class="nav-link smoth-animation" href="#portfolio">Portfolio</a>
-                            </li>
-                            <li class="nav-item"><a class="nav-link smoth-animation" href="#blog">Blog</a></li>
-                            <li class="nav-item"><a class="nav-link smoth-animation" href="#contact">Contact</a></li>
-                        </ul>
-                    </nav>
+    <main id="top">
+
+        <!-- 1. Opening: the map -->
+        <section class="opening" id="opening" aria-labelledby="name">
+            <div class="container opening__in">
+                <div class="opening__copy">
+                    <h1 class="opening__name" id="name">Ishan Roy</h1>
+                    <p class="opening__line">I build Android apps and websites, and two are live today.</p>
+                    <div class="opening__actions">
+                        <a class="btn" href="mailto:ishanroy99@yahoo.com"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Email me</a>
+                        <a class="link" href="#work">See the work</a>
+                    </div>
                 </div>
-                <div class="header-right">
-                    <div class="social-share-inner d-none d-sm-block">
-                        <ul class="social-share social-style--2 color-black d-flex justify-content-start liststyle">
-                            <li><a href="https://www.linkedin.com/in/ishan-roy-a06347192/" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                            <li><a href="mailto:ishanroy99@yahoo.com" target="_blank"><i class="fa fa-envelope"></i></a></li>
-                            <li><a href="https://github.com/RoyIshan" target="_blank"><i class="fab fa-github"></i></a></li>
-                        </ul>
-                    </div>
-                    <div class="humberger-menu d-block d-lg-none pl--20 pl_sm--10">
-                        <span class="menutrigger text-white">
-                            <i data-feather="menu"></i>
-                        </span>
-                    </div>
-                    <div class="close-menu d-block d-lg-none"><span class="closeTrigger">
-                            <i data-feather="x"></i></span>
-                    </div>
+
+                <div class="signpost" id="signpost" aria-hidden="true">
+                    <p class="signpost__read" id="sp-read"><span class="plate plate--sm" id="sp-n">1</span><span id="sp-name">ShrinkPic</span></p>
+                </div>
+
+                <div class="route" role="group" aria-label="Six projects along one route, ending at email">
+                    <svg class="route__line" viewBox="0 0 1000 200" aria-hidden="true" focusable="false">
+                        <path class="casing" pathLength="1" d="M -300 140 H 280 L 350 70 H 570 L 640 140 H 850 L 920 70"/>
+                        <path class="line" pathLength="1" d="M -300 140 H 280 L 350 70 H 570 L 640 140 H 850 L 920 70"/>
+                    </svg>
+                    <ol>
+                        <li style="--x:70;--y:140;--i:0">
+                            <a class="junction" href="#p1" data-visit="p1" data-label="below">
+                                <span class="plate">1<svg class="tick" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
+                                <span class="junction__label">ShrinkPic</span>
+                            </a>
+                        </li>
+                        <li style="--x:210;--y:140;--i:1">
+                            <a class="junction" href="#p2" data-visit="p2" data-label="below">
+                                <span class="plate">2<svg class="tick" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
+                                <span class="junction__label">AYNA</span>
+                            </a>
+                        </li>
+                        <li style="--x:350;--y:70;--i:2">
+                            <a class="junction" href="#p3" data-visit="p3" data-label="above">
+                                <span class="plate">3<svg class="tick" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
+                                <span class="junction__label">Anubhav</span>
+                            </a>
+                        </li>
+                        <li style="--x:500;--y:70;--i:3">
+                            <a class="junction" href="#p4" data-visit="p4" data-label="above">
+                                <span class="plate">4<svg class="tick" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
+                                <span class="junction__label">GeoPos</span>
+                            </a>
+                        </li>
+                        <li style="--x:640;--y:140;--i:4">
+                            <a class="junction" href="#p5" data-visit="p5" data-label="below">
+                                <span class="plate">5<svg class="tick" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
+                                <span class="junction__label">Keep In Check</span>
+                            </a>
+                        </li>
+                        <li style="--x:780;--y:140;--i:5">
+                            <a class="junction" href="#p6" data-visit="p6" data-label="below">
+                                <span class="plate">6<svg class="tick" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
+                                <span class="junction__label">CountDown</span>
+                            </a>
+                        </li>
+                        <li style="--x:920;--y:70;--i:6">
+                            <a class="junction" href="mailto:ishanroy99@yahoo.com" data-label="above">
+                                <span class="plate"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></span>
+                                <span class="junction__label">Email me</span>
+                            </a>
+                        </li>
+                    </ol>
                 </div>
             </div>
-        </header>
-        <!-- Header Area End -->
+        </section>
 
-        <!-- Start Popup Menu Area  -->
-        <div class="rn-popup-mobile-menu one-page-popup-menu">
-            <div class="inner">
-                <div class="popup-menu-top">
-                    <div class="logo">
-                        <a href="index.html"><img src="assets/images/logo/logo-symbol-dark.png" alt="imroz"></a>
-                    </div>
-                    <div class="close-menu d-block d-lg-none">
-                        <span class="closeTrigger">
-                            <i data-feather="x"></i>
-                        </span>
-                    </div>
-                </div>
-                <div class="navbar-example2">
-                    <ul class="mainmenu nav nav-pills">
-                        <li class="nav-item"><a class="nav-link smoth-animation active" href="#home">Home</a></li>
-                        <li class="nav-item"><a class="nav-link smoth-animation" href="#about">About</a></li>
-                        <li class="nav-item"><a class="nav-link smoth-animation" href="#service">Service</a></li>
-                        <li class="nav-item"><a class="nav-link smoth-animation" href="#portfolio">Portfolio</a>
-                        </li>
-                        <li class="nav-item"><a class="nav-link smoth-animation" href="#blog">Blog</a></li>
-                        <li class="nav-item"><a class="nav-link smoth-animation" href="#contact">Contact</a></li>
+        <!-- 2. About -->
+        <section class="section" id="about" aria-labelledby="about-h">
+            <div class="container about">
+                <figure class="about__photo rv">
+                    <img src="assets/images/about/about-8.jpg" alt="Portrait of Ishan Roy by the sea" width="1200" height="1599" loading="lazy" decoding="async">
+                </figure>
+                <div class="about__body">
+                    <h2 id="about-h" class="rv">About me</h2>
+                    <p class="about__lead rv" style="--i:1">I&rsquo;m an Android and web developer. ShrinkPic is on Google Play and AYNA is a live website for Indian farmers.</p>
+                    <p class="rv" style="--i:2">I studied Computer Science and Engineering at VIT Bhopal (B.Tech, 2023) and Business Information Technology at the University of Twente (MSc). My other projects are an AR learning app, a location sharing app with an SOS, and an attendance tracker for small businesses.</p>
+                    <ul class="about__links rv" style="--i:3">
+                        <li><a class="link" href="https://www.linkedin.com/in/ishan-roy-a06347192/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a class="link" href="https://github.com/RoyIshan" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                     </ul>
                 </div>
             </div>
-        </div>
-        <!-- End Popup Menu Area  -->
+        </section>
 
-        <!-- slider Area Start -->
-        <div id="home">
-            <div class="slider-wrapper">
-                <div class="slide personal-portfolio-slider slider-paralax slider-style-3 d-flex align-items-center justify-content-center bg_image bg_image--25">
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <div class="inner text-md-left text-center"><span>Digital Portfolio</span>
-                                    <h1 class="title">Hey, I’m Ishan Roy <br>
-                                        <span> JS Developer.</span>
-                                    </h1>
-                                    <div class="typed-out"><h3>CSE Student @ Vellore Institute of Technology, Bhopal</h3></div>
+        <!-- 3. Work: six junctions on a spine -->
+        <section class="section field" id="work" aria-labelledby="work-h">
+            <div class="container">
+                <header class="work__head rv">
+                    <h2 id="work-h">Six projects, two of them live</h2>
+                    <p class="lede">Some you can try right here.</p>
+                </header>
 
-                                    <div class="slide-btn mt--30">
-                                        <a class="btn-default btn-border btn-opacity" href="assets/Ishan Resume 2021.pdf" target="_blank">View CV</a>
-                                    </div>
+                <div class="stops" id="stops">
+                    <span class="spine" id="spine" aria-hidden="true"><span class="spine__fill" id="spine-fill"></span></span>
+
+                    <article class="stop stop--lead" id="p1" data-stop="p1" aria-labelledby="p1-h">
+                        <span class="plate" aria-hidden="true">1</span>
+                        <div class="stop__main rv">
+                            <div class="stop__text">
+                                <h3 class="stop__title" id="p1-h">ShrinkPic</h3>
+                                <p class="stop__line">An image compression and crop app, live on Google Play.</p>
+                                <div class="stop__links">
+                                    <a class="btn btn--line" href="https://play.google.com/store/apps/details?id=com.custom.compressimage" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shop"/></svg>Open on Google Play<span class="visually-hidden"> (opens in a new tab)</span></a>
                                 </div>
                             </div>
+                            <div class="demo shrink" data-shrink>
+                                <figure class="shrink__view" id="shrink-view">
+                                    <img id="shrink-now" src="assets/images/about/about-8.jpg" alt="A close crop of the photo, shown at actual size" width="1200" height="1599" loading="lazy" decoding="async">
+                                    <img class="shrink__orig" id="shrink-orig" src="assets/images/about/about-8.jpg" alt="" aria-hidden="true" width="1200" height="1599" loading="lazy" decoding="async">
+                                </figure>
+                                <div class="shrink__panel" id="shrink-panel" hidden>
+                                    <div class="shrink__q"><label for="shrink-q">Quality</label><output id="shrink-qv" for="shrink-q">40</output></div>
+                                    <input class="range" id="shrink-q" type="range" min="5" max="95" step="1" value="40">
+                                    <dl class="shrink__facts">
+                                        <div><dt>Original</dt><dd id="shrink-a">&nbsp;</dd></div>
+                                        <div><dt>Now</dt><dd id="shrink-b">&nbsp;</dd></div>
+                                        <div><dt>Change</dt><dd id="shrink-c">&nbsp;</dd></div>
+                                    </dl>
+                                    <button type="button" class="btn btn--line" id="shrink-hold">Hold to see the original</button>
+                                    <button type="button" class="link" id="shrink-pick">Try your own photo</button>
+                                    <input type="file" id="shrink-file" accept="image/*" hidden>
+                                </div>
+                                <p class="demo__note shrink__note" id="shrink-note" hidden>A browser sketch of what ShrinkPic does. Nothing is uploaded.</p>
+                            </div>
                         </div>
+                    </article>
+
+                    <article class="stop stop--wide" id="p2" data-stop="p2" aria-labelledby="p2-h">
+                        <span class="plate" aria-hidden="true">2</span>
+                        <div class="stop__main rv">
+                            <div class="stop__head">
+                                <div class="stop__text">
+                                    <h3 class="stop__title" id="p2-h">AYNA</h3>
+                                    <p class="stop__line">All You Need for Agronomy: weather, government schemes and crop information for Indian farmers, in one website.</p>
+                                </div>
+                                <div class="stop__links">
+                                    <a class="btn btn--line" href="https://royishan.github.io/AYNA/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-language"/></svg>Visit the live site<span class="visually-hidden"> (opens in a new tab)</span></a>
+                                    <a class="link" href="prAYNA.html">Project slides</a>
+                                </div>
+                            </div>
+                            <div class="ayna">
+                                <figure class="ayna__desk">
+                                    <div class="ayna__frame" id="ayna-frame"><img src="assets/images/work/ayna-desktop.jpg" alt="The AYNA website on a laptop: a close photo of rice ears under the title AYNA" width="1400" height="875" loading="lazy" decoding="async"></div>
+                                    <figcaption id="ayna-cap">On a laptop. <button type="button" class="link" id="ayna-live" hidden>Load the live site here</button></figcaption>
+                                </figure>
+                                <figure class="ayna__phone">
+                                    <div class="ayna__frame"><img src="assets/images/work/ayna-phone.jpg" alt="The AYNA website on a phone: the menu above the same rice photo" width="480" height="1039" loading="lazy" decoding="async"></div>
+                                    <figcaption>On a phone</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="stop stop--flip" id="p3" data-stop="p3" aria-labelledby="p3-h">
+                        <span class="plate" aria-hidden="true">3</span>
+                        <div class="stop__main rv">
+                            <figure class="art"><img src="assets/images/portfolio/Anubhavlogo.png" alt="Anubhav logo: a phone with a cube above it" width="390" height="532" loading="lazy" decoding="async"></figure>
+                            <div class="stop__text">
+                                <h3 class="stop__title" id="p3-h">Anubhav</h3>
+                                <p class="stop__line">An augmented reality Android app for learning and entertainment, with 3D anatomy models such as a heart and lungs.</p>
+                                <p class="stop__facts">Built with Google ARCore and Sceneform in Android Studio.</p>
+                                <div class="stop__links"><a class="link" href="prAnubhav.html">Project slides</a></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="stop" id="p4" data-stop="p4" aria-labelledby="p4-h">
+                        <span class="plate" aria-hidden="true">4</span>
+                        <div class="stop__main rv">
+                            <div class="stop__text">
+                                <h3 class="stop__title" id="p4-h">GeoPos</h3>
+                                <p class="stop__line">Shows where you and your friends and family are on a map. SOS informs three people.</p>
+                                <p class="stop__facts">Built with Google Maps and Firebase Realtime Database.</p>
+                                <div class="stop__links"><a class="link" href="prGeoPos.html">Project slides</a></div>
+                            </div>
+                            <div class="demo sos" id="sos" data-sos hidden>
+                                <div class="sos__map">
+                                    <svg class="sos__lines" viewBox="0 0 320 180" aria-hidden="true" focusable="false">
+                                        <path class="sos__track" d="M 160 90 H 120 L 70 40 H 40"/>
+                                        <path class="sos__track" d="M 160 90 H 200 L 250 40 H 280"/>
+                                        <path class="sos__track" d="M 160 90 V 160"/>
+                                        <path class="sos__go" pathLength="1" style="--i:0" d="M 160 90 H 120 L 70 40 H 40"/>
+                                        <path class="sos__go" pathLength="1" style="--i:1" d="M 160 90 H 200 L 250 40 H 280"/>
+                                        <path class="sos__go" pathLength="1" style="--i:2" d="M 160 90 V 160"/>
+                                    </svg>
+                                    <div class="sos__node" style="--x:40;--y:40"><span class="plate sos__who" style="--i:0"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-person"/></svg></span></div>
+                                    <div class="sos__node" style="--x:280;--y:40"><span class="plate sos__who" style="--i:1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-person"/></svg></span></div>
+                                    <div class="sos__node" style="--x:160;--y:160"><span class="plate sos__who" style="--i:2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-person"/></svg></span></div>
+                                    <div class="sos__node" style="--x:160;--y:90"><button type="button" class="sos__btn" id="sos-btn" aria-pressed="false" aria-describedby="sos-status">SOS</button></div>
+                                </div>
+                                <p class="sos__status" id="sos-status" role="status">Press SOS to see who gets told.</p>
+                                <p class="demo__note">A sketch of the flow, not the app.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="stop stop--flip" id="p5" data-stop="p5" aria-labelledby="p5-h">
+                        <span class="plate" aria-hidden="true">5</span>
+                        <div class="stop__main rv">
+                            <figure class="art"><img src="assets/images/portfolio/keepInCheck.png" alt="Keep In Check logo: the letters KIC with a figure in the middle" width="390" height="532" loading="lazy" decoding="async"></figure>
+                            <div class="stop__text">
+                                <h3 class="stop__title" id="p5-h">Keep In Check</h3>
+                                <p class="stop__line">Employee management and attendance tracking for small and medium businesses, as an Android app.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="stop" id="p6" data-stop="p6" aria-labelledby="p6-h">
+                        <span class="plate" aria-hidden="true">6</span>
+                        <div class="stop__main rv">
+                            <div class="stop__text">
+                                <h3 class="stop__title" id="p6-h">CountDown</h3>
+                                <p class="stop__line">A countdown timer app for Android.</p>
+                            </div>
+                            <div class="demo timer" id="timer" data-timer hidden>
+                                <p class="timer__time" id="timer-time" role="timer">05:00</p>
+                                <div class="timer__bar" aria-hidden="true"><span id="timer-bar"></span></div>
+                                <div class="timer__presets" role="group" aria-label="Set the time">
+                                    <button type="button" class="chip" data-min="1" aria-pressed="false">1&nbsp;min</button>
+                                    <button type="button" class="chip" data-min="5" aria-pressed="true">5&nbsp;min</button>
+                                    <button type="button" class="chip" data-min="10" aria-pressed="false">10&nbsp;min</button>
+                                </div>
+                                <div class="timer__actions">
+                                    <button type="button" class="btn btn--line" id="timer-go">Start</button>
+                                    <button type="button" class="link" id="timer-reset">Reset</button>
+                                    <p class="timer__status" id="timer-status" role="status"></p>
+                                </div>
+                                <p class="demo__note">The same idea in your browser, not the app.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. What I build -->
+        <section class="section" id="build" aria-labelledby="build-h">
+            <div class="container">
+                <div class="section__head rv"><h2 id="build-h">What I can build for you</h2></div>
+                <div class="build">
+                    <div class="build__row rv">
+                        <h3>Android apps</h3>
+                        <p>Apps for Android phones, published on Google Play.</p>
+                        <p class="build__proof">See <a href="#p1">ShrinkPic</a>, <a href="#p3">Anubhav</a>, <a href="#p4">GeoPos</a>, <a href="#p5">Keep In Check</a> and <a href="#p6">CountDown</a>.</p>
+                    </div>
+                    <div class="build__row rv">
+                        <h3>Websites</h3>
+                        <p>I build websites and keep them running.</p>
+                        <p class="build__proof">See <a href="#p2">AYNA</a>.</p>
+                    </div>
+                    <div class="build__row rv">
+                        <h3>UI and UX</h3>
+                        <p>Clear, interactive screens that are easy to use.</p>
+                        <p class="build__proof">Try the <a href="#p1">ShrinkPic</a>, <a href="#p4">GeoPos</a> and <a href="#p6">CountDown</a> sketches.</p>
                     </div>
                 </div>
             </div>
-        </div>
-        <!-- slider Area End -->
+        </section>
 
-        <!-- About Section Start -->
-        <div id="about">
-            <div class="about-area ptb--120  bg_color--8">
-                <div class="about-wrapper">
-                    <div class="container">
-                        <div class="row row--35">
-                            <div class="col-lg-5">
-                                <div class="thumbnail"><img class="w-100" src="assets/images/about/about-8.jpg" alt="About Images"></div>
-                            </div>
-                            <div class="col-lg-7">
-                                <div class="about-inner inner">
-                                    <div class="section-title"><span class="subtitle">My About Details</span>
-                                        <h2 class="title mb--20">About Me</h2>
-                                        <p class="description mt_dec--20">Passionate about coding and developing super cool Android Application. Someone who has the ability to perform well in a team. Strong engineering student pursuing Bachelor of Technology focused in Computer Science. Most importantly I am hardworking, dedicated and committed with the aim to achieve my goals, both professionally and personally.</p>
-                                    </div>
-                                    <div class="tabs-area mt--40">
-                                        <div class="tab-wrapper">
-                                            <ul class="tab-style--1 nav nav-tabs" role="tablist">
-                                                <li class="nav-item">
-                                                    <a class="active" id="mainskill" data-toggle="tab" href="#rn-mainskill" role="tab" aria-controls="mainskill" aria-selected="true">Main skills</a>
-                                                </li>
-                                                <li class="nav-item">
-                                                    <a id="awards" data-toggle="tab" href="#rn-awards" role="tab" aria-controls="awards" aria-selected="false">Technical Skills</a>
-                                                </li>
-                                                <li class="nav-item">
-                                                    <a id="experience" data-toggle="tab" href="#rn-experience" role="tab" aria-controls="experience" aria-selected="false">Experience</a>
-                                                </li>
-                                                <li class="nav-item">
-                                                    <a id="education" data-toggle="tab" href="#rn-education" role="tab" aria-controls="education" aria-selected="false">Education</a>
-                                                </li>
-                                            </ul>
-                                            <div class="tab-content">
-                                                <div class="tab-pane fade show active" id="rn-mainskill" role="tabpanel" aria-labelledby="mainskill">
-                                                    <div class="single-tab-content">
-                                                        <div class="rn-progress-bar progress-bar--1 mt_dec--10">
-                                                            <div class="single-progress">
-                                                                <h6 class="title">Designing</h6>
-                                                                <div class="progress">
-                                                                    <div role="progressbar" class="progress-bar wow fadeInLeft" data-wow-duration="0.5s" data-wow-delay=".3s" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" style="width: 95%;"></div>
-                                                                </div><span class="label">90%</span>
-                                                            </div>
-                                                            <div class="single-progress">
-                                                                <h6 class="title">Managment</h6>
-                                                                <div class="progress">
-                                                                    <div role="progressbar" class="progress-bar wow fadeInLeft" data-wow-duration="0.6s" data-wow-delay=".4s" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" style="width: 85%;"></div>
-                                                                </div><span class="label">85%</span>
-                                                            </div>
-                                                            <div class="single-progress">
-                                                                <h6 class="title">Programming</h6>
-                                                                <div class="progress">
-                                                                    <div role="progressbar" class="progress-bar wow fadeInLeft" data-wow-duration="0.7s" data-wow-delay=".5s" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 75%;"></div>
-                                                                </div><span class="label">80%</span>
-                                                            </div>
-                                                            <div class="single-progress">
-                                                                <h6 class="title">Development</h6>
-                                                                <div class="progress">
-                                                                    <div role="progressbar" class="progress-bar wow fadeInLeft" data-wow-duration="0.8s" data-wow-delay=".6s" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="width: 80%;"></div>
-                                                                </div><span class="label">85%</span>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
+        <!-- 5. Tools -->
+        <section class="section section--tint" id="tools" aria-labelledby="tools-h">
+            <div class="container">
+                <div class="section__head rv"><h2 id="tools-h">Tools I use</h2></div>
+                <ul class="tools rv">
+                    <li>C++</li>
+                    <li>HTML, CSS and JavaScript</li>
+                    <li>Android development</li>
+                    <li>Python</li>
+                    <li>Firebase</li>
+                </ul>
+            </div>
+        </section>
 
-                                                <div class="tab-pane fade" id="rn-awards" role="tabpanel" aria-labelledby="awards">
-                                                    <div class="single-tab-content">
-                                                        <ul>
-                                                            <li>C++</li>
-                                                            <li>HTML, CSS, JavaScript></li>
-                                                            <li>Android Development</li>
-                                                            <li>Python</li>
-                                                                <li>Firebase</li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-
-                                                <div class="tab-pane fade" id="rn-experience" role="tabpanel" aria-labelledby="experience">
-                                                    <div class="single-tab-content">
-                                                        <ul>
-                                                            <li><a href="service.html">Sr. Front-end
-                                                                    Engineer<span> -
-                                                                        Google</span></a> 2018 -
-                                                                Current</li>
-                                                            <li><a href="service.html">Front-end
-                                                                    Engineer<span> -
-                                                                        Microsoft</span></a> 2017 -
-                                                                2018</li>
-                                                            <li><a href="service.html">Software
-                                                                    Engineer<span> - Alibaba
-                                                                    </span></a> 2013- 2014</li>
-                                                            <li><a href="service.html">Software
-                                                                    Engineer<span> - Alibaba
-                                                                    </span></a> 2013- 2014</li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-
-                                                <div class="tab-pane fade" id="rn-education" role="tabpanel" aria-labelledby="education">
-                                                    <div class="single-tab-content">
-                                                        <ul>
-                                                            <li>B.Tech. In CSE<span>
-                                                                        - Vellore Institute of Technology, Bhopal</span></a> 2023
-                                                            </li>
-                                                            <li>XII<span> - Kendriya Vidyalaya, Delhi</span></a> 2019
-                                                            </li>
-                                                            <li>X<span> - Kendriya Vidyalaya, Delhi</span></a>2017</li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+        <!-- 6. Certificates -->
+        <section class="section" id="certificates" aria-labelledby="cert-h">
+            <div class="container">
+                <div class="section__head rv"><h2 id="cert-h">Four certificates you can verify</h2></div>
+                <div class="record rv">
+                    <div class="record__row">
+                        <p class="record__title"><a href="https://verification.givemycertificate.com/v/040b5538-6e95-4788-90e0-ecb389c4243c" target="_blank" rel="noopener">30 Days of Google Cloud<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                        <p class="record__org">Winner</p>
+                        <p class="record__when">2021 to 2022</p>
+                    </div>
+                    <div class="record__row">
+                        <p class="record__title"><a href="https://www.coursera.org/account/accomplishments/certificate/BNZTBG5LT5BQ" target="_blank" rel="noopener">Getting Started with AWS Machine Learning<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                        <p class="record__org">Coursera</p>
+                        <p class="record__when">Aug 2021</p>
+                    </div>
+                    <div class="record__row">
+                        <p class="record__title"><a href="https://www.coursera.org/account/accomplishments/certificate/C34U4WR3AF5X" target="_blank" rel="noopener">Introduction to Augmented Reality and ARCore<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                        <p class="record__org">Google, on Coursera</p>
+                        <p class="record__when">Oct 2020</p>
+                    </div>
+                    <div class="record__row">
+                        <p class="record__title"><a href="https://www.coursera.org/account/accomplishments/certificate/4T6UHKTMSAF4" target="_blank" rel="noopener">HTML, CSS, JavaScript for Web Developers<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                        <p class="record__org">Coursera</p>
+                        <p class="record__when">Jul 2020</p>
                     </div>
                 </div>
             </div>
-        </div>
-        <!-- About Section End -->
+        </section>
 
-        <!-- Start services area -->
-        <div id="service">
-            <div class="service-area creative-service-wrapper pb--120 bg_color--8">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="section-title text-center mb--30 mb_sm--0">
-                                <span class="subtitle">What I can do for you</span>
-                                <h2 class="title">My Awesome Service</h2>
-                                <p class="description">There are many variations of passages of Lorem Ipsum available,
-                                    <br> but the majority have suffered alteration.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row creative-service">
-                        <div class="col-lg-12">
-                            <div class="row service-main-wrapper">
-                                <div class="col-lg-4 col-md-6 col-sm-6 col-12 text-left">
-                                    <a href="service-details.html">
-                                        <div class="service service__style--2 text-left bg-gray">
-                                            <div class="icon">
-                                                <i data-feather="cast"></i>
-                                            </div>
-                                            <div class="content">
-                                                <h3 class="title">Business Stratagy</h3>
-                                                <p>I throw myself down among the tall grass by the stream as I lie close
-                                                    to the earth.</p>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                                <div class="col-lg-4 col-md-6 col-sm-6 col-12 text-left">
-                                    <a href="service-details.html">
-                                        <div class="service service__style--2 text-left bg-gray">
-                                            <div class="icon">
-                                                <i data-feather="layers"></i>
-                                            </div>
-                                            <div class="content">
-                                                <h3 class="title">Website Development</h3>
-                                                <p>I throw myself down among the tall grass by the stream as I lie close
-                                                    to the earth.</p>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                                <div class="col-lg-4 col-md-6 col-sm-6 col-12 text-left">
-                                    <a href="service-details.html">
-                                        <div class="service service__style--2 text-left bg-gray">
-                                            <div class="icon">
-                                                <i data-feather="users"></i>
-                                            </div>
-                                            <div class="content">
-                                                <h3 class="title">Marketing &amp; Reporting</h3>
-                                                <p>I throw myself down among the tall grass by the stream as I lie close
-                                                    to the earth.</p>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                                <div class="col-lg-4 col-md-6 col-sm-6 col-12 text-left">
-                                    <a href="service-details.html">
-                                        <div class="service service__style--2 text-left bg-gray">
-                                            <div class="icon">
-                                                <i data-feather="monitor"></i>
-                                            </div>
-                                            <div class="content">
-                                                <h3 class="title">Mobile App Development</h3>
-                                                <p>I throw myself down among the tall grass by the stream as I lie close
-                                                    to the earth.</p>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                                <div class="col-lg-4 col-md-6 col-sm-6 col-12 text-left">
-                                    <a href="service-details.html">
-                                        <div class="service service__style--2 text-left bg-gray">
-                                            <div class="icon">
-                                                <i data-feather="users"></i>
-                                            </div>
-                                            <div class="content">
-                                                <h3 class="title">Marketing &amp; Reporting</h3>
-                                                <p>I throw myself down among the tall grass by the stream as I lie close
-                                                    to the earth.</p>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                                <div class="col-lg-4 col-md-6 col-sm-6 col-12 text-left">
-                                    <a href="service-details.html">
-                                        <div class="service service__style--2 text-left bg-gray">
-                                            <div class="icon">
-                                                <i data-feather="monitor"></i>
-                                            </div>
-                                            <div class="content">
-                                                <h3 class="title">Mobile App Development</h3>
-                                                <p>I throw myself down among the tall grass by the stream as I lie close
-                                                    to the earth.</p>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        <!-- 7. Education -->
+        <section class="section section--tint" id="education" aria-labelledby="edu-h">
+            <div class="container">
+                <div class="section__head rv"><h2 id="edu-h">Where I studied</h2></div>
+                <ol class="timeline rv">
+                    <li>
+                        <p class="record__title">MSc Business Information Technology</p>
+                        <p class="record__org">University of Twente</p>
+                    </li>
+                    <li>
+                        <p class="record__title">B.Tech Computer Science and Engineering</p>
+                        <p class="record__org">Vellore Institute of Technology, Bhopal</p>
+                        <p class="record__when">2023</p>
+                    </li>
+                    <li>
+                        <p class="record__title">Class XII</p>
+                        <p class="record__org">Kendriya Vidyalaya, Delhi</p>
+                        <p class="record__when">2019</p>
+                    </li>
+                    <li>
+                        <p class="record__title">Class X</p>
+                        <p class="record__org">Kendriya Vidyalaya, Delhi</p>
+                        <p class="record__when">2017</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 8. Contact: the end of the route -->
+        <section class="section field contact" id="contact" aria-labelledby="contact-h">
+            <div class="container">
+                <div class="contact__end rv">
+                    <span class="plate contact__plate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></span>
+                    <h2 id="contact-h">The route ends at my inbox</h2>
                 </div>
-            </div>
-        </div>
-        <!-- End services area -->
-
-        <!-- Start Portfolio Area -->
-        <div id="portfolio">
-            <div class="portfolio-area pb--120 bg_color--8">
-                <div class="portfolio-sacousel-inner">
-                    <div class="container">
-
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <div class="section-title text-center mb--30 mb_sm--0"><span class="subtitle">PROJECTS</span>
-                                    <h2 class="title">My Notable Projects</h2>
-                                    <p class="description">I have worked on many projects few of them are listed below</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="im_portfolio text-center mt--40">
-                                    <div class="thumbnail_inner">
-                                        <div class="thumbnail">
-                                            <a href="prAYNA.html">
-                                                <img src="assets/images/portfolio/Aynalogo.png" alt="React Creative Agency">
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="content">
-                                        <div class="inner">
-                                            <div class="portfolio_heading">
-                                                <div class="category_list"><a href="portfolio-details.html">Website</a>
-                                                </div>
-                                                <h4 class="title"><a href="https://royishan.github.io/AYNA/">AYNA</a></h4>
-                                            </div>
-                                            <div class="portfolio_hover">
-                                                <p>All You Need for Agronomy is a all in one website for Indian Farmers.</p>
-                                            </div>
-                                        </div>
-                                    </div><a class="transparent_link" href="https://royishan.github.io/AYNA/" target="_blank"></a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="im_portfolio text-center mt--40">
-                                    <div class="thumbnail_inner">
-                                        <div class="thumbnail">
-                                            <a href="portfolio-details.html"><img src="assets/images/portfolio/Anubhavlogo.png" alt="React Creative Agency">
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="content">
-                                        <div class="inner">
-                                            <div class="portfolio_heading">
-                                                <div class="category_list">
-                                                    <a href="portfolio-details.html">Android Application</a>
-                                                </div>
-                                                <h4 class="title"><a href="portfolio-details.html">Anubhav</a>
-                                                </h4>
-                                            </div>
-                                            <div class="portfolio_hover">
-                                                <p>An AR Android App for Education & Entertainment</p>
-                                            </div>
-                                        </div>
-                                    </div><a class="transparent_link" href="prAnubhav.html" target="_blank"></a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="im_portfolio text-center mt--40">
-                                    <div class="thumbnail_inner">
-                                        <div class="thumbnail">
-                                            <a href="portfolio-details.html">
-                                                <img src="assets/images/portfolio/geopos.png" alt="React Creative Agency">
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="content">
-                                        <div class="inner">
-                                            <div class="portfolio_heading">
-                                                <div class="category_list"><a href="portfolio-details.html">Android Application</a>
-                                                </div>
-                                                <h4 class="title"><a href="portfolio-details.html">GeoPos</a>
-                                                </h4>
-                                            </div>
-                                            <div class="portfolio_hover">
-                                                <p>A Location Sharing and Tracking App with SOS Feature.</p>
-                                            </div>
-                                        </div>
-                                    </div><a class="transparent_link" href="prGeoPos.html" target="_blank"></a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="im_portfolio text-center mt--40">
-                                    <div class="thumbnail_inner">
-                                        <div class="thumbnail"><a href="portfolio-details.html"><img src="assets/images/portfolio/shrinkPic.png" alt="React Creative Agency"></a></div>
-                                    </div>
-                                    <div class="content">
-                                        <div class="inner">
-                                            <div class="portfolio_heading">
-                                                <div class="category_list"><a href="portfolio-details.html">Android Application</a>
-                                                </div>
-                                                <h4 class="title"><a href="portfolio-details.html">ShrinkPic</a>
-                                                </h4>
-                                            </div>
-                                            <div class="portfolio_hover">
-                                                <p>Image Compression & Crop App.</p>
-                                            </div>
-                                        </div>
-                                    </div><a class="transparent_link" href="https://play.google.com/store/apps/details?id=com.custom.compressimage" target="_blank"></a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="im_portfolio text-center mt--40">
-                                    <div class="thumbnail_inner">
-                                        <div class="thumbnail"><a href="portfolio-details.html"><img src="assets/images/portfolio/keepInCheck.png" alt="React Creative Agency"></a></div>
-                                    </div>
-                                    <div class="content">
-                                        <div class="inner">
-                                            <div class="portfolio_heading">
-                                                <div class="category_list"><a href="portfolio-details.html">Android Application</a>
-                                                </div>
-                                                <h4 class="title"><a href="portfolio-details.html">Keep In Check</a>
-                                                </h4>
-                                            </div>
-                                            <div class="portfolio_hover">
-                                                <p>Employee Managment and Attendance tracking app for SMEs.</p>
-                                            </div>
-                                        </div>
-                                    </div><a class="transparent_link" href="prKIC.html" target="_blank"></a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="im_portfolio text-center mt--40">
-                                    <div class="thumbnail_inner">
-                                        <div class="thumbnail"><a href="portfolio-details.html"><img src="assets/images/portfolio/portfolio-9.jpg" alt="React Creative Agency"></a></div>
-                                    </div>
-                                    <div class="content">
-                                        <div class="inner">
-                                            <div class="portfolio_heading">
-                                                <div class="category_list"><a href="portfolio-details.html">Android Application</a>
-                                                </div>
-                                                <h4 class="title"><a href="portfolio-details.html">CountDown App</a>
-                                                </h4>
-                                            </div>
-                                            <div class="portfolio_hover">
-                                                <p>Countdown timer Application.</p>
-                                            </div>
-                                        </div>
-                                    </div><a class="transparent_link" href="portfolio-details.html"></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <a class="contact__mail rv" id="mail" href="mailto:ishanroy99@yahoo.com" style="--i:1">ishanroy99@yahoo.com</a>
+                <div class="contact__row rv" style="--i:2">
+                    <button type="button" class="btn btn--line" id="copy" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span id="copy-label">Copy address</span></button>
+                    <a class="link" href="https://www.linkedin.com/in/ishan-roy-a06347192/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+                    <a class="link" href="https://github.com/RoyIshan" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
                 </div>
+                <ul class="contact__subjects rv" style="--i:3">
+                    <li><a class="link" href="mailto:ishanroy99@yahoo.com?subject=A%20role%20for%20you">Email me about a role</a></li>
+                    <li><a class="link" href="mailto:ishanroy99@yahoo.com?subject=A%20project%20to%20build">Email me about a project</a></li>
+                </ul>
+                <p class="contact__done" id="done" role="status" hidden>You passed all six junctions. Say hello.</p>
             </div>
-        </div>
-        <!-- End Portfolio Area -->
+        </section>
+    </main>
 
-        <!-- Start Blog Area -->
-        <div id="blog">
-            <div class="rn-blog-area pb--120 bg_color--8 mb-dec--30">
-                <div class="container">
-                    <div class="row align-items-end">
-                        <div class="col-lg-12 col-md-12 col-sm-12 col-12">
-                            <div class="section-title text-center"><span class="subtitle">My Latest Post</span>
-                                <h2 class="title">Latest News</h2>
-                                <p class="description">There are many variations of passages of Lorem Ipsum available,
-                                    <br>but the majority have suffered alteration.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row mt--30 mt_sm--40">
-                        <div class="col-lg-4 col-md-6 col-12 mt--30">
-                            <div class="im_box">
-                                <div class="thumbnail"><a href="blog-details.html"><img class="w-100" src="assets/images/blog/blog-01.jpg" alt="Blog Images"></a></div>
-                                <div class="content">
-                                    <div class="inner">
-                                        <div class="content_heading">
-                                            <div class="category_list"><a href="portfolio-details.html">App
-                                                    Development</a>
-                                            </div>
-                                            <h4 class="title"><a href="blog-details.html">What is the Difference between
-                                                    Web
-                                                    and Brand.</a></h4>
-                                        </div>
-                                        <div class="content_footer"><a class="rn-btn btn-opacity" href="blog-details.html">Read More</a></div>
-                                    </div><a class="transparent_link" href="blog-details.html"></a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 col-12 mt--30">
-                            <div class="im_box">
-                                <div class="thumbnail"><a href="blog-details.html"><img class="w-100" src="assets/images/blog/blog-02.jpg" alt="Blog Images"></a></div>
-                                <div class="content">
-                                    <div class="inner">
-                                        <div class="content_heading">
-                                            <div class="category_list"><a href="portfolio-details.html">React App</a>
-                                            </div>
-                                            <h4 class="title"><a href="blog-details.html">A big ticket gone to be an
-                                                    interesting look New York.</a></h4>
-                                        </div>
-                                        <div class="content_footer"><a class="rn-btn btn-opacity" href="blog-details.html">Read More</a></div>
-                                    </div><a class="transparent_link" href="blog-details.html"></a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 col-12 mt--30">
-                            <div class="im_box">
-                                <div class="thumbnail"><a href="blog-details.html"><img class="w-100" src="assets/images/blog/blog-03.jpg" alt="Blog Images"></a></div>
-                                <div class="content">
-                                    <div class="inner">
-                                        <div class="content_heading">
-                                            <div class="category_list"><a href="portfolio-details.html">Photoshop</a>
-                                            </div>
-                                            <h4 class="title"><a href="blog-details.html">Getting tickets to the big
-                                                    show
-                                                    have a closer look.</a></h4>
-                                        </div>
-                                        <div class="content_footer"><a class="rn-btn btn-opacity" href="blog-details.html">Read More</a></div>
-                                    </div><a class="transparent_link" href="blog-details.html"></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <footer class="foot">
+        <div class="container">
+            <span>&copy; <span id="year">2026</span> Ishan Roy. Plain HTML, CSS and JavaScript, set in Overpass.</span>
+            <span><a href="https://github.com/RoyIshan/royishan.github.io" target="_blank" rel="noopener">Source on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></span>
+            <a href="#top">Back to the top</a>
         </div>
-        <!-- End Blog Area -->
+    </footer>
 
-        <!-- Start Contact area -->
-        <div id="contact">
-            <div class="rn-contact-area pb--120 bg_color--8">
-                <div class="contact-form--1">
-                    <div class="container">
-                        <div class="row row--35 align-items-start">
-                            <div class="col-lg-6 order-2 order-lg-1">
-                                <div class="section-title text-left mb--50"><span class="subtitle">Let's Say Hi</span>
-                                    <h2 class="title">Contact Me.</h2>
-                                    <div class="im_address_inner">
-                                        <div class="im_address"><span>Call me:</span><a class="link im-hover" href="tel:+919891299968">+91 9891299968.</a></div>
-                                        <div class="im_address mt--5"><span>Email:</span><a class="link im-hover" href="mailto:ishanroy99@yahoo.com">ishanroy99@yahoo.com</a></div>
-                                        <div class="im_address mt--5"><span>Github:</span><a class="link im-hover" href="https://github.com/RoyIshan">RoyIshan</a></div>
-                                        <div class="im_address mt--5"><span>Linkdin:</span><a class="link im-hover" href="https://www.linkedin.com/in/ishan-roy-a06347192/">Ishan Roy</a></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 order-1 order-lg-2">
-                                <div class="thumbnail mb_md--30 mb_sm--30"><img src="assets/images/about/about-13.jpg" alt="imroz"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Contact area -->
-        <div class="footer-style-2 ptb--30 bg_color--6">
-            <div class="wrapper plr--50 plr_sm--20">
-                <div class="row align-items-center justify-content-between">
-                    <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                        <div class="inner">
-                            <div class="logo text-center text-sm-left mb_sm--20"><a href="index.html"><img src="assets/images/logo/IR.png" alt="Logo images"></a></div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                        <div class="inner text-center">
-                            <ul class="social-share rn-lg-size d-flex justify-content-center liststyle">
-                                <li><a href="mailto:ishanroy99@yahoo.com" target="_blank"><i class="fa fa-envelope"></i></a></li>
-                                <li><a href="https://www.linkedin.com/in/ishan-roy-a06347192/" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                                <li><a href="https://github.com/RoyIshan" target="_blank"><i class="fab fa-github"></i></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-12 col-sm-12 col-12">
-                        <div class="inner text-lg-right text-center mt_md--20 mt_sm--20">
-                            <div class="text">
-                                <p>Copyright © 2022 Ishan Roy. All Rights Reserved.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Start Back To Top Start -->
-        <div class="backto-top">
-            <div>
-                <i data-feather="chevron-up"></i>
-            </div>
-        </div>
-        <!-- Start Back To Top End -->
-    </div>
-
-    <!-- js  
-======================================-->
-    <!-- modernizer JS -->
-    <script src="assets/js/vendor/modernizer.min.js"></script>
-    <!-- jquery JS -->
-    <script src="assets/js/vendor/jquery.js"></script>
-    <!-- Bootstrap JS -->
-    <script src="assets/js/vendor/bootstrap.min.js"></script>
-
-    <script src="assets/js/vendor/avoid-console.js"></script>
-    <script src="assets/js/vendor/waypoint.js"></script>
-    <script src="assets/js/vendor/wow.js"></script>
-    <script src="assets/js/vendor/feather.js"></script>
-    <script src="assets/js/vendor/slick.min.js"></script>
-    <script src="assets/js/vendor/counterup.js"></script>
-    <script src="assets/js/vendor/video.js"></script>
-    <script src="assets/js/vendor/masonry.js"></script>
-    <script src="assets/js/vendor/lightbox.js"></script>
-    <script src="assets/js/vendor/particles.js"></script>
-
-    <!-- main JS -->
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/signpost.js" defer></script>
+    <script src="assets/js/ir.js" defer></script>
+    <script src="assets/js/work.js" defer></script>
 </body>
-
 </html>
