@@ -1,4 +1,4 @@
-/* Work sketches: shrink a photo, the live AYNA site in place, an SOS to three people, a countdown.
+/* Work sketches: shrink a photo, the live AYNA site in place, an SOS to three people, a countdown, the thesis idea.
    Each one is a browser sketch of the real project, labelled as such on the page. No libraries, nothing is uploaded. */
 (function () {
   "use strict";
@@ -104,6 +104,8 @@
         f.src = "https://royishan.github.io/AYNA/";
         f.title = "AYNA, the live website";
         f.loading = "lazy";
+        f.addEventListener("load", function () { f.classList.add("is-in"); });
+        setTimeout(function () { f.classList.add("is-in"); }, 4000);
         frame.replaceChildren(f);
         btn.textContent = "Back to the screenshot";
         cap.firstChild.nodeValue = "The live site, scroll it. ";
@@ -191,5 +193,84 @@
     reset.addEventListener("click", function () { setTotal(total / 60); });
     chips.forEach(function (c) { c.addEventListener("click", function () { setTotal(Number(c.getAttribute("data-min"))); }); });
     paint();
+  })();
+
+  /* ---------- thesis: every pair of products mapped, or each mapped once to a shared record ---------- */
+  (function () {
+    var root = $("[data-mesh]");
+    if (!root) return;
+    var svg = root.querySelector("svg"), slider = $("#mesh-n"), out = $("#mesh-nv"), count = $("#mesh-count"), what = $("#mesh-what");
+    var chips = Array.prototype.slice.call(root.querySelectorAll("[data-mode]"));
+    var MAX = Number(slider.max), CX = 180, CY = 130, R = 104, MS = 420;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var n = Number(slider.value), mode = "pairs", raf = 0;
+    var pos = [], nodes = [], spokes = [], pairs = [];
+
+    function el(tag, attrs, parent) {
+      var node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (var key in attrs) node.setAttribute(key, attrs[key]);
+      parent.appendChild(node);
+      return node;
+    }
+    var gPairs = svg.querySelector(".mesh__pairs"), gSpokes = svg.querySelector(".mesh__spokes"), gNodes = svg.querySelector(".mesh__nodes");
+    for (var i = 0; i < MAX; i++) {
+      pos.push([CX, CY]);
+      spokes.push(el("path", { pathLength: 1 }, gSpokes));
+      var g = el("g", {}, gNodes);
+      el("rect", { x: -13, y: -13, width: 26, height: 26, rx: 7 }, g);
+      el("text", { x: 0, y: 5 }, g).textContent = String.fromCharCode(65 + i);
+      nodes.push(g);
+      for (var j = 0; j < i; j++) pairs.push({ a: j, b: i, line: el("line", {}, gPairs) });
+    }
+
+    function targets() {
+      var to = [];
+      for (var k = 0; k < MAX; k++) {
+        var t = -Math.PI / 2 + 2 * Math.PI * k / n;
+        to.push(k < n ? [CX + R * Math.cos(t), CY + R * Math.sin(t)] : [CX, CY]);
+      }
+      return to;
+    }
+    function paint() {
+      pos.forEach(function (p, k) {
+        nodes[k].setAttribute("transform", "translate(" + p[0] + " " + p[1] + ")");
+        spokes[k].setAttribute("d", "M " + CX + " " + CY + " L " + p[0] + " " + p[1]);
+      });
+      pairs.forEach(function (e) {
+        e.line.setAttribute("x1", pos[e.a][0]); e.line.setAttribute("y1", pos[e.a][1]);
+        e.line.setAttribute("x2", pos[e.b][0]); e.line.setAttribute("y2", pos[e.b][1]);
+      });
+    }
+    function move(instant) {
+      var from = pos.map(function (p) { return p.slice(); }), to = targets(), t0 = null;
+      cancelAnimationFrame(raf);
+      if (instant || reduce) { pos = to; paint(); return; }
+      raf = requestAnimationFrame(function step(ts) {
+        if (t0 === null) t0 = ts;
+        var k = Math.min(1, (ts - t0) / MS), e = 1 - Math.pow(1 - k, 3);
+        pos = from.map(function (p, idx) { return [p[0] + (to[idx][0] - p[0]) * e, p[1] + (to[idx][1] - p[1]) * e]; });
+        paint();
+        if (k < 1) raf = requestAnimationFrame(step);
+      });
+    }
+    function show() {
+      var shared = mode === "shared";
+      root.classList.toggle("is-shared", shared);
+      nodes.forEach(function (g, k) { g.classList.toggle("is-off", k >= n); spokes[k].classList.toggle("is-off", k >= n); });
+      pairs.forEach(function (e) { e.line.classList.toggle("is-off", e.b >= n); });
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-mode") === mode ? "true" : "false"); });
+      out.textContent = String(n);
+      slider.style.setProperty("--p", (n - slider.min) / (slider.max - slider.min) * 100 + "%");
+      count.textContent = String(shared ? n : n * (n - 1) / 2);
+      what.textContent = shared
+        ? "mappings: each of " + n + " products maps once to the shared record"
+        : "mappings, if every pair of " + n + " products is connected";
+    }
+
+    slider.addEventListener("input", function () { n = Number(slider.value); show(); move(); });
+    chips.forEach(function (c) { c.addEventListener("click", function () { mode = c.getAttribute("data-mode"); show(); }); });
+    root.hidden = false;
+    show();
+    move(true);
   })();
 })();
