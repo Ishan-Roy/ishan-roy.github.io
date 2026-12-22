@@ -23,6 +23,7 @@
   --color-shadow: oklch(20% 0.02 168 / 0.12);
 
   --font-display: "Overpass", "Helvetica Neue", Arial, system-ui, sans-serif; --font-body: "Overpass", "Helvetica Neue", Arial, system-ui, sans-serif; --font-outlier: var(--font-body);
+  --font-icon: "Material Icons"; --font-icon-outlined: "Material Icons Outlined";
   --display-weight: 600;
   /* radii: Astryx levels, inner 4, element 8, container 12 */
   --radius-inner: 4px; --radius-element: 8px; --radius-card: 12px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;

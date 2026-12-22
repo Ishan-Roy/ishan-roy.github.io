@@ -4,21 +4,19 @@
 <meta charset="utf-8">
 <title>OG image source, rendered to assets/images/og.png at 1200 x 630</title>
 <link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/material-icons.css">
 <style>
 @font-face { font-family: "Overpass"; font-weight: 400 900; font-style: normal; src: url("../../assets/fonts/ir/overpass-latin.woff2") format("woff2"); }
 * { box-sizing: border-box; }
 html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); }
-.card { position: relative; width: 1200px; height: 630px; padding: 72px 80px; background:
-  linear-gradient(var(--color-rule) 1px, transparent 1px) 0 0 / 100% 57px,
-  linear-gradient(90deg, var(--color-rule) 1px, transparent 1px) 0 0 / 57px 100%, var(--color-paper); }
-.card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in oklch, var(--color-paper) 0%, transparent), var(--color-paper) 78%); }
+.card { position: relative; width: 1200px; height: 630px; padding: 72px 80px; background: var(--color-paper); }
 .copy { position: relative; z-index: 2; }
 h1 { margin: 0; font-size: 132px; line-height: 1; font-weight: 600; letter-spacing: var(--tracking-display); }
 p { margin: 28px 0 0; max-width: 20ch; font-size: 44px; line-height: 1.25; color: var(--color-ink-2); }
 .route { position: absolute; z-index: 2; left: 0; right: 0; bottom: 70px; height: 190px; }
 .route > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .plate { position: absolute; width: 76px; height: 76px; margin: -38px 0 0 -38px; display: grid; place-items: center; border-radius: 12px; background: var(--color-field); color: var(--color-field-ink); font-size: 36px; font-weight: 600; box-shadow: 0 0 0 5px var(--color-paper), 0 0 0 8px var(--color-field); }
-.plate svg { width: 40px; height: 40px; fill: currentColor; }
+.plate .material-icons-outlined { font-size: 40px; }
 .sign { position: absolute; z-index: 2; right: 80px; top: 64px; font-size: 26px; font-weight: 600; color: var(--color-ink-2); }
 </style>
 </head>
@@ -26,20 +24,21 @@ p { margin: 28px 0 0; max-width: 20ch; font-size: 44px; line-height: 1.25; color
 <div class="card">
   <div class="copy">
     <h1>Ishan Roy</h1>
-    <p>Android apps and websites. Two are live today.</p>
+    <p>I design how systems share data, and I still build apps.</p>
   </div>
   <div class="route">
     <svg viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M -40 150 H 336 L 420 80 H 684 L 768 150 H 1020 L 1104 80" fill="none" stroke="var(--color-paper)" stroke-width="22" stroke-linejoin="round"/>
-      <path d="M -40 150 H 336 L 420 80 H 684 L 768 150 H 1020 L 1104 80" fill="none" stroke="var(--color-accent)" stroke-width="14" stroke-linejoin="round"/>
+      <path d="M -40 80 H 110 L 180 150 H 420 L 490 80 H 710 L 780 150 H 1020 L 1090 80 H 1125" fill="none" stroke="var(--color-paper)" stroke-width="22" stroke-linejoin="round"/>
+      <path d="M -40 80 H 110 L 180 150 H 420 L 490 80 H 710 L 780 150 H 1020 L 1090 80 H 1125" fill="none" stroke="var(--color-accent)" stroke-width="14" stroke-linejoin="round"/>
     </svg>
-    <span class="plate" style="left:84px;top:150px">1</span>
-    <span class="plate" style="left:252px;top:150px">2</span>
-    <span class="plate" style="left:420px;top:80px">3</span>
-    <span class="plate" style="left:600px;top:80px">4</span>
-    <span class="plate" style="left:768px;top:150px">5</span>
-    <span class="plate" style="left:936px;top:150px">6</span>
-    <span class="plate" style="left:1104px;top:80px"><svg viewBox="0 -960 960 960"><path d="M140-160q-24 0-42-18t-18-42v-520q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H140Zm680-525L496-473q-4 2-7.500 3.500T480-468q-5 0-8.500-1.500T464-473L140-685v465h680v-465ZM480-522l336-218H145l335 218Z"/></svg></span>
+    <span class="plate" style="left:75px;top:80px"><span class="material-icons-outlined">account_tree</span></span>
+    <span class="plate" style="left:225px;top:150px">1</span>
+    <span class="plate" style="left:375px;top:150px">2</span>
+    <span class="plate" style="left:525px;top:80px">3</span>
+    <span class="plate" style="left:675px;top:80px">4</span>
+    <span class="plate" style="left:825px;top:150px">5</span>
+    <span class="plate" style="left:975px;top:150px">6</span>
+    <span class="plate" style="left:1125px;top:80px"><span class="material-icons-outlined">mail</span></span>
   </div>
 </div>
 </body>

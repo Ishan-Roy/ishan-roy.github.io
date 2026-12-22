@@ -6,8 +6,8 @@
    "height": 900,
    "width": 1440,
    "reduced": false,
-   "scroll": 8382,
-   "firstBytes": 400087,
+   "scroll": 12217,
+   "firstBytes": 599315,
    "samples": 0,
    "shape": {
     "type": [
@@ -19,12 +19,12 @@
     "bands": [
      72,
      900,
-     1764,
-     5695,
-     6563,
-     7007,
-     7735,
-     8386
+     1740,
+     3581,
+     5012,
+     9513,
+     10934,
+     12220
     ],
     "menu": [
      [
@@ -34,15 +34,21 @@
       4
      ],
      [
-      74,
+      66,
       2,
-      2,
+      3,
       5
      ],
      [
-      78,
+      70,
       2,
-      3,
+      5,
+      5
+     ],
+     [
+      77,
+      2,
+      4,
       5
      ],
      [
@@ -78,11 +84,11 @@
     ],
     "rhythm": [
      92,
-     96,
-     437,
-     97,
-     49,
-     81
+     93,
+     205,
+     159,
+     500,
+     158
     ],
     "tones": [
      30,
@@ -94,59 +100,60 @@
      26,
      28,
      30,
-     30,
-     30,
-     30,
-     30,
-     30,
-     29,
      29,
      30,
      30,
-     28,
-     28,
-     28,
+     29,
+     30,
+     30,
+     29,
+     30,
+     30,
+     29,
+     27,
+     29,
      28,
      28,
      29
     ],
     "accent": null
    },
-   "controls": 57,
+   "controls": 64,
    "findings": [],
    "counts": {},
-   "inspectMs": 1355,
+   "inspectMs": 1432,
    "image": "desktop.jpg",
    "frames": [
     0,
-    435,
-    871,
-    1306,
-    1741,
-    2177,
-    2612,
-    3048,
-    3483,
-    3918,
-    4354,
-    4789,
-    5224,
-    5660,
-    6095,
-    6531,
-    6966,
-    7401,
-    7837,
-    8382
+    609,
+    1218,
+    1827,
+    2436,
+    3045,
+    3654,
+    4263,
+    4872,
+    5481,
+    6090,
+    6698,
+    7307,
+    7916,
+    8525,
+    9134,
+    9743,
+    10352,
+    10961,
+    11570,
+    12217
    ],
-   "elapsedMs": 5475
+   "elapsedMs": 5391
   },
   {
    "height": 844,
    "width": 390,
    "reduced": false,
-   "scroll": 10710,
-   "firstBytes": 343060,
+   "scroll": 16535,
+   "firstBytes": 542288,
    "samples": 0,
    "shape": {
     "type": [
@@ -157,13 +164,13 @@
     ],
     "bands": [
      72,
-     1209,
-     2225,
-     7228,
-     8202,
-     8679,
-     9631,
-     10408
+     1281,
+     2381,
+     4903,
+     6526,
+     12212,
+     14210,
+     16159
     ],
     "menu": [
      [
@@ -173,15 +180,21 @@
       4
      ],
      [
-      57,
+      30,
       2,
-      8,
+      10,
       5
      ],
      [
-      69,
+      44,
       2,
-      10,
+      18,
+      5
+     ],
+     [
+      66,
+      2,
+      13,
       5
      ],
      [
@@ -210,41 +223,41 @@
      6
     ],
     "rhythm": [
-     135,
-     120,
-     593,
-     115,
-     57,
-     113
+     143,
+     130,
+     299,
+     192,
+     674,
+     237
     ]
    },
-   "controls": 49,
+   "controls": 55,
    "findings": [],
    "counts": {},
-   "inspectMs": 1269,
+   "inspectMs": 1278,
    "image": "phone.jpg",
    "frames": [
     0,
-    935,
-    1871,
-    2806,
-    3741,
-    4677,
-    5612,
-    6548,
-    7483,
-    8418,
-    9354,
-    10710
+    1459,
+    2917,
+    4376,
+    5835,
+    7294,
+    8752,
+    10211,
+    11670,
+    13129,
+    14587,
+    16535
    ],
-   "elapsedMs": 3452
+   "elapsedMs": 3453
   },
   {
    "height": 768,
    "width": 1024,
    "reduced": false,
-   "scroll": 7752,
-   "firstBytes": 343060,
+   "scroll": 11410,
+   "firstBytes": 542288,
    "samples": 0,
    "shape": {
     "type": [
@@ -261,15 +274,21 @@
       5
      ],
      [
-      63,
+      52,
       2,
-      3,
+      4,
       6
      ],
      [
-      69,
+      58,
       2,
-      4,
+      7,
+      6
+     ],
+     [
+      68,
+      2,
+      5,
       6
      ],
      [
@@ -305,26 +324,35 @@
     ],
     "rhythm": [
      91,
-     96,
-     440,
-     118,
-     63,
-     97
+     98,
+     232,
+     182,
+     487,
+     196
     ]
    },
-   "controls": 57,
-   "findings": [],
-   "counts": {},
-   "inspectMs": 1239,
+   "controls": 64,
+   "findings": [
+    {
+     "level": "review",
+     "code": "scattered-copy",
+     "where": "#opening",
+     "what": "5 small text groups spread across the opening. Use one paragraph by the title. Move labels to the next view."
+    }
+   ],
+   "counts": {
+    "scattered-copy": 1
+   },
+   "inspectMs": 1278,
    "image": "1024x768.jpg",
-   "elapsedMs": 1286
+   "elapsedMs": 1365
   },
   {
    "height": 1024,
    "width": 768,
    "reduced": false,
-   "scroll": 10507,
-   "firstBytes": 343060,
+   "scroll": 16527,
+   "firstBytes": 542288,
    "samples": 0,
    "shape": {
     "type": [
@@ -341,15 +369,21 @@
       4
      ],
      [
-      57,
+      42,
       1,
-      4,
+      5,
       4
      ],
      [
-      64,
+      50,
       1,
-      5,
+      9,
+      4
+     ],
+     [
+      62,
+      1,
+      7,
       4
      ],
      [
@@ -384,36 +418,27 @@
      5
     ],
     "rhythm": [
-     117,
-     103,
-     543,
-     91,
-     37,
-     86
+     124,
+     110,
+     250,
+     172,
+     647,
+     161
     ]
    },
-   "controls": 50,
-   "findings": [
-    {
-     "level": "review",
-     "code": "triplet",
-     "where": "#build > div:nth-of-type(1) > div:nth-of-type(2)",
-     "what": "Three equal blocks. Could the work or a comparison explain this better?"
-    }
-   ],
-   "counts": {
-    "triplet": 1
-   },
-   "inspectMs": 1219,
+   "controls": 56,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 1324,
    "image": "768x1024.jpg",
-   "elapsedMs": 1265
+   "elapsedMs": 1372
   },
   {
    "height": 720,
    "width": 320,
    "reduced": true,
-   "scroll": 10541,
-   "firstBytes": 343060,
+   "scroll": 16889,
+   "firstBytes": 542288,
    "samples": 0,
    "shape": {
     "type": [
@@ -430,15 +455,15 @@
       5
      ],
      [
-      47,
+      34,
       2,
-      10,
+      22,
       6
      ],
      [
-      62,
+      60,
       2,
-      12,
+      16,
       6
      ],
      [
@@ -467,18 +492,18 @@
      7
     ],
     "rhythm": [
-     150,
-     139,
-     695,
-     143,
-     71,
-     132
+     160,
+     155,
+     386,
+     232,
+     784,
+     306
     ]
    },
-   "controls": 49,
+   "controls": 54,
    "findings": [],
    "counts": {},
-   "inspectMs": 171,
+   "inspectMs": 217,
    "image": "320x720.jpg",
    "reflow": [
     {
@@ -497,12 +522,12 @@
      "extra": 0
     }
    ],
-   "elapsedMs": 377
+   "elapsedMs": 425
   }
  ],
- "readyMs": 2148,
- "sampledMs": 14003,
- "elapsedMs": 14313,
+ "readyMs": 2103,
+ "sampledMs": 14111,
+ "elapsedMs": 14602,
  "page": "page.jpg",
  "overview": "overview.jpg"
 }

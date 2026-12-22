@@ -78,6 +78,15 @@
     }, { rootMargin: "-40% 0px -45% 0px", threshold: 0 });
     stops.forEach(function (s) { stopObserver.observe(s); });
 
+    /* the thesis plate is current in Experience only; About, the Master's, skills and education have no plate */
+    [["#experience", "#experience"], ["#about", null], ["#msc", null], ["#build", null], ["#education", null]].forEach(function (pair) {
+      var el = $(pair[0]);
+      if (!el) return;
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) setCurrent(pair[1]); });
+      }, { rootMargin: "-40% 0px -45% 0px" }).observe(el);
+    });
+
     if (contact) {
       new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { if (e.isIntersecting) setCurrent("#contact"); });
@@ -190,13 +199,22 @@
   if (copy && mail && label) {
     copy.hidden = false;
     var addr = mail.textContent.trim();
-    var useEl = $("use", copy);
+    var iconEl = $(".icon", copy);
     var timer;
-    function flash(text, icon) {
+    /* a short blur bridges the swap, and the button keeps its width so the links beside it hold still */
+    function swap(text, icon) {
+      if (!copy.style.minWidth) copy.style.minWidth = copy.offsetWidth + "px";
       label.textContent = text;
-      useEl.setAttribute("href", icon);
+      iconEl.textContent = icon;
+      if (reduce || !copy.animate) return;
+      [iconEl, label].forEach(function (el) {
+        el.animate([{ opacity: 0, filter: "blur(2px)" }, { opacity: 1, filter: "blur(0)" }], { duration: 170, easing: "cubic-bezier(0.24, 1, 0.4, 1)" });
+      });
+    }
+    function flash(text, icon) {
+      swap(text, icon);
       clearTimeout(timer);
-      timer = setTimeout(function () { label.textContent = "Copy address"; useEl.setAttribute("href", "#i-copy"); }, 1800);
+      timer = setTimeout(function () { swap("Copy address", "content_copy"); }, 1800);
     }
     function select() {
       var range = document.createRange();
@@ -208,14 +226,14 @@
     copy.addEventListener("click", function () {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(addr).then(
-          function () { flash("Copied", "#i-check"); },
-          function () { select(); flash("Selected, now copy", "#i-copy"); }
+          function () { flash("Copied", "check"); },
+          function () { select(); flash("Selected, now copy", "content_copy"); }
         );
       } else {
         select();
         var ok = false;
         try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-        flash(ok ? "Copied" : "Selected, now copy", ok ? "#i-check" : "#i-copy");
+        flash(ok ? "Copied" : "Selected, now copy", ok ? "check" : "content_copy");
       }
     });
   }

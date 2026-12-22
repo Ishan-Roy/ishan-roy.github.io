@@ -30,5 +30,6 @@
   text-rendering: optimizeLegibility;
   font-feature-settings: "liga";
 }
-.material-icons { font-family: "Material Icons"; }
-.material-icons-outlined { font-family: "Material Icons Outlined"; }
+/* family names live in assets/css/tokens.css, which every page loads first */
+.material-icons { font-family: var(--font-icon); }
+.material-icons-outlined { font-family: var(--font-icon-outlined); }
