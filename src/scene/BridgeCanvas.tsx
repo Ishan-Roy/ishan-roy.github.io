@@ -34,6 +34,7 @@ export function BridgeCanvas() {
       const now = readStory();
       setReading(now.chapter);
       if (now.stand !== getStage().stand) arrange({ stand: now.stand });
+      if (now.joined !== getStage().joined) tell({ joined: now.joined });
       stage.scene?.setView(now);
       stage.scene?.setVisible(!document.hidden && now.seen);
       el.style.visibility = now.seen ? "" : "hidden"; // asleep, so its last picture must not stay behind the text
@@ -59,8 +60,8 @@ export function BridgeCanvas() {
           onReady: () => el.setAttribute("data-ready", ""),
         });
         stage.scene = scene;
-        const { products, piles, stand, step, index } = getStage(); // chosen before the model had loaded
-        scene.arrange({ products, piles, stand });
+        const { piles, stand, step, index } = getStage(); // chosen before the model had loaded
+        scene.arrange({ piles, stand });
         if (index >= 0) scene.point(step, index);
         look();
         off = [onSide((v) => scene.setSide(v)), onMotionChange(() => scene.setStill(isStill())), () => scene.dispose()];

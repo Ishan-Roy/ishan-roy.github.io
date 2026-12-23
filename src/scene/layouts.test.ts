@@ -52,16 +52,14 @@ describe("the numbers told by blocks", () => {
   });
   it("needs 15 links for 6 products, or 6 with a shared record", () => {
     expect(linksFor(6)).toBe(15);
-    for (let n = PRODUCTS.min; n <= PRODUCTS.max; n++) {
-      const [apart, joined] = records(blocks, n);
-      whole(apart);
-      whole(joined);
-      expect(clear(apart)).toBe(true);
-      expect(clear(joined)).toBe(true);
-      // Every link gets the same number of blocks, so the count on screen is the count in the text.
-      expect(apart.filter((s) => s.s[0] < 0.5).length % linksFor(n)).toBe(0);
-      expect(joined.filter((s) => s.s[0] < 0.9)).toHaveLength(n * 7);
-    }
+    const [apart, joined] = records(blocks, PRODUCTS);
+    whole(apart);
+    whole(joined);
+    expect(clear(apart)).toBe(true);
+    expect(clear(joined)).toBe(true);
+    // Every link gets the same number of blocks, so the count on screen is the count in the text.
+    expect(apart.filter((s) => s.s[0] < 0.5).length % linksFor(PRODUCTS)).toBe(0);
+    expect(joined.filter((s) => s.s[0] < 0.9)).toHaveLength(PRODUCTS * 7);
   });
   it("sorts 303 orders into 248 on time and 55 late", () => {
     const late = lateOrders(blocks);

@@ -61,7 +61,7 @@ export interface BridgeScene {
   placeKeystone(): void;
   setView(view: View): void;
   point(step: StepName, index: number): void;
-  arrange(choice: { products?: number; piles?: number; stand?: number }): void;
+  arrange(choice: { piles?: number; stand?: number }): void;
   dispose(): void;
 }
 
@@ -122,7 +122,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
   const blocks = bridge();
   let view = opts.view;
   let steps = story(blocks, view.narrow);
-  const choice = { products: PRODUCTS.start, piles: COUNTS[0] as number, stand: 0 };
+  const choice = { piles: COUNTS[0] as number, stand: 0 };
   /** Which group each block belongs to, and where the groups stand, for pointing at them. */
   interface Group {
     of: number[];
@@ -143,7 +143,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
   let hulls: (readonly (readonly number[])[])[] = [];
   let spread: number[] = []; // how far from the middle each arrangement reaches
   function measure() {
-    const [pairs, shared] = records(blocks, choice.products);
+    const [pairs, shared] = records(blocks, PRODUCTS);
     steps[AT.pairs] = pairs;
     steps[AT.shared] = shared;
     steps[AT.round] = round(blocks, choice.piles);

@@ -32,7 +32,9 @@ function Side({ side, name }: { side: typeof sides.forBusiness | typeof sides.fo
           </li>
         ))}
       </ul>
-      <h4 id={name === "business" ? "tools" : undefined}>Tools</h4>
+      <h4>Skills</h4>
+      <p className="side__tools">{side.skills.join(", ")}</p>
+      <h4 id={name === "business" ? "tools" : undefined}>{side.toolsName}</h4>
       <p className="side__tools">{side.tools.join(", ")}</p>
     </div>
   );

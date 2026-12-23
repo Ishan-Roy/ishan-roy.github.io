@@ -85,7 +85,7 @@ Two pigments that mix like paint.
 ### Hierarchy
 - **Display** (760, clamp(2.6rem, min(5.6vw, 9svh), 6rem), 0.98, at most 9.4em wide): one statement per section.
 - **Body** (480, 1.0625rem and up, at most 25em beside the model): one short paragraph.
-- **Handwriting**: the name, drawn once in the opening, signing off the portrait, degree and employer under it. Nowhere else.
+- **Handwriting**: the name, drawn once in the opening, signing off the portrait and, under it, one result, the employer and the degree. Nowhere else.
 
 ## Layout
 Text sits upper left, the model runs from lower left to upper right, and the signature with its proof sits lower right. On phones and upright tablets, the words, the model and the controls each get their own band. A phone held sideways puts words left and model right. Side margins are clamp(20px, 4vw, 64px). Breakpoints: 760px, 1100px when upright, and 360px. On short screens the word table drops its last rows before the model gets smaller. Spacing steps are multiples of 4px. A model that throws a shadow towards the words keeps extra room on that side.

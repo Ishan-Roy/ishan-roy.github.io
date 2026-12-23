@@ -10,18 +10,19 @@ export const site = {
   cv: "/Ishan-Roy-CV.pdf" as string | null,
 };
 
-export const opening: { headline: Both; line: Both; proof: [Both, Both] } = {
+export const opening: { headline: Both; line: Both; proof: Both[] } = {
   headline: {
     business: "I help business and IT understand each other",
     it: "I turn business needs into systems IT can build",
   },
   line: {
-    business: "I listen to what people need, design how their systems share data, and still build apps.",
-    it: "I do enterprise architecture, domain-driven design and data models, and still build apps.",
+    business: "I listen to what people need, design how their systems share data, and can build the app too.",
+    it: "I design enterprise architecture and data models, and I build apps too.",
   },
   proof: [
+    { business: "From one huge system to seven clear parts", it: "From a 700,000-line monolith to 7 domains" },
+    { business: "My plan for healthcare software at Topicus", it: "My plan for healthcare software at Topicus" },
     { business: "MSc Business IT, University of Twente", it: "MSc Business IT, University of Twente" },
-    { business: "Two healthcare IT roles at Topicus", it: "Architecture and openEHR at Topicus" },
   ],
 };
 
@@ -50,7 +51,7 @@ export const quick = {
   numbers: [
     { n: "8.0", href: "#thesis", what: { business: "out of 10 for my thesis on sharing patient records", it: "out of 10 for my thesis, an openEHR and FHIR architecture" } },
     { n: "12", href: "#thesis", what: { business: "experts reviewed my thesis design", it: "experts reviewed the architecture" } },
-    { n: "700,000", href: "#experience", what: { business: "lines of code in the healthcare system I planned to divide", it: "lines of code in the monolith I planned to split" } },
+    { n: "700,000", href: "#experience", what: { business: "lines of code in one healthcare system, and my plan to divide it", it: "lines of code in one monolith, and my plan to split it" } },
   ],
 };
 
@@ -113,10 +114,9 @@ export const thesis = {
     it: "12 experts reviewed it. Their highest score, 4.1 out of 5, was for scaling better than point-to-point integration. The thesis was graded 8.0 out of 10.",
   },
   steps: [
-    { business: "translations, if every pair of products is connected", it: "mappings, point to point" },
-    { business: "translations, if each connects once to the shared record", it: "mappings, each product to the shared record" },
+    { label: { business: "translations to build", it: "mappings, point to point" }, more: { business: "If six products all connect to each other", it: "If six products all connect to each other" } },
+    { label: { business: "with one shared record", it: "mappings, one shared record" }, more: { business: "If the same six each connect once", it: "If the same six each connect once" } },
   ],
-  note: "Simplified sketch",
 };
 
 export const persona = {
@@ -156,7 +156,7 @@ export const orders = {
 };
 
 export const zwolle = {
-  role: "Coursework for Business Case Development for IT Projects in my Master's, 2024. A study case, not a commission from the city.",
+  role: "Coursework for Business Case Development for IT Projects in my Master's, 2024",
   title: {
     business: "A \u20ac40.4 million plan, and everyone it has to work for",
     it: "Business case for a \u20ac40.4 million plan in Zwolle",
@@ -184,8 +184,8 @@ export interface AppText {
 export const apps = {
   title: { business: "Apps you can play with", it: "Apps you can run right here" },
   line: {
-    business: "Six projects from my Bachelor's. Every demo here is a sketch I made for this page.",
-    it: "Six projects from my B.Tech. Every demo here is a sketch I made for this page.",
+    business: "Six projects from my Bachelor's, rebuilt small so you can try them right here.",
+    it: "Six projects from my B.Tech, rebuilt small so you can try them in the browser.",
   },
   list: [
     {
@@ -193,7 +193,7 @@ export const apps = {
       line: { business: "Makes photos smaller, and crops them. I published it on Google Play.", it: "An image compression and crop app for Android that I published on Google Play." },
     },
     {
-      id: "p2", name: "AYNA", slides: "/prAYNA.html", note: "Still online",
+      id: "p2", name: "AYNA", slides: "/prAYNA.html", note: "Live today: open it and look around",
       line: {
         business: "All You Need for Agronomy: weather, government schemes and crop information for Indian farmers, in one website.",
         it: "All You Need for Agronomy: a website in HTML, CSS and JavaScript with weather, government schemes and crop information for Indian farmers.",
@@ -207,7 +207,7 @@ export const apps = {
       },
     },
     {
-      id: "p4", name: "GeoPos", slides: "/prGeoPos.html", note: "Group project. In this sketch nobody is really called",
+      id: "p4", name: "GeoPos", slides: "/prGeoPos.html", note: "Group project. Press SOS freely: this demo calls nobody",
       line: {
         business: "Shows where you and your friends and family are on a map. SOS informs three people.",
         it: "Location sharing with friends and family, built with Google Maps and Firebase Realtime Database. SOS informs three people.",
@@ -235,16 +235,20 @@ export const sides = {
       { name: "Architecture and analysis", what: "Workshops, requirements, business cases and ArchiMate views that business and tech can both read.", links: [["#experience", "My work at Topicus"]] },
       { name: "UI and UX", what: "Screens for phones and the browser, like the ones you can press and drag on this page.", links: [["#p1", "ShrinkPic"], ["#p4", "GeoPos"], ["#p6", "CountDown"]] },
     ],
-    tools: ["ArchiMate", "Tableau", "Jira"],
+    skills: ["Enterprise architecture", "stakeholder analysis", "requirements management", "business case development", "digital strategy"],
+    toolsName: "Frameworks and tools",
+    tools: ["ArchiMate", "TOGAF", "Tableau", "Jira", "Confluence"],
   },
   forIt: {
     name: "On the IT side",
     services: [
       { name: "Data", what: "Data models, dashboards and pipelines in SQL, Python and Tableau.", links: [["#msc", "My Master's projects"]] },
       { name: "Android apps", what: "Apps for Android phones, from photo compression to location sharing with an SOS.", links: [["#p3", "Anubhav"], ["#p5", "Keep In Check"]] },
-      { name: "Websites", what: "I build websites and keep them running.", links: [["#p2", "AYNA"]] },
+      { name: "Websites", what: "Websites built from the first line of code and kept online.", links: [["#p2", "AYNA"]] },
     ],
-    tools: ["Python", "SQL", "PostgreSQL", "Java", "C++", "HTML, CSS and JavaScript", "Android development", "Firebase", "Microsoft Azure", "GitHub"],
+    skills: ["Solution architecture", "Domain-Driven Design", "data modelling", "enterprise integration patterns", "HL7 FHIR", "openEHR"],
+    toolsName: "Languages and tools",
+    tools: ["Python", "SQL", "PostgreSQL", "Java", "C", "C++", "HTML, CSS and JavaScript", "Android Studio", "Firebase", "Microsoft Azure", "GitHub"],
   },
   more: { business: "Smaller projects", it: "Smaller projects" },
   projects: [
@@ -267,7 +271,6 @@ export const sides = {
   ],
 };
 
-const coursera = "https://www.coursera.org/account/accomplishments/certificate/";
 /** The way here, in order. `more` is where the page tells the rest of it. */
 export const way = {
   title: { business: "I started on the IT side and walked over to yours", it: "I started on your side and walked over to business" },
@@ -281,8 +284,8 @@ export const way = {
       what: ["CGPA 8.55 out of 10, and programme representative.", "Led steering and software for Team GarVIT, All India Rank 3 at SAE e-Baja.", "Competed in Google Hash Code and Kick Start Round E in 2021."],
       more: ["#work", "The apps I made there"],
     },
-    { name: "IT Intern", where: "National Academy of Broadcasting and Multimedia", when: "Jun to Jul 2022", what: ["Developed and maintained software for government use with the academy's IT team."] },
-    { name: "Mobile Development Intern", where: "The Sparks Foundation, remote", when: "May to Jun 2023", what: ["Built transaction history and transaction IDs for a fintech app in Java."] },
+    { name: "Information Technology Intern", where: "National Academy of Broadcasting and Multimedia", when: "Jun to Jul 2022", what: ["Developed and maintained software for government use with the academy's IT team."] },
+    { name: "Mobile Application Development Intern", where: "The Sparks Foundation, remote", when: "May to Jun 2023", what: ["Built transaction history and transaction IDs for a fintech app in Java."] },
     {
       name: "MSc Business Information Technology", where: "University of Twente, Enschede", when: "2024 to 2026",
       what: ["Specialised in IT management and enterprise architecture."], more: ["#msc", "My Master's projects"],
@@ -298,16 +301,21 @@ export const way = {
   ] as { name: string; where: string; when: string; what: string[]; more?: [string, string] }[],
 };
 
+const coursera = "https://www.coursera.org/verify/";
 export const study = {
   school: "School: Kendriya Vidyalaya, Delhi. Class X in 2017 and Class XII in 2019.",
-  certTitle: "Four certificates you can verify",
+  certTitle: "Eight certificates you can check yourself",
+  /** Four on cloud and security, then four on code: one row each on a wide window. */
   certs: [
-    { name: "30 Days of Google Cloud", by: "Winner", when: "2021 to 2022", href: "https://verification.givemycertificate.com/v/040b5538-6e95-4788-90e0-ecb389c4243c" },
-    { name: "Getting Started with AWS Machine Learning", by: "Coursera", when: "Aug 2021", href: coursera + "BNZTBG5LT5BQ" },
-    { name: "Introduction to Augmented Reality and ARCore", by: "Google, on Coursera", when: "Oct 2020", href: coursera + "C34U4WR3AF5X" },
-    { name: "HTML, CSS, JavaScript for Web Developers", by: "Coursera", when: "Jul 2020", href: coursera + "4T6UHKTMSAF4" },
+    { name: "Azure Fundamentals (AZ-900)", by: "Microsoft, Jun 2022", href: "https://www.credly.com/badges/1dda6b42-90c4-4253-b5f3-b592aaa4cae5" },
+    { name: "30 Days of Google Cloud", by: "Google Developer Student Clubs, Aug 2021", href: "https://certificate.givemycertificate.com/c/196f37f2-9a26-4ebb-9074-1d29037c4ff0" },
+    { name: "Getting Started with AWS Machine Learning", by: "Amazon Web Services, May 2021", href: "https://www.coursera.org/account/accomplishments/certificate/YL5A2YFHF6BN" },
+    { name: "Introduction to Cybersecurity", by: "Cisco, Jan 2021", href: "https://www.credly.com/badges/ad42ca8f-a219-4956-b68a-55d74ec34216" },
+    { name: "Java Programming: Solving Problems with Software", by: "Duke University, Aug 2020", href: `${coursera}G4HPRXBFVAFE` },
+    { name: "C for Everyone: Programming Fundamentals", by: "University of California, Santa Cruz, Oct 2020", href: `${coursera}9DKWRERJWVKG` },
+    { name: "Crash Course on Python", by: "Google, Aug 2020", href: `${coursera}NTNCCL3S8M3S` },
+    { name: "HTML, CSS, and JavaScript for Web Developers", by: "Johns Hopkins University, Jul 2020", href: `${coursera}HHCR5CPT4PWH` },
   ],
-  also: "I also hold Microsoft Azure Fundamentals (AZ-900) and have finished Cisco's Introduction to Cybersecurity and Google's Crash Course on Python.",
 };
 
 export const contact = {

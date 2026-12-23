@@ -49,6 +49,8 @@ export interface Story extends View {
   seen: boolean;
   /** which place on the way here the reader has come to */
   stand: number;
+  /** The thesis shows its second picture. */
+  joined: boolean;
 }
 /** Words leave, then the blocks travel, then the next words arrive. */
 const TRAVEL: [number, number] = [0.17, 0.83];
@@ -63,6 +65,7 @@ export function readStory(): Story {
   const stages = parts.map((c) => frameOf(c.el.querySelector("[data-stage]")));
   let step = 0;
   let stand = 0;
+  let joined = false;
   let gone = false;
   let underway = false; // the blocks are still on their way, so nothing further down can have them yet
   let reading = parts[0].key;
@@ -91,6 +94,7 @@ export function readStory(): Story {
       step = come < 1 ? c.first - 1 + come : c.first + inside;
       if (come === 1) gone = false;
     }
+    if (c.key === "thesis") joined = inside >= 0.5;
     if (c.key === "path") stand = Math.min(PLACES - 1, Math.floor(run * PLACES));
     const show = clamp((enter - 0.76) / 0.2) * clamp(1 - (h * 0.96 - box.bottom) / (h * 0.24));
     c.el.style.setProperty("--show", show.toFixed(3));
@@ -111,6 +115,7 @@ export function readStory(): Story {
     chapter: reading,
     seen: (k === 0 && boxes[0].bottom > 0) || (!gone && inside(from)) || inside(to),
     stand,
+    joined,
   };
 }
 

@@ -1,6 +1,6 @@
 import { useSyncExternalStore, type FocusEvent, type MouseEvent as Click, type PointerEvent as Pointer } from "react";
 import type { BridgeScene } from "./bridge-scene";
-import { COUNTS, PRODUCTS, type StepName } from "./layouts";
+import { COUNTS, type StepName } from "./layouts";
 
 /** What the page and the 3D stage tell each other. */
 interface Facts {
@@ -8,11 +8,11 @@ interface Facts {
   ended: boolean; // and at the end of the page
   step: StepName; // which arrangement is being pointed at, and which part of it (-1: none)
   index: number;
-  products: number;
+  joined: boolean; // the thesis: every product now connects to the shared record
   piles: number;
   stand: number; // which place on the way here
 }
-let facts: Facts = { placed: false, ended: false, step: "seven", index: -1, products: PRODUCTS.start, piles: COUNTS[0], stand: 0 };
+let facts: Facts = { placed: false, ended: false, step: "seven", index: -1, joined: false, piles: COUNTS[0], stand: 0 };
 const listeners = new Set<() => void>();
 const first = facts;
 
@@ -26,7 +26,7 @@ export function pointAt(step: StepName, index: number) {
   tell({ step, index });
   stage.scene?.point(step, index);
 }
-export function arrange(choice: { products?: number; piles?: number; stand?: number }) {
+export function arrange(choice: { piles?: number; stand?: number }) {
   tell(choice);
   stage.scene?.arrange(choice);
 }

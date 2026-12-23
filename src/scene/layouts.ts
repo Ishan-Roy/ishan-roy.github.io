@@ -369,7 +369,7 @@ export function split(blocks: Block[]): [Spot[], Spot[], Spot[]] {
 }
 
 /** The thesis: products joined in pairs, or each joined once to a shared record. */
-export const PRODUCTS = { min: 3, max: 10, start: 6 };
+export const PRODUCTS = 6;
 export const linksFor = (n: number) => (n * (n - 1)) / 2;
 const RING = 8.6;
 const WIRES = 182; // blocks that become links; the others are the products themselves
@@ -585,7 +585,7 @@ export const asSpots = (blocks: Block[]): Spot[] => blocks.map((b, i) => ({ p: i
 
 export function story(blocks: Block[], narrow = false): Spot[][] {
   const [one, two, seven] = split(blocks);
-  const [pairs, shared] = records(blocks, PRODUCTS.start);
+  const [pairs, shared] = records(blocks, PRODUCTS);
   const [scatter, alike] = people(blocks);
   const [all, sorted] = orders(blocks);
   const end = asSpots(blocks);

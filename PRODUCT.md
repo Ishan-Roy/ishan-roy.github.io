@@ -46,7 +46,7 @@ Name: Ishan Roy. Mark: assets/images/logo/IR.png. Contact: ishanroy99@yahoo.com 
 - GeoPos: location sharing and tracking Android app with an SOS that informs three people, built with Google Maps and Firebase Realtime Database (slides: prGeoPos.html). Group project; claim authorship carefully.
 - Keep In Check: employee management and attendance tracking for small and medium businesses.
 - CountDown: countdown timer Android app.
-- Four certificates with verification links, listed on the page. B.Tech CSE, VIT Bhopal (2019 to 2023). MSc Business Information Technology, University of Twente (2024 to 2026).
+- Eight certificates with verification links, listed on the page. B.Tech CSE, VIT Bhopal (2019 to 2023). MSc Business Information Technology, University of Twente (2024 to 2026).
 - Absent and not to be fabricated: testimonials, user counts, download counts, press, logos of employers.
 
 ## Product Principles

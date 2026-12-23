@@ -38,7 +38,7 @@ export const projects: Project[] = [
     file: "prKIC", back: "p5", name: "Keep In Check",
     about: "Keep In Check, employee management and attendance tracking for small and medium businesses.",
     line: "Employee management and attendance tracking for small and medium businesses, as an Android app.",
-    note: "There are no slides for this project online yet.",
+    note: "One of six projects from my Bachelor's.",
     picture: { src: "/assets/images/portfolio/keepInCheck.png", alt: "Keep In Check logo: the letters KIC with a figure in the middle", width: 390, height: 532 },
   },
 ];

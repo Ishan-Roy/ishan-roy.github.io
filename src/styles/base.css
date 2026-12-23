@@ -114,7 +114,7 @@ html:not(.js) :is(.switch, .opening__tools) { display: none; }
 .light::after { opacity: var(--side); background: radial-gradient(85% 100% at 58% 42%, transparent 28%, #0d2f9e 74%, #08206f 100%); }
 main { position: relative; z-index: 1; pointer-events: none; }
 /* text can be selected and controls used; everywhere else the pointer reaches the blocks */
-main :is(a, button, input, label, h1, h2, h3, p, li, dl, iframe, img, [data-solid]) { pointer-events: auto; }
+main :is(a, button, input, label, h1, h2, h3, p, li, dl, table, iframe, img, [data-slot="slider"], [data-solid]) { pointer-events: auto; }
 /* no 3D in this browser: nothing to place or pause, so no room for a model and no controls */
 [data-flat] :is(.scene, .opening__stage, .opening__tools, .contact__place, [data-stage]) { display: none !important; }
 .opening__stage { display: none; }

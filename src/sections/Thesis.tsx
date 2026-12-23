@@ -1,38 +1,40 @@
-import { Slider } from "@/components/ui/slider";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { thesis } from "@/content/site";
+import { travelTo } from "@/motion/travel";
 import { linksFor, PRODUCTS } from "@/scene/layouts";
-import { arrange, useStage } from "@/scene/stage";
+import { useStage } from "@/scene/stage";
+import { restingPlace } from "@/scene/story";
 import { Say } from "@/translator/Say";
 import { Chapter } from "./Chapter";
 
-/** The thesis: products wired in pairs, then each joined once to a shared record. */
+/** The thesis: products wired in pairs, then each joined once to a shared record. Scrolling or pressing goes from one to the other. */
 export function Thesis() {
-  const { products } = useStage();
+  const { joined } = useStage();
   return (
     <Chapter name="thesis" id="thesis" role={thesis.role} title={thesis.title} line={thesis.line}>
       <p className="proven">
         <Say text={thesis.proof} />
       </p>
-      <div className="counter" aria-live="polite">
-        {[linksFor(products), products].map((n, i) => (
-          <p key={i}>
+      <ToggleGroup
+        aria-label="What the blocks show"
+        className="counts"
+        orientation="vertical"
+        spacing={0}
+        value={[joined ? "1" : "0"]}
+        onValueChange={(v) => v[0] && travelTo(() => restingPlace("thesis", Number(v[0])), 0.9)}
+      >
+        {[linksFor(PRODUCTS), PRODUCTS].map((n, i) => (
+          <ToggleGroupItem key={n} value={String(i)} className="counts__one">
             <strong>{n}</strong>
-            <Say text={thesis.steps[i]} />
-          </p>
+            <span>
+              <Say text={thesis.steps[i].label} />
+              <small>
+                <Say text={thesis.steps[i].more} />
+              </small>
+            </span>
+          </ToggleGroupItem>
         ))}
-      </div>
-      <div className="amount">
-        <Slider
-          aria-label="Number of products"
-          min={PRODUCTS.min}
-          max={PRODUCTS.max}
-          step={1}
-          value={products}
-          onValueChange={(products) => arrange({ products })}
-        />
-        <span className="amount__n">{products} products</span>
-      </div>
-      <p className="note">{thesis.note}</p>
+      </ToggleGroup>
     </Chapter>
   );
 }
