@@ -1,0 +1,150 @@
+---
+name: Ishan Roy, The Bridge
+description: Two banks of blocks, business and IT, and the bridge one person builds between them.
+colors:
+  latte: "#d3a676"
+  cobalt: "#1746d1"
+  espresso: "#4a2c1d"
+  caramel: "#b8743a"
+  coffee: "#6f4329"
+  milk: "#f0dcc0"
+  white: "#ffffff"
+typography:
+  display-business:
+    fontFamily: "Mona Sans Variable, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(2.6rem, min(5.6vw, 9svh), 6rem)"
+    fontWeight: 760
+    lineHeight: 0.98
+    letterSpacing: "-0.03em"
+  display-it:
+    fontFamily: "Hubot Sans Variable, Mona Sans Variable, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(2.6rem, min(5.6vw, 9svh), 6rem)"
+    fontWeight: 760
+    lineHeight: 0.98
+    letterSpacing: "-0.03em"
+  body:
+    fontFamily: "Mona Sans Variable, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 480
+    lineHeight: 1.5
+rounded:
+  md: "6px"
+  lg: "8px"
+  switch: "12px"
+spacing:
+  unit: "4px"
+components:
+  button-primary:
+    backgroundColor: "{colors.espresso}"
+    textColor: "{colors.latte}"
+    rounded: "{rounded.lg}"
+    height: "52px"
+  button-primary-it:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.cobalt}"
+    rounded: "{rounded.lg}"
+    height: "52px"
+---
+
+# Design System: Ishan Roy, The Bridge
+
+## Overview
+**Creative North Star: "The Bridge"**
+
+Business stands on one bank and IT on the other. Both are built from the same blocks, and so is the bridge between them. The visitor chooses which bank to read from, and the whole page follows: words, typeface, colour and viewpoint.
+
+The page is a full field of one strong colour with solid, lit blocks standing on it. It is physical and a little playful: blocks can be pushed, thrown and put in place. The text stays large, short and calm.
+
+**Key Characteristics:**
+- One colour floods the screen, lit like a place: late sun on latte for business, clear light on cobalt for IT.
+- One set of 303 blocks, rearranged and never swapped out, with small block people living on it.
+- The translator switch is the signature and stays in reach on every screen.
+
+## Colors
+Two pigments that mix like paint.
+
+### Primary
+- **Latte** (#d3a676): the page behind the business side, and one of its block colours. Text on it is espresso.
+- **Cobalt** (#1746d1): the IT bank and the page behind it. Text on it is white.
+
+### Neutral
+- **Espresso** (#4a2c1d): text and filled controls on latte, and the darkest business blocks.
+- **Caramel** (#b8743a), **coffee** (#6f4329) and **milk** (#f0dcc0): business blocks only. Never a page colour: coffee and cobalt are equally dark, so the flip would lose its contrast.
+- **White** (#ffffff): text and filled controls on cobalt, and the one missing block.
+
+### Named Rules
+**The Shared Colour Rule.** Teal belongs to the bridge. It only appears where latte and cobalt meet, and it comes from the generated pigment ramp (`scripts/palette.mjs`), never picked by hand.
+
+**The Light Rule.** The page colour is lit, never flat. On latte, a pool of light at the upper left only ever lightens it. On cobalt, the edges only ever deepen. So words always gain contrast from the light. The sun in the model comes from the same side.
+
+**The One White Block Rule.** On the model, white marks the last block and nothing else.
+
+## Typography
+**Business Font:** Mona Sans. **IT Font:** Hubot Sans. They are drawn as a human and machine pair, so the page changes voice without changing size or place. Digits are always Mona Sans, because Hubot's barred zero reads as a theta. Both are self-hosted.
+
+### Hierarchy
+- **Display** (760, clamp(2.6rem, min(5.6vw, 9svh), 6rem), 0.98, at most 9.4em wide): one statement per section.
+- **Body** (480, 1.0625rem and up, at most 25em beside the model): one short paragraph.
+- **Handwriting**: the name, drawn once in the opening, signing off the portrait, degree and employer under it. Nowhere else.
+
+## Layout
+Text sits upper left, the model runs from lower left to upper right, and the signature with its proof sits lower right. On phones and upright tablets, the words, the model and the controls each get their own band. A phone held sideways puts words left and model right. Side margins are clamp(20px, 4vw, 64px). Breakpoints: 760px, 1100px when upright, and 360px. Spacing steps are multiples of 4px. A model that throws a shadow towards the words keeps extra room on that side.
+
+Both languages always take up space, so flipping never moves what is below. Keep the two versions of a title to the same number of lines, or the shorter one leaves a gap.
+
+## Elevation & Depth
+No interface shadows. Depth comes from the model: its blocks are lit and cast one shadow on the page colour.
+
+## Shapes
+Small, sturdy corners (8px, and 12px round the switch), echoing the softened edges of the blocks.
+
+## Components
+### Buttons
+Solid and direct. Filled in the text colour, 52px high, pressed state scales to 0.97. The secondary action is an underlined link. Small controls have a 1px outline or none, and are 44px high.
+
+### Translator switch
+Two sides, Business and IT, in one solid track with a sliding plate. It is two toggle buttons, so it works from the keyboard and says which side is pressed. Shared words travel to their new place and the others leave and arrive.
+
+### Block model
+One 3D stage stands behind the whole page, seen from above in perspective. The camera leans with the pointer, can be dragged up to about 34 degrees either way and swings back, and walks half a circle round the model when the reader changes side. Scrolling rearranges the blocks from one chapter to the next, and every change can stop halfway and run backwards. In a chapter it stops drawing once nothing moves. On touch, up and down always scrolls the page.
+
+### Arrival
+The headline, line and buttons rise into place by position only, so they can be read from the first frame. The camera comes in from the side and settles in three seconds, by the clock. Scrolling away cuts it short.
+
+### Header
+Transparent over the chapters. Where words scroll past underneath, it gets a band painted with the page's own light, fading out at the bottom. No blur. Up to 1100px the links move into a menu that opens from the right and follows the finger.
+
+### Contact in the header
+On wide screens, "Email me" appears in the header once the opening's own button has scrolled away.
+
+### People
+Small block figures live on both banks. They queue at the gap until the last block is placed, then cross, and the parcel each one carries takes the bridge's colour at that spot. They belong to the two bridges, in the opening and in contact. If nobody places the last block, it goes in by itself after nine seconds.
+
+### Apps
+Six tiles in one row, each with a line drawing that answers the pointer. The chosen tile fills with the text colour and its app opens below, as something to try where there is a demo. The blocks lie flat as the shelf under the tiles. On phones the row scrolls sideways.
+
+### Line drawings
+Hairline figures, in the text colour, for the six apps and the four smaller projects only. The big stories are told by the blocks.
+
+### Tour
+"Show me around" scrolls the page from chapter to chapter. Any key, touch or wheel ends it, and a stop button stays in view.
+
+### Fallbacks
+Without 3D the sections become plain text at their natural height, and controls that need the model go. Readers who set much larger text in their browser get that same plain layout, with the links moved into the menu. Without JavaScript both languages are shown one under the other, a text that is the same in both only once, and all six apps are open.
+
+## Motion
+Only position, scale and opacity move. Feedback on a press takes 140 to 160ms, things that appear 220 to 320ms, the menu 380ms in and 300ms out. Curves: cubic-bezier(0.23, 1, 0.32, 1) for arriving, cubic-bezier(0.77, 0, 0.175, 1) for travelling. A button keeps its width when its words change.
+
+## Do's and Don'ts
+### Do:
+- **Do** write every explanation twice, for business and for IT, with the same facts.
+- **Do** let every movement be interrupted and reversed.
+- **Do** show the finished state at once under reduced motion or when motion is paused.
+- **Do** keep email and CV readable and clickable before any effect has loaded.
+
+### Don't:
+- **Don't** put text or controls on top of blocks.
+- **Don't** add a third page colour.
+- **Don't** place a Hairline figure beside a project the blocks already tell.
+- **Don't** use generated background patterns, glass panels, cards with shadows, or gradients on text and controls. The one light on the page colour is the only gradient.
+- **Don't** show client counts, ratings, stock avatars or partner logos. Proof is a real fact with a source.

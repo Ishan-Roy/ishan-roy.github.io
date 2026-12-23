@@ -1,62 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-read="business" data-tone="dark">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Anubhav | Ishan Roy</title>
     <meta name="description" content="Anubhav, an augmented reality Android app for learning: project slides.">
     <meta name="robots" content="noindex, follow">
-    <meta name="theme-color" content="#eff2ed">
-    <meta name="color-scheme" content="light">
-    <link rel="icon" type="image/png" href="assets/images/logo/IR.png">
-    <link rel="preload" href="assets/fonts/ir/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/tokens.css">
-    <link rel="stylesheet" href="assets/css/base.css">
-    <link rel="stylesheet" href="assets/css/ir.css">
+    <meta name="theme-color" content="#d3a676">
+    <link rel="icon" type="image/png" href="/assets/images/IR.png">
 </head>
-<body class="pp-page">
-    <a class="skip" href="#main">Skip to content</a>
-
-    <header class="bar is-stuck" id="bar">
-        <div class="container bar__in">
-            <a class="bar__brand" href="index.html" aria-label="Ishan Roy, home">
-                <img src="assets/images/logo/IR.png" alt="" width="36" height="36">
-            </a>
-            <nav class="bar__nav" aria-label="Main">
-                <a href="index.html#about">About</a>
-                <a href="index.html#experience">Experience</a>
-                <a href="index.html#msc">Projects</a>
-                <a href="index.html#contact">Contact</a>
-                <a class="btn btn--line" href="mailto:ishanroy99@yahoo.com">Email me</a>
-            </nav>
-        </div>
-    </header>
-
-    <main class="pp" id="main">
-        <div class="container">
-            <div class="pp__head">
-                <div class="pp__id">
-                    <span class="plate" aria-hidden="true">3</span>
-                    <h1>Anubhav</h1>
-                </div>
-                <p class="pp__line">An augmented reality Android app for learning and entertainment, with 3D anatomy models such as a heart and lungs.</p>
-                <p class="pp__facts">Built with Google ARCore and Sceneform in Android Studio.</p>
-            </div>
-            <figure class="deck"><iframe src="https://www.canva.com/design/DAFYgEMde-Y/view?embed" title="Anubhav project slides" loading="lazy" allowfullscreen allow="fullscreen"></iframe></figure>
-            <div class="pp__more">
-                <a class="link" href="https://www.canva.com/design/DAFYgEMde-Y/view" target="_blank" rel="noopener">Open the slides on Canva<span class="visually-hidden"> (opens in a new tab)</span></a>
-                <a class="link" href="index.html#p3">Back to the route</a>
-            </div>
-        </div>
-    </main>
-
-    <footer class="foot">
-        <div class="container">
-            <span>&copy; <span id="year">2026</span> Ishan Roy. Plain HTML, CSS and JavaScript, set in Overpass.</span>
-            <span><a href="https://github.com/RoyIshan/royishan.github.io" target="_blank" rel="noopener">Source on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></span>
-            <a href="index.html">Back to the route</a>
-        </div>
-    </footer>
-    <script>document.getElementById("year").textContent=new Date().getFullYear()</script>
+<body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/entry-project.ts"></script>
 </body>
 </html>
