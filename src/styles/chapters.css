@@ -1,0 +1,134 @@
+/* ---------- chapters told by the blocks: words on one side, the model on the other ---------- */
+.title, .chapter__title { font-size: clamp(2rem, min(3.7vw, 6.4svh), 4rem); font-weight: 740; font-stretch: 108%; line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
+:is(.title, .chapter__title) [data-lang="it"] { font-stretch: 98%; }
+.anchor { position: absolute; top: 0; }
+.note { font-size: 0.9375rem; color: var(--text-soft); }
+
+.chapter { position: relative; height: var(--long, 220svh); }
+.chapter--topicus { --long: 290svh; }
+.chapter--zwolle { --long: 160svh; }
+.chapter__pin { position: sticky; top: 0; display: grid; grid-template: auto 1fr / minmax(0, 4fr) minmax(0, 6fr); column-gap: 32px; height: 100svh; padding: calc(100px + env(safe-area-inset-top)) var(--edge) 32px; overflow: clip; }
+.chapter__words { grid-area: 1 / 1; }
+.chapter__tools { grid-area: 2 / 1; display: flex; flex-direction: column; align-items: flex-start; margin-top: 24px; }
+.chapter__stage { position: relative; grid-area: 1 / 2 / -1 / -1; margin: -20px calc(-0.5 * var(--edge)) 0 0; }
+.js:not([data-flat]) :is(.chapter__words, .chapter__tools) { opacity: var(--show, 1); }
+.chapter__line { max-width: 31em; margin-top: 16px; font-weight: 480; text-wrap: pretty; }
+.chapter__role { max-width: 34em; margin-top: 8px; font-size: 1rem; color: var(--text-soft); text-wrap: pretty; }
+.chapter__steps { display: grid; font-size: 1.1875rem; font-weight: 640; line-height: 1.3; }
+.chapter__steps li { grid-area: 1 / 1; opacity: 0; transition: opacity 260ms var(--out); }
+[data-step="1"] .chapter__steps li:nth-child(1), [data-step="2"] .chapter__steps li:nth-child(2), [data-step="3"] .chapter__steps li:nth-child(3) { opacity: 1; }
+
+/* the thesis and Zwolle: model left, words right */
+:is(.chapter--thesis, .chapter--zwolle) .chapter__pin { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); }
+:is(.chapter--thesis, .chapter--zwolle) .chapter__words { grid-area: 1 / 2; }
+:is(.chapter--thesis, .chapter--zwolle) .chapter__tools { grid-area: 2 / 2; }
+:is(.chapter--thesis, .chapter--zwolle) .chapter__stage { grid-area: 1 / 1 / -1 / 2; margin: -20px 36px 0 calc(-0.5 * var(--edge)); }
+.chapter--zwolle .chapter__stage { margin-right: clamp(36px, 8.5vw, 148px); } /* room for the shadow, so it never falls on a word */
+
+/* lists of things to point at */
+.pick { display: grid; justify-items: start; margin: 8px 0 0 -12px; }
+.pick button { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 12px; border-radius: 6px; font-weight: 520; text-align: start; }
+.pick button:active, .counts .counts__one:active { transform: scale(0.98); }
+.pick button[data-on] { background: var(--text); color: var(--ground); }
+.pick [data-say] { align-items: center; }
+.pick--domains { opacity: 0; visibility: hidden; transition: opacity 260ms var(--out), visibility 260ms; }
+[data-step="3"] .pick--domains { opacity: 1; visibility: visible; }
+.pick--colours { grid-template-columns: auto auto; column-gap: 12px; margin-block: 4px 12px; }
+.chapter--persona .chapter__steps { margin-bottom: 16px; }
+.swatch { flex: none; width: 18px; height: 18px; border-radius: 4px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 40%, transparent); }
+
+/* thesis: how many links it takes */
+.proven { max-width: 34em; font-weight: 480; text-wrap: pretty; }
+.counter { display: grid; margin-top: 24px; }
+.counter p { grid-area: 1 / 1; display: flex; align-items: center; gap: 16px; max-width: 24em; font-weight: 560; line-height: 1.3; opacity: 0; transition: opacity 260ms var(--out); }
+[data-step="1"] .counter p:nth-child(1), [data-step="2"] .counter p:nth-child(2) { opacity: 1; }
+.counter strong { min-width: 1.15em; font-size: clamp(3.5rem, min(6vw, 11svh), 6.5rem); font-weight: 760; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.amount { display: grid; grid-template-columns: minmax(140px, 260px) auto; align-items: center; gap: 16px; margin-block: 8px 4px; }
+.amount__n { font-weight: 620; font-variant-numeric: tabular-nums; }
+
+/* orders: the one chapter with its number across the whole window */
+.chapter--orders .chapter__pin { grid-template: auto auto auto 1fr / minmax(0, 3fr) minmax(0, 7fr); }
+.chapter--orders .chapter__words { display: contents; }
+.js:not([data-flat]) .chapter--orders .chapter__words > * { opacity: var(--show, 1); }
+.chapter--orders .chapter__title { grid-area: 1 / 1 / 2 / -1; font-size: clamp(2.2rem, min(5.9vw, 11svh), 6.6rem); font-weight: 760; line-height: 0.98; letter-spacing: -0.035em; }
+.chapter--orders .chapter__line { grid-area: 2 / 1; }
+.chapter--orders .chapter__role { grid-area: 3 / 1; }
+.chapter--orders .chapter__tools { grid-area: 4 / 1; }
+.chapter--orders .chapter__stage { grid-area: 2 / 2 / -1 / -1; margin: 52px calc(-0.5 * var(--edge)) -16px 0; }
+.either { display: grid; margin-top: 12px; }
+.either > * { grid-area: 1 / 1; }
+.chapter--orders[data-step="1"] .either > :nth-child(2), .chapter--orders:not([data-step="1"]) .either > :nth-child(1) { visibility: hidden; }
+.tag { position: absolute; top: 0; left: 0; padding: 6px 12px; border-radius: 6px; background: var(--text); color: var(--ground); font-weight: 660; font-size: 1.0625rem; white-space: nowrap; opacity: 0; pointer-events: none; font-variant-numeric: tabular-nums; }
+
+/* Zwolle: what stands round the case */
+.around { font-weight: 640; font-size: 1.1875rem; }
+.counts { flex-direction: column; align-items: stretch; width: 100%; max-width: 25em; margin: 8px 0 0 -12px; border-radius: 0; }
+.counts .counts__one { justify-content: flex-start; gap: 16px; height: auto; min-height: 64px; padding: 8px 16px 8px 12px; border-radius: 8px !important; font-size: 1.0625rem; font-weight: 640; line-height: 1.25; text-align: start; white-space: normal; background: none; color: inherit; }
+.counts .counts__one strong { flex: none; width: 0.7em; font-size: 3rem; font-weight: 760; line-height: 1; letter-spacing: -0.04em; }
+.counts .counts__one small { display: block; margin-top: 2px; font-size: 0.9375rem; font-weight: 480; }
+.counts .counts__one[aria-pressed="true"] { background: var(--text); color: var(--ground); }
+@media (hover: hover) and (pointer: fine) {
+  .counts .counts__one:not([aria-pressed="true"]):hover, .pick button:not([data-on]):hover { background: color-mix(in srgb, var(--text) 10%, transparent); }
+}
+
+/* words, model and controls each get their own band: must match isNarrow() in story.ts */
+@media (max-width: 560px), (max-width: 760px) and (min-height: 501px), (max-width: 1100px) and (orientation: portrait) {
+  .chapter__pin, :is(.chapter--thesis, .chapter--zwolle) .chapter__pin, .chapter--orders .chapter__pin { grid-template: auto minmax(0, 1fr) auto / 1fr; padding: calc(80px + env(safe-area-inset-top)) var(--edge) calc(16px + env(safe-area-inset-bottom)); }
+  .chapter .chapter__words { display: block; grid-area: 1 / 1; }
+  .chapter .chapter__stage { grid-area: 2 / 1; margin: 4px calc(-1 * var(--edge)); }
+  .chapter .chapter__tools { grid-area: 3 / 1; margin-top: 0; align-items: stretch; }
+  .title, .chapter__title { font-size: clamp(1.6rem, min(7.4vw, 4.6svh), 3rem); font-stretch: 100%; }
+  .chapter--orders .chapter__title { font-size: clamp(1.9rem, min(9.4vw, 6svh), 4rem); }
+  .chapter__line { margin-top: 8px; font-size: 1rem; line-height: 1.4; }
+  .chapter__role { margin-top: 6px; font-size: 0.9375rem; line-height: 1.35; }
+  .chapter__steps { font-size: 1.0625rem; }
+  .pick { grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; justify-items: stretch; margin: 0 -8px; }
+  .pick button { width: 100%; height: 100%; min-height: 44px; padding: 4px 8px; font-size: 0.9375rem; line-height: 1.2; }
+  .chapter--persona .chapter__steps { margin-bottom: 4px; }
+  .proven { font-size: 0.9375rem; line-height: 1.35; }
+  .counter { margin-top: 6px; }
+  .counter strong { font-size: 3rem; }
+  .amount { margin-block: 0; grid-template-columns: 1fr auto; }
+  .around { font-size: 1.0625rem; }
+  .counts { max-width: none; width: calc(100% + 16px); margin: 4px -8px 0; }
+  .counts .counts__one { min-height: 52px; padding: 4px 8px; gap: 12px; font-size: 1rem; }
+  .counts .counts__one strong { font-size: 2rem; }
+  .counts .counts__one small { font-size: 0.875rem; margin: 0; }
+}
+@media (max-height: 760px) and (max-width: 760px) { .chapter__role, .chapter--persona .note { display: none; } }
+@media (max-height: 700px) and (max-width: 760px) { .chapter__line { display: none; } }
+@media (max-height: 600px) and (max-width: 560px) { .chapter--thesis .note { display: none; } }
+@media (max-height: 780px) and (orientation: landscape) {
+  .chapter__pin { padding-top: 88px; }
+  .chapter__line { margin-top: 12px; font-size: 1rem; }
+  .chapter__tools { margin-top: 12px; }
+  .counter { margin-top: 8px; }
+  .pick--domains { grid-template-columns: auto auto; justify-content: start; }
+  .counts .counts__one { min-height: 52px; padding-block: 4px; }
+  .counts .counts__one strong { font-size: 2.25rem; }
+}
+@media (max-height: 720px) and (orientation: landscape) {
+  .chapter__pin { padding-top: 76px; padding-bottom: 12px; }
+  .chapter__tools { margin-top: 8px; }
+  .pick button { min-height: 32px; }
+  .counter { margin-top: 4px; }
+}
+@media (max-height: 640px) and (orientation: landscape) { .chapter__role, .proven { display: none; } }
+@media (max-height: 500px) and (orientation: landscape) {
+  .chapter__pin { padding-top: 72px; padding-bottom: 12px; }
+  .chapter__line, .chapter .note { display: none; }
+  .chapter--orders .chapter__stage { margin-top: 32px; }
+  .chapter .chapter__title { font-size: 1.375rem; }
+  .chapter__steps, .around { font-size: 1rem; }
+  .pick { grid-template-columns: 1fr 1fr; }
+  .pick button { font-size: 0.875rem; padding: 2px 8px; line-height: 1.15; }
+  .counter strong { font-size: 2.5rem; }
+  .counts .counts__one { min-height: 44px; font-size: 0.9375rem; }
+  .counts .counts__one small { display: none; }
+}
+/* read as plain text when there is no model to scroll through */
+:is([data-flat], html:not(.js)) :is(.chapter, .chapter__pin) { height: auto; }
+:is([data-flat], html:not(.js)) .chapter .chapter__pin { position: static; display: block; padding-block: 48px; }
+:is([data-flat], html:not(.js)) :is(.chapter__steps li, .counter p) { grid-area: auto; opacity: 1; }
+:is([data-flat], html:not(.js)) .pick--domains { opacity: 1; visibility: visible; }
+:is([data-flat], html:not(.js)) :is(.either, .amount, .pick--colours, .chapter--persona .note) { display: none; }
