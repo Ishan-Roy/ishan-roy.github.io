@@ -1,6 +1,7 @@
 import { BridgeCanvas } from "./scene/BridgeCanvas";
 import { Apps } from "./sections/Apps";
 import { Contact } from "./sections/Contact";
+import { Facts } from "./sections/Facts";
 import { Header } from "./sections/Header";
 import { Opening } from "./sections/Opening";
 import { Orders } from "./sections/Orders";
@@ -20,22 +21,28 @@ export function App() {
       <a className="skip" href="#headline">
         Skip to content
       </a>
+      <a className="skip skip--facts" href="#facts-name">
+        Skip to content
+      </a>
       <BridgeCanvas />
       <Header />
       <main>
-        <Opening />
-        <Quick />
-        <Words />
-        <Topicus />
-        <Thesis />
-        <Persona />
-        <Orders />
-        <Zwolle />
-        <Apps />
-        <Sides />
-        <Way />
-        <Study />
-        <Contact />
+        <Facts />
+        <div className="full">
+          <Opening />
+          <Quick />
+          <Words />
+          <Topicus />
+          <Thesis />
+          <Persona />
+          <Orders />
+          <Zwolle />
+          <Apps />
+          <Sides />
+          <Way />
+          <Study />
+          <Contact />
+        </div>
       </main>
     </>
   );

@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Button } from "@/components/ui/button";
 import { menu, site } from "@/content/site";
+import { HoleButton } from "@/facts/HoleButton";
 import { stopTour, useTouring } from "@/motion/travel";
 import { useReading } from "@/scene/story";
 import { ReadSwitch } from "@/translator/ReadSwitch";
@@ -58,6 +59,7 @@ export function Header() {
             Email me
           </a>
           <ReadSwitch />
+          <HoleButton />
           <button type="button" className="bar__menu" aria-label="Menu" aria-haspopup="dialog" aria-expanded={open} onPointerEnter={fetchMenu} onFocus={fetchMenu} onClick={() => (setWanted(true), setOpen(true))}>
             <Icon name="menu" />
           </button>

@@ -16,7 +16,7 @@ let facts: Facts = { placed: false, ended: false, step: "seven", index: -1, join
 const listeners = new Set<() => void>();
 const first = facts;
 
-export const stage: { scene: BridgeScene | null } = { scene: null };
+export const stage: { scene: BridgeScene | null; load: () => Promise<void> } = { scene: null, load: () => Promise.resolve() };
 export function tell(next: Partial<Facts>) {
   facts = { ...facts, ...next };
   listeners.forEach((l) => l());

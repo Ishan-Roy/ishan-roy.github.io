@@ -1,0 +1,107 @@
+/* ---------- the button: a black hole with glowing gas round it ---------- */
+.hole { position: relative; flex: none; display: inline-flex; align-items: center; gap: 20px; min-height: 48px; font-size: 1rem; font-weight: 620; }
+.hole__label { display: grid; justify-items: end; white-space: nowrap; transition: opacity 200ms var(--out); }
+.hole__label > span { grid-area: 1 / 1; transition: opacity 260ms var(--out); }
+.hole__label > [data-off] { opacity: 0; }
+/* A still picture of the hole, until rest.ts puts a live one over it. Its gas reaches out of the 48px that count. */
+.hole__disc { --art: 80px; position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%; transition: transform 160ms var(--out); }
+.hole__disc > * { position: absolute; top: calc(24px - var(--art) / 2); left: calc(24px - var(--art) / 2); width: var(--art); height: var(--art); max-width: none; pointer-events: none; }
+:is([data-show] .hole__disc, .hole__disc[data-live]) > img { visibility: hidden; }
+.hole:active .hole__disc { transform: scale(0.94); }
+.hole:focus-visible { outline: none; }
+.hole:focus-visible .hole__disc { outline: 3px solid var(--text); outline-offset: 3px; }
+@media (max-width: 760px) { .hole__disc { --art: 60px; } }
+@media (max-width: 480px) {
+  .bar:not(.bar--plain) .bar__name { flex: none; width: 36px; overflow: hidden; }
+  .bar:not(.bar--plain) .bar__name img { flex: none; }
+}
+@media (max-width: 359px) { .bar:not(.bar--plain) .switch__track { width: 128px; } .bar .switch__track .switch__side { font-size: 0.875rem; } }
+/* its words, wherever there is room for them; the menu has them too */
+@media (max-width: 939px), (min-width: 1100px) and (max-width: 1199px) { .hole__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (min-width: 1100px) and (max-width: 1199px) { .hole { margin-left: 8px; } }
+@media (min-width: 761px) and (max-width: 819px) { .bar .switch__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+html:not(.js) .hole { display: none; }
+
+/* ---------- the two views ---------- */
+:root { --paper: #f5eee2; --navy: #14234f; --navy-soft: #46517a; }
+:root[data-view="facts"] { --ground: var(--paper) !important; --text: var(--navy); --text-soft: var(--navy-soft); }
+.full { position: relative; }
+html:not([data-view="facts"], [data-show]) .facts { display: none; }
+[data-view="facts"] :is(.full, .light, .scene, .bar__name, .bar__nav, .bar__mail) { display: none; }
+[data-view="facts"] .bar__back { opacity: 1; }
+html:not([data-view="facts"]) .skip--facts, [data-view="facts"] .skip:not(.skip--facts) { display: none; }
+
+/* While one turns into the other, the facts lie under the colour. */
+[data-show] { background: #f5eee2 !important; }
+[data-show] main { z-index: auto; }
+[data-show] .full { z-index: 1; pointer-events: none; }
+[data-show] .facts { position: fixed; z-index: -2; inset: var(--facts-top, 0) 0 auto; }
+[data-show] :is(.light, .bar__back, .tag) { visibility: hidden; }
+[data-show] :is(.opening, .chapter__pin, .full) { overflow: visible; }
+[data-show] .scene { pointer-events: none; }
+[data-show] .hole__label { opacity: 0; }
+[data-show="out"]:not([data-erupted]) .scene { visibility: hidden !important; }
+[data-show] :is(.full, .bar__name, .bar__nav, .bar__mail) :is(*, ::before, ::after), [data-show] .bar__mail { transition: none !important; }
+[data-view="facts"] .bar__end { grid-column: -2; margin-left: auto; }
+[data-seen] .opening__words > *, [data-seen] .opening__tools > * { animation: none; }
+.show { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- the facts ---------- */
+.facts { --text: var(--navy); --text-soft: var(--navy-soft); color: var(--navy); pointer-events: auto; }
+.facts [data-lang="it"] { font-family: inherit; }
+/* no picture stands beside these words, so a row is only as tall as what it says now */
+.facts [data-say] { position: relative; }
+[data-read="business"] .facts [data-lang="it"], [data-read="it"] .facts [data-lang="business"] { position: absolute; inset: 0 0 auto; }
+.facts__in { max-width: 1240px; margin: 0 auto; padding: calc(112px + env(safe-area-inset-top)) var(--edge) 72px; }
+.facts__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: start; padding-bottom: 28px; }
+.facts__top img { width: 120px; height: 120px; border-radius: 10px; object-fit: cover; }
+.facts h1 { font-size: clamp(2.25rem, 4vw, 3.25rem); font-weight: 720; line-height: 1.05; letter-spacing: -0.025em; }
+.facts__line { max-width: 36em; margin-top: 14px; font-size: 1.1875rem; line-height: 1.45; font-weight: 480; text-wrap: pretty; }
+.facts__about { margin-top: 8px; color: var(--navy-soft); }
+.facts__contact { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 12px; }
+.facts a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.facts__contact a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.facts__part { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 0 32px; padding: 26px 0; border-top: 1px solid rgb(20 35 79 / 0.18); }
+.facts h2 { scroll-margin-top: 100px; font-size: 1.25rem; font-weight: 680; letter-spacing: -0.01em; line-height: 1.35; }
+.facts__row { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 0 32px; }
+.facts__row + .facts__row { margin-top: 16px; }
+.facts__when { color: var(--navy-soft); }
+.facts h3 { display: inline; font-weight: 660; }
+.facts__where { display: inline; color: var(--navy-soft); }
+.facts h3 + .facts__where::before { content: ", "; color: var(--navy); }
+.facts__row p { max-width: 46em; text-wrap: pretty; }
+#facts-certificates + div .facts__row, #facts-skills + div .facts__row { margin-top: 0; }
+#facts-certificates + div .facts__row + .facts__row, #facts-skills + div .facts__row + .facts__row { margin-top: 8px; }
+#facts-certificates + div .facts__where::before { content: ", "; color: var(--navy); }
+
+@media (max-width: 1000px) {
+  .facts__part { grid-template-columns: 1fr; gap: 16px; padding: 28px 0; }
+}
+@media (max-width: 640px) {
+  .facts__in { padding-top: calc(92px + env(safe-area-inset-top)); padding-bottom: 48px; }
+  .facts__top { gap: 0 20px; padding-bottom: 24px; }
+  .facts__top > div { display: contents; }
+  .facts__top h1 { align-self: center; }
+  .facts__top img { grid-area: 1 / 2; width: 76px; height: 76px; }
+  .facts__top p { grid-column: 1 / -1; }
+  .facts__line { font-size: 1.125rem; }
+  .facts__row { grid-template-columns: 1fr; }
+  .facts__when { font-size: 1rem; }
+  .facts__row a { padding-block: 9px; }
+  #facts-skills + div .facts__row + .facts__row, #facts-certificates + div .facts__row + .facts__row { margin-top: 14px; }
+}
+[data-big] .hole__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-big] :is(.facts__part, .facts__row) { display: block; }
+[data-big] .facts :is(a, h1) { overflow-wrap: anywhere; }
+
+@media print {
+  :root[data-view="facts"] { --ground: #fff !important; --text: #1a2340; --navy: #1a2340; --navy-soft: #46517a; }
+  .facts__in { max-width: none; padding: 0; }
+  .facts__top { padding-bottom: 14px; }
+  .facts__part { grid-template-columns: 26mm minmax(0, 1fr); gap: 0 5mm; padding: 10px 0; }
+  .facts__row { grid-template-columns: 34mm minmax(0, 1fr); gap: 0 5mm; }
+  .facts__row + .facts__row { margin-top: 8px; }
+  .facts__row p { max-width: none; }
+  .facts h2 { font-size: 12pt; }
+  .facts__contact a { min-height: 0; }
+}

@@ -25,12 +25,14 @@
     <script>
       // Choose the language before the first paint: a link with ?read=it wins, then the last choice.
       (function () {
-        var d = document.documentElement, r = new URLSearchParams(location.search).get("read");
+        var d = document.documentElement, q = new URLSearchParams(location.search), r = q.get("read");
         try { r = r || localStorage.getItem("read"); } catch (e) {}
         d.classList.add("js");
         // Much larger text than usual does not fit beside the model: give those readers the plain layout.
         var px = parseFloat(getComputedStyle(d).fontSize);
         if (px >= 22 || (px > 17 && innerHeight < 42 * px)) d.dataset.flat = d.dataset.big = "";
+        // ?view=facts opens the short page at once
+        if (q.get("view") === "facts") d.dataset.view = "facts";
         if (r === "it") { d.dataset.read = "it"; d.dataset.tone = "light"; }
       })();
     </script>

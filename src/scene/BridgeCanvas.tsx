@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { fetchShow, onlyFacts, onLand } from "@/facts/view";
 import { isStill, onMotionChange } from "@/motion/motion";
 import { getSide, onSide } from "@/translator/store";
 import type { Project } from "./bridge-scene";
@@ -20,6 +21,8 @@ function moveTags(step: number, project: Project) {
   }
 }
 
+const whenIdle = (f: () => void) => (typeof requestIdleCallback === "function" ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 600));
+
 /** The one 3D stage behind the whole page. Three.js is fetched after the words are on screen. */
 export function BridgeCanvas() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -31,6 +34,12 @@ export function BridgeCanvas() {
     let off: (() => void)[] = [];
 
     const look = () => {
+      if (onlyFacts()) {
+        stage.scene?.setVisible(false);
+        el.style.visibility = "hidden";
+        return;
+      }
+      load();
       const now = readStory();
       setReading(now.chapter);
       if (now.stand !== getStage().stand) arrange({ stand: now.stand });
@@ -47,7 +56,9 @@ export function BridgeCanvas() {
 
     // index.html may already have asked for the plain layout, for very large text
     const plain = document.documentElement.hasAttribute("data-flat");
-    (plain ? Promise.reject(new Error("plain layout")) : import("./bridge-scene"))
+    let loading: Promise<void> | null = null;
+    /** Whoever comes for the facts alone never has to fetch the 3D. */
+    const load = () => (loading ??= (plain ? Promise.reject(new Error("plain layout")) : import("./bridge-scene"))
       .then(({ createBridgeScene }) => {
         if (dead) return;
         const scene = createBridgeScene(el, {
@@ -64,12 +75,17 @@ export function BridgeCanvas() {
         scene.arrange({ piles, stand });
         if (index >= 0) scene.point(step, index);
         look();
+        whenIdle(() => fetchShow().then(({ wake }) => wake(), () => {})); // the small hole in the header comes alive last
         off = [onSide((v) => scene.setSide(v)), onMotionChange(() => scene.setStill(isStill())), () => scene.dispose()];
       })
-      .catch(() => document.documentElement.setAttribute("data-flat", ""));
+      .catch(() => document.documentElement.setAttribute("data-flat", "")));
+    stage.load = load;
+    if (!onlyFacts()) load();
+    const unland = onLand(look);
 
     return () => {
       dead = true;
+      unland();
       sizes.disconnect();
       removeEventListener("scroll", look);
       removeEventListener("resize", look);

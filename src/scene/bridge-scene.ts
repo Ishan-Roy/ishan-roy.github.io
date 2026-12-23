@@ -23,6 +23,7 @@ import {
   WebGLRenderer,
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { fit as funnel, sink, smooth, type Mouth } from "@/facts/flow";
 import { alikeCentre, alikeOf, AT, bridge, COUNT, COUNTS, domainCentre, domainOf, KEYSTONE, KEYSTONE_SLOT, KEYSTONE_WAIT, lateOrders, letterOf, path, pileOf, placeCentre, placeOf, PLACES, PRODUCTS, records, rng, round, STEPS, story, tones, type Spot, type StepName } from "./layouts";
 import { createPeople } from "./people";
 
@@ -62,6 +63,10 @@ export interface BridgeScene {
   setView(view: View): void;
   point(step: StepName, index: number): void;
   arrange(choice: { piles?: number; stand?: number }): void;
+  /** Bends everything towards the hole: 0 not at all, 1 all of it is in. The model itself carries on as it was. */
+  pull(p: number, mouth: Mouth | null): void;
+  /** Throws every block out of the hole, glowing, to land where it belongs. */
+  erupt(mouth: Mouth): void;
   dispose(): void;
 }
 
@@ -168,7 +173,8 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
 
   const rand = rng(31);
   const tint = new Color();
-  tones(blocks).forEach((hex, i) => mesh.setColorAt(i, tint.set(hex)));
+  const own = tones(blocks).map((hex) => new Color(hex));
+  own.forEach((c, i) => mesh.setColorAt(i, c));
 
   const pos = new Float32Array(COUNT * 3);
   const vel = new Float32Array(COUNT * 3);
@@ -184,7 +190,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
   let still = opts.still;
   let visible = true;
   let time = 0;
-  const born = performance.now(); // by the clock, so a slow computer doesn't get a slow arrival
+  let born = performance.now(); // by the clock, so a slow computer doesn't get a slow arrival
   const pointed = { step: "seven" as StepName, index: -1 };
   const near = () => Math.min(STEPS - 1, Math.max(0, Math.round(view.step))); // the step we are closest to
   const settled = () => Math.abs(view.step - near()) < 0.4;
@@ -394,6 +400,102 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
   }
   const wave = new Float32Array(COUNT);
 
+  // ---- into the hole and out of it ------------------------------------------
+  const pulled = { p: 0, mouth: null as Mouth | null };
+  /** seconds since each block left the volcano; below 0 it is still inside */
+  const age = new Float32Array(COUNT).fill(99);
+  let erupting = 0; // seconds left until the last of them has cooled down
+  const HOT = [new Color(4.4, 2.5, 0.7), new Color(2.6, 0.62, 0.06), new Color(0.2, 0.045, 0.02)];
+  const GLOW = 1.5; // seconds until a block has its own colour back
+  const out = new Vector3();
+  const forward = new Vector3();
+  const along = new Vector3();
+  const twist = new Quaternion();
+  let burning = false;
+
+  /** Moves what has just been written towards the hole, in the window's own pixels, so it keeps pace with the page. */
+  function suck(target: InstancedMesh, block: boolean) {
+    const { p, mouth } = pulled;
+    if (!mouth || p <= 0) {
+      if (!block || !burning) return;
+      burning = false;
+      own.forEach((c, i) => mesh.setColorAt(i, c));
+      mesh.instanceColor!.needsUpdate = true;
+      return;
+    }
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const a = target.instanceMatrix.array as Float32Array;
+    const [px, py] = [camera.projectionMatrix.elements[0], camera.projectionMatrix.elements[5]];
+    camera.getWorldDirection(forward);
+    for (let i = 0; i < target.count; i++) {
+      const j = i * 16;
+      const [x, y] = project([a[j + 12], a[j + 13], a[j + 14]]);
+      p3.set(a[j + 12], a[j + 13], a[j + 14]); // project() borrows it
+      // blocks set off a touch earlier or later than the page under them, or they would look printed on it
+      const to = sink(x - mouth.x, y - mouth.y, mouth, block ? p * (0.94 + lag[i] * 0.16) : p);
+      if (!to || x < -60 || x > innerWidth + 60 || y > innerHeight + 60) { // it is in, or was never in the window
+        a.fill(0, j, j + 11);
+        continue;
+      }
+      const depth = -out.copy(p3).applyMatrix4(camera.matrixWorldInverse).z;
+      const s = funnel(to.r, to.r0, (px * w) / depth / 3) * smooth(mouth.rim * 0.35, mouth.rim * 0.95, to.r) * (1 - 0.35 * to.torn);
+      p3.addScaledVector(out.setFromMatrixColumn(camera.matrixWorld, 0), (((mouth.x + to.x - x) * 2) / w) * (depth / px));
+      p3.addScaledVector(out.setFromMatrixColumn(camera.matrixWorld, 1), (((y - mouth.y - to.y) * 2) / h) * (depth / py));
+      twist.setFromAxisAngle(forward, to.turn * (1 + (block ? lag[i] : 0)));
+      // the end that is closest is pulled hardest, so it gets longer, and in the end it glows
+      along.setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(Math.cos(to.way)).addScaledVector(out.setFromMatrixColumn(camera.matrixWorld, 1), -Math.sin(to.way));
+      for (let c = 0; c < 12; c += 4) {
+        out.fromArray(a, j + c).applyQuaternion(twist).multiplyScalar(s);
+        out.addScaledVector(along, out.dot(along) * to.torn * 2.4).toArray(a, j + c);
+      }
+      p3.toArray(a, j + 12);
+      if (!block) continue;
+      const heat = smooth(0.42, 1, to.torn);
+      if (erupting > 0) mesh.getColorAt(i, tint);
+      else tint.copy(own[i]);
+      mesh.setColorAt(i, tint.lerp(HOT[2], smooth(0, 0.35, heat)).lerp(HOT[1], smooth(0.3, 0.8, heat) * 0.8).lerp(HOT[0], smooth(0.7, 1, heat) * 0.6));
+    }
+    target.instanceMatrix.needsUpdate = true;
+    if (block) (burning = true), (mesh.instanceColor!.needsUpdate = true);
+  }
+
+  function erupt(mouth: Mouth) {
+    settle();
+    born = -Infinity; // no arrival of its own
+    pulled.p = 0;
+    pulled.mouth = null;
+    if (still) return;
+    if (dirty) frame();
+    ndc.set((mouth.x / canvas.clientWidth) * 2 - 1, 1 - (mouth.y / canvas.clientHeight) * 2);
+    ray.setFromCamera(ndc, camera);
+    ndc.set(9, 9);
+    const from = ray.ray.at(FAR * 0.82, new Vector3());
+    for (let i = 0; i < COUNT; i++) {
+      const j = i * 3;
+      const flight = 0.95 + rand() * 0.5;
+      age[i] = -(rand() ** 1.4) * 0.75;
+      free[i] = flight;
+      from.toArray(pos, j);
+      // Thrown so that it comes down where it belongs.
+      for (let k = 0; k < 3; k++) {
+        vel[j + k] = (goal[j + k] - pos[j + k]) / flight - (k === 1 ? 0.5 * GRAVITY * flight : 0);
+        spin[j + k] = (rand() - 0.5) * 16;
+      }
+    }
+    erupting = GLOW + 0.8;
+    wake();
+  }
+  /** Yellow hot, then orange, then a dark crust, then a block again. */
+  function cool() {
+    if (erupting <= 0) return;
+    for (let i = 0; i < COUNT; i++) {
+      const t = Math.min(1, Math.max(0, (age[i] / GLOW) * (1.25 - lag[i] * 0.25) + (age[i] > 0 ? lag[i] * 0.12 : 0)));
+      tint.copy(HOT[0]).lerp(HOT[1], ease(t * 4)).lerp(HOT[2], ease(t * 2.4 - 0.5)).lerp(own[i], ease(t * 2 - 1));
+      mesh.setColorAt(i, tint);
+    }
+    mesh.instanceColor!.needsUpdate = true;
+  }
+
   // ---- simulation ---------------------------------------------------------
   const here = new Float32Array(9);
   const there = new Float32Array(9);
@@ -467,6 +569,10 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
     let energy = 0;
     for (let i = 0; i < COUNT; i++) {
       const j = i * 3;
+      if (age[i] < 9 && (age[i] += dt) < dt) {
+        energy += 1;
+        continue; // still in the volcano
+      }
       if (wait[i] > 0 && (wait[i] -= dt) <= 0) {
         // Laid by hand: up over the bank, then down into place.
         vel[j + 1] += 11 + rand() * 3;
@@ -525,7 +631,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
   function write() {
     for (let i = 0; i < COUNT; i++) {
       const j = i * 3;
-      m4.compose(p3.fromArray(pos, j), q.setFromEuler(e3.set(rot[j], rot[j + 1], rot[j + 2])), s3.fromArray(size, j));
+      m4.compose(p3.fromArray(pos, j), q.setFromEuler(e3.set(rot[j], rot[j + 1], rot[j + 2])), s3.fromArray(size, j).multiplyScalar(ease(age[i] * 3 + 0.12)));
       mesh.setMatrixAt(i, m4);
     }
     mesh.instanceMatrix.needsUpdate = true;
@@ -639,7 +745,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
     sky.color.lerpColors(ABOVE[0], ABOVE[1], side);
     sky.groundColor.lerpColors(BELOW[0], BELOW[1], side);
     ground.material.color.copy(warmShade).lerp(coolShade, side);
-    ground.material.opacity = 0.36 + side * 0.14;
+    ground.material.opacity = (0.36 + side * 0.14) * (1 - ease(pulled.p * 5)) * (1 - ease(erupting - 0.5));
     const cover = Math.max(18, Math.max(reach, spread[k]) + 3);
     if (Math.abs(sc.right - cover) > 0.5) {
       sc.left = sc.bottom = -cover;
@@ -728,11 +834,15 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
     }
     write();
     const at = still ? near() : view.step;
-    people.write(1 - ease(Math.min(at, AT.end - at) * 2.6), still ? 0 : dt);
+    people.write((1 - ease(Math.min(at, AT.end - at) * 2.6)) * (1 - ease(erupting * 2 - 1.6)), still ? 0 : dt);
     const swing = moveEye(dt);
-    const living = !still && (view.step < 0.95 || view.step > AT.end - 0.95);
+    const living = erupting > 0 || pulled.p > 0 || (!still && (view.step < 0.95 || view.step > AT.end - 0.95));
     if (dirty || living || swing > 0.0005) frame();
     dirty = false;
+    cool();
+    if (erupting > 0 && (erupting -= dt) <= 0) people.cheer();
+    suck(mesh, true);
+    if (people.mesh.visible) suck(people.mesh, false);
     renderer.render(scene, camera);
     opts.onDraw(view.step, project);
     if (visible && (energy > 0.4 || held >= 0 || turning || living || swing > 0.002 || debt > 0.02)) raf = requestAnimationFrame(tick);
@@ -788,6 +898,11 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
       if (walks && !still && near() === AT.path) vel[KEYSTONE * 3 + 1] += 13; // it hops over
       wake();
     },
+    pull(p, mouth) {
+      Object.assign(pulled, { p, mouth });
+      wake();
+    },
+    erupt,
     dispose() {
       cancelAnimationFrame(raf);
       raf = 0;

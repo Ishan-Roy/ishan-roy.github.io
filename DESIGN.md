@@ -9,6 +9,9 @@ colors:
   coffee: "#6f4329"
   milk: "#f0dcc0"
   white: "#ffffff"
+  paper: "#f5eee2"
+  navy: "#14234f"
+  navy-soft: "#46517a"
 typography:
   display-business:
     fontFamily: "Mona Sans Variable, Helvetica Neue, Arial, sans-serif"
@@ -72,6 +75,10 @@ Two pigments that mix like paint.
 - **Caramel** (#b8743a), **coffee** (#6f4329) and **milk** (#f0dcc0): business blocks only. Never a page colour: coffee and cobalt are equally dark, so the flip would lose its contrast.
 - **White** (#ffffff): text and filled controls on cobalt, and the one missing block.
 
+### The facts view
+- **Paper** (#f5eee2), **navy** (#14234f) and **soft navy** (#46517a): the page, the words and the dates while only the facts are shown. Nowhere else.
+- **Gold and lava** belong to the black hole: the hot gas round it, its sparks and what comes out of it. No other control or text uses them.
+
 ### Named Rules
 **The Shared Colour Rule.** Teal belongs to the bridge. It only appears where latte and cobalt meet, and it comes from the generated pigment ramp (`scripts/palette.mjs`), never picked by hand.
 
@@ -123,7 +130,14 @@ Six places in the order they came, from the IT bank to the business bank. The wh
 The headline, line and buttons rise into place by position only, so they can be read from the first frame. The camera comes in from the side and settles in three seconds, by the clock. Scrolling away cuts it short.
 
 ### Header
-Transparent over the chapters. Where words scroll past underneath, it gets a band painted with the page's own light, fading out at the bottom. No blur. Up to 1100px the links move into a menu that opens from the right and follows the finger.
+Transparent over the chapters. Where words scroll past underneath, it gets a band painted with the page's own light, fading out at the bottom. No blur. Up to 1100px the links move into a menu that opens from the bottom and follows the finger.
+
+### The black hole and the facts
+A black hole stands directly right of the translator switch and is the button. It is drawn as light would show it: a black shadow with a hair-thin ring, and a flat disc of hot gas seen almost from the side, whose far half is bent up over the shadow. The gas is white hot inside, gold further out and dark brown at its edge, which is what makes it show on latte, cobalt and paper alike. It has no plate or frame, and the disc is never shown from above: that looks like a record. The shadow never leaves its place, in either view. The gas turns slowly while the opening is in view, faster and brighter when pointed at, and stands still further down, next to text. Where there is room it carries words, "Just the facts" and "Bring it all back": from 1200px, and from 940 to 1100px. The menu has them too.
+
+Going in, the hole opens and everything in the window falls into the plane of its disc, nearest first, and is gone in under two seconds. The page folds like cloth. Close to the hole it is torn into glowing threads, and words and blocks grow long and thin. Coming back, lava wells up in the shadow, boils over its rim, runs out over the page and cools into the page's own colour, and what is left sinks back; the blocks are thrown out glowing, and the reader lands where they were. A second press turns the movement round. Scrolling, touching or a key ends it at once. Colour, words and blocks follow one formula, written twice: `src/facts/flow.ts` and the shaders in `src/facts/hole.ts`. Change both together. The hole itself is in `src/facts/blackhole.ts`. `public/assets/images/hole.webp` is a still of it, shown until the 3D stands and wherever nothing may move; make it again when the look changes.
+
+The facts page is one column of thin-lined sections: dates left, one line per entry, one typeface, no animation. The translator switch still changes its words, not its colours. `?view=facts` opens it directly and does not load the 3D.
 
 ### Contact in the header
 On wide screens, "Email me" appears in the header once the opening's own button has scrolled away.
@@ -132,7 +146,7 @@ On wide screens, "Email me" appears in the header once the opening's own button 
 Small block figures live on both banks. They queue at the gap until the last block is placed, then cross, and the parcel each one carries takes the bridge's colour at that spot. They belong to the bridges in the opening, in contact and on the missing page. If nobody places the last block, it goes in by itself after nine seconds.
 
 ### Apps
-Bachelor's work, so it weighs less than the rest: one line and a button, folded up until someone presses it or follows a link into it (the menu, Skills, a project page). Folded up, the blocks pass it by. Opened, there are six tiles in one row, each with a line drawing that answers the pointer. The chosen tile fills with the text colour and its app opens below, as something to try where there is a demo. The blocks lie flat as the shelf under the tiles. On phones the row scrolls sideways. ShrinkPic works on a picture of the bridge itself.
+Bachelor's work, so it weighs less than the rest: one line and a button, folded up until someone presses it or follows a link into it (Skills, the way here, a project page). It has no entry of its own in the menu; it counts as part of "Projects". Folded up, the blocks pass it by. Opened, there are six tiles in one row, each with a line drawing that answers the pointer. The chosen tile fills with the text colour and its app opens below, as something to try where there is a demo. The blocks lie flat as the shelf under the tiles. On phones the row scrolls sideways. ShrinkPic works on a picture of the bridge itself.
 
 ### Line drawings
 Hairline figures, in the text colour, for the six apps and the four smaller projects only. The big stories are told by the blocks.
@@ -144,7 +158,7 @@ Hairline figures, in the text colour, for the six apps and the four smaller proj
 An address that does not exist shows the bridge with its last block missing, and one way back to the start.
 
 ### Fallbacks
-Without 3D the sections become plain text at their natural height, and controls that need the model go. Readers who set much larger text in their browser get that same plain layout, with the links moved into the menu. Without JavaScript both languages are shown one under the other, a text that is the same in both only once, and all six apps are open. Paper gets the plain layout in dark ink on white, without controls, and with the apps section only if the reader had opened it.
+Without 3D the sections become plain text at their natural height, and controls that need the model go. Readers who set much larger text in their browser get that same plain layout, with the links moved into the menu. Without JavaScript both languages are shown one under the other, a text that is the same in both only once, and all six apps are open. Paper gets the plain layout in dark ink on white, without controls, and with the apps section only if the reader had opened it. From the facts view, paper gets the facts. Without 3D, with reduced motion or when motion is paused, the facts button swaps the views directly.
 
 ## Motion
 Only position, scale and opacity move. Feedback on a press takes 140 to 160ms, things that appear 220 to 320ms, the menu 380ms in and 300ms out. Curves: cubic-bezier(0.23, 1, 0.32, 1) for arriving, cubic-bezier(0.77, 0, 0.175, 1) for travelling. A button keeps its width when its words change.
@@ -158,7 +172,7 @@ Only position, scale and opacity move. Feedback on a press takes 140 to 160ms, t
 
 ### Don't:
 - **Don't** put text or controls on top of blocks.
-- **Don't** add a third page colour.
+- **Don't** add a third page colour to the full site. Paper is for the facts view only.
 - **Don't** place a Hairline figure beside a project the blocks already tell.
 - **Don't** use generated background patterns, glass panels, cards with shadows, or gradients on text and controls. The one light on the page colour is the only gradient.
 - **Don't** show client counts, ratings, stock avatars or partner logos. Proof is a real fact with a source.

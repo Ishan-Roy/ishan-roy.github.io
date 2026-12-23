@@ -10,7 +10,7 @@ const words = (el: Element | null) => (el ? Array.from(el.querySelectorAll<HTMLE
 export function morphText(commit: () => void, still: boolean) {
   const says = Array.from(document.querySelectorAll<HTMLElement>("[data-say]")).filter((el) => {
     const r = el.getBoundingClientRect();
-    return r.bottom > -100 && r.top < innerHeight + 100;
+    return r.height > 0 && r.bottom > -100 && r.top < innerHeight + 100;
   });
   const from = document.documentElement.dataset.read === "it" ? "it" : "business";
   const to = from === "it" ? "business" : "it";

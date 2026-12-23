@@ -12,7 +12,7 @@ React 19, TypeScript and Vite, with Tailwind and shadcn/ui on Base UI. GSAP for 
 
 ## Users
 
-Confirmed by the owner: business and IT readers equally, but mostly HR. They open the link from a CV, LinkedIn or an email, on a laptop or a phone, and decide within a minute or two whether to write to Ishan. HR gets the plain version by default. A technical reader can switch the whole page into IT language, or be sent straight to it with `?read=it`.
+Confirmed by the owner: business and IT readers equally, but mostly HR. They open the link from a CV, LinkedIn or an email, on a laptop or a phone, and decide within a minute or two whether to write to Ishan. HR gets the plain version by default. A technical reader can switch the whole page into IT language, or be sent straight to it with `?read=it`. A reader who only wants the data can press "Just the facts", or be sent straight there with `?view=facts`.
 
 ## Product Purpose
 
@@ -30,7 +30,7 @@ Visitors arrive with a link, scan, and either email or leave. Some ideas can be 
 
 - Confirmed facts only. No invented metrics, testimonials, install counts, employers or dates.
 - The phone number is not written on the pages. It is in the downloadable CV, which the owner approved. The 2021 CV PDF is not linked because it is stale.
-- Confirmed by the owner: the names and number of the Topicus domains stay off the page, because they mean nothing to HR. Lead with skills and what Ishan can do. The Bachelor's projects stay folded up until someone asks for them. Team credits for the apps are not needed.
+- Confirmed by the owner: the names and number of the Topicus domains stay off the page, because they mean nothing to HR. Lead with skills and what Ishan can do. The Bachelor's projects stay folded up until someone asks for them, and have no entry in the menu. Team credits for the apps are not needed. The black hole must look like a real one, not like a CD or a record player.
 - Undecided, needs the owner: the correct slide deck for Keep In Check (its page shows the logo until there is one), real app screenshots for ShrinkPic and the Android apps, any availability statement.
 - Three project pages (prAYNA, prAnubhav, prGeoPos) embed Canva decks; all four, prKIC included, share the site's new styling.
 
@@ -54,7 +54,7 @@ Name: Ishan Roy. Mark: assets/images/logo/IR.png. Contact: ishanroy99@yahoo.com 
 1. Show the work, not adjectives about it. Every claim on the page is something a visitor can open, try or verify.
 2. One world, committed to. One set of blocks builds two banks and the bridge between them, and rearranges to tell each main project.
 3. Say it in the reader's language. Every explanation exists for business and for IT, and both say the same true thing.
-4. Alive, but never in the way. The page may move by itself, but text, email and CV never wait for it, every movement can be interrupted, and there is a visible pause.
+4. Alive, but never in the way. The page may move by itself, but text, email and CV never wait for it, every movement can be interrupted, and there is a visible pause. Whoever wants none of it gets the same facts on one plain page.
 5. Honest demos. Anything built for the page is said to be a sketch, or to use sample data, and does not pretend to be the app or the real system. University work is labelled as university work.
 
 ## Accessibility & Inclusion

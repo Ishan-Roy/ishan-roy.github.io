@@ -188,6 +188,8 @@
   .bar__end { justify-self: end; gap: 16px; }
   .bar__menu { display: none; }
 }
+/* room for the hole: the links stand next to the name */
+@media (min-width: 1100px) { .bar:not(.bar--plain) { grid-template-columns: auto 1fr auto; } .bar:not(.bar--plain) .bar__nav { justify-self: start; margin-left: 12px; } }
 @media (min-width: 1400px) { .bar__end { gap: 24px; } }
 @media (min-width: 1100px) and (max-width: 1379px) { .switch__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .bar .switch__track { width: 176px; } }
 @media (max-width: 760px) { .bar__end { gap: 6px; } }

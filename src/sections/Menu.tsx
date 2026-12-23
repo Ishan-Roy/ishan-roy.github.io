@@ -2,7 +2,8 @@ import { useRef } from "react";
 import { Icon } from "@/components/Icon";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Drawer, DrawerClose, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
-import { menu, site } from "@/content/site";
+import { factsMenu, menu, site } from "@/content/site";
+import { fetchShow, setView, useView } from "@/facts/view";
 import { startTour, visit } from "@/motion/travel";
 
 interface Props {
@@ -14,6 +15,8 @@ interface Props {
 /** The menu on a phone: up from the bottom, within reach of a thumb, and swiped away again. */
 export default function Menu({ open, setOpen, current }: Props) {
   // Where to go once the drawer has closed and given the page its scroll back.
+  const facts = useView() === "facts";
+  const entries: readonly { id: string; label: string; chapters?: readonly string[] }[] = facts ? factsMenu : menu;
   const next = useRef<(() => void) | null>(null);
   const leave = (then: () => void) => {
     next.current = then;
@@ -35,11 +38,11 @@ export default function Menu({ open, setOpen, current }: Props) {
           <Icon name="close" />
         </DrawerClose>
         <nav className="drawer__nav" aria-label="Main">
-          {menu.map((m) => (
+          {entries.map((m) => (
             <a
               key={m.id}
               href={`#${m.id}`}
-              aria-current={current(m.chapters)}
+              aria-current={m.chapters && current(m.chapters)}
               onClick={(e) => {
                 e.preventDefault();
                 leave(() => {
@@ -56,9 +59,14 @@ export default function Menu({ open, setOpen, current }: Props) {
             <Icon name="mail" />
             Email me
           </a>
-          <Button variant="outline" onClick={() => leave(startTour)}>
-            <Icon name="play" />
-            Show me around
+          {!facts && (
+            <Button variant="outline" onClick={() => leave(startTour)}>
+              <Icon name="play" />
+              Show me around
+            </Button>
+          )}
+          <Button variant="outline" onFocus={fetchShow} onClick={() => leave(() => setView(facts ? "full" : "facts"))}>
+            {facts ? "Bring it all back" : "Just the facts"}
           </Button>
         </div>
       </DrawerContent>

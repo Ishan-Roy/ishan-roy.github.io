@@ -35,8 +35,9 @@ function paint() {
 }
 
 /** The browser's own bar on a phone takes the colour of the page. */
-function tint() {
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", side.v ? RAMP[RAMP.length - 1] : RAMP[0]);
+export function tint() {
+  const page = side.v ? RAMP[RAMP.length - 1] : RAMP[0];
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", root().dataset.view === "facts" ? "#f5eee2" : page);
 }
 
 export function startReading() {

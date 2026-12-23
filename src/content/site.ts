@@ -30,8 +30,7 @@ export const opening: { headline: Both; line: Both; proof: Both[] } = {
 export const menu = [
   { id: "about", label: "About", chapters: ["quick", "words"] },
   { id: "experience", label: "Experience", chapters: ["topicus", "thesis"] },
-  { id: "msc", label: "Projects", chapters: ["persona", "orders", "zwolle"] },
-  { id: "work", label: "Apps", chapters: ["apps"] },
+  { id: "msc", label: "Projects", chapters: ["persona", "orders", "zwolle", "apps"] },
   { id: "build", label: "Skills", chapters: ["sides", "path", "study"] },
   { id: "contact", label: "Contact", chapters: ["contact"] },
 ] as const;
@@ -341,4 +340,72 @@ export const contact = {
     ["Email me about a project", "A project to build"],
   ],
   done: { business: "That was the last block. Say hello.", it: "That was the last block. Say hello." },
+};
+
+/** The menu while only the facts are shown. */
+export const factsMenu = [
+  { id: "facts-experience", label: "Experience" },
+  { id: "facts-education", label: "Education" },
+  { id: "facts-projects", label: "Projects" },
+  { id: "facts-skills", label: "Skills" },
+  { id: "facts-certificates", label: "Certificates" },
+] as const;
+
+/** The short view: the same facts as above, one line each, newest first. */
+interface Fact {
+  when: string;
+  name: string;
+  where: string;
+  what?: Both | string;
+  /** names, some with a page of their own */
+  apps?: [string, string?][];
+}
+const small = (name: string) => sides.projects.find((p) => p.name === name)!.line;
+export const facts = {
+  line: {
+    business: "Business IT graduate. I find out what people need, design how their systems share data, and can build the app too.",
+    it: "Business IT graduate in enterprise architecture and data. I design how systems share data, and I build apps too.",
+  } as Both,
+  about: ["Enschede, Netherlands", "English and Hindi, plus A1 German"],
+  experience: [
+    {
+      when: "Sep 2025 to Mar 2026", name: "Graduate researcher", where: "Topicus, Deventer",
+      what: {
+        business: "Designed one shared patient record that healthcare products can all use. 12 experts reviewed it, and the thesis was graded 8.0 out of 10.",
+        it: "Designed a reference architecture for clinical data with openEHR and HL7 FHIR. 12 experts reviewed it, and the thesis was graded 8.0 out of 10.",
+      },
+    },
+    {
+      when: "Feb to Jun 2025", name: "Enterprise Architect Intern", where: "Topicus",
+      what: {
+        business: "Worked out where to divide one large healthcare system, checked that with the people who plan and build it, and laid out the move in small steps.",
+        it: "Set the boundaries for splitting a 700,000-line monolith with Domain-Driven Design and event storming, and planned a phased migration.",
+      },
+    },
+    { when: "May to Jun 2023", name: "Mobile Application Development Intern", where: "The Sparks Foundation, remote", what: "Built transaction history and transaction IDs for a fintech app in Java." },
+    { when: "Jun to Jul 2022", name: "Information Technology Intern", where: "National Academy of Broadcasting and Multimedia", what: "Developed and maintained software for government use with the academy's IT team." },
+  ] as Fact[],
+  education: [
+    { when: "2024 to 2026", name: "MSc Business Information Technology", where: "University of Twente, Enschede", what: "Specialised in IT management and enterprise architecture." },
+    { when: "2019 to 2023", name: "B.Tech Computer Science and Engineering", where: "Vellore Institute of Technology, Bhopal", what: "CGPA 8.55 out of 10, and programme representative. Led steering and software for Team GarVIT, All India Rank 3 at SAE e-Baja." },
+  ] as Fact[],
+  projects: [
+    { when: "2026", name: "AI automation", where: "Side project", what: small("AI automation") },
+    { when: "2025", name: "PersonaMap", where: "Team project, Master's", what: { business: "A Python program that reads 21 million records and puts personas that are alike together.", it: "An NLP pipeline in Python that clusters 21 million personas with K-Means and hierarchical Ward clustering." } },
+    { when: "2024", name: "Late orders", where: "Coursework, Master's", what: { business: "Found what makes orders late in 303 orders. The advice: spend no more than four days preparing one.", it: "Delay analysis of 303 orders in Python, PostgreSQL and Tableau. The advice: cap order preparation at four days." } },
+    { when: "2024", name: "Zwolle mobility hub", where: "Coursework in a team of five, Master's", what: { business: "The business case for a \u20ac40.4 million plan, with stakeholders, risks and measures of success.", it: "The business case for a \u20ac40.4 million digital twin and mobility hub pilot, with KPIs and a risk assessment." } },
+    { when: "2024", name: "BI dashboard", where: "Team project", what: small("BI dashboard") },
+    { when: "2024", name: "Low-code platform", where: "Team project", what: small("Low-code platform") },
+    { when: "2024", name: "Digital strategy", where: "Team project", what: small("Digital strategy") },
+    {
+      when: "2019 to 2023", name: "Five Android apps and a website", where: "Bachelor's",
+      apps: [["ShrinkPic"], ["AYNA", "/prAYNA.html"], ["Anubhav", "/prAnubhav.html"], ["GeoPos", "/prGeoPos.html"], ["Keep In Check", "/prKIC.html"], ["CountDown"]],
+    },
+  ] as Fact[],
+  skills: [
+    ["Business side", sides.forBusiness.skills],
+    ["Frameworks and tools", sides.forBusiness.tools],
+    ["IT side", sides.forIt.skills],
+    ["Languages and tools", sides.forIt.tools],
+  ] as [string, string[]][],
 };
