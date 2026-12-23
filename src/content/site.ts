@@ -4,8 +4,8 @@ export const site = {
   name: "Ishan Roy",
   email: "ishanroy99@yahoo.com",
   linkedin: "https://www.linkedin.com/in/roy-ishan/",
-  github: "https://github.com/RoyIshan",
-  source: "https://github.com/RoyIshan/royishan.github.io",
+  github: "https://github.com/Ishan-Roy",
+  source: "https://github.com/Ishan-Roy/ishan-roy.github.io",
   /** The file is in public/. Set to null to hide the buttons. */
   cv: "/Ishan-Roy-CV.pdf" as string | null,
 };
@@ -27,11 +27,11 @@ export const opening: { headline: Both; line: Both; proof: [Both, Both] } = {
 
 /** The menu: where each entry goes, and the parts of the page that light it up. */
 export const menu = [
-  { id: "about", label: "About", chapters: ["quick"] },
+  { id: "about", label: "About", chapters: ["quick", "words"] },
   { id: "experience", label: "Experience", chapters: ["topicus", "thesis"] },
   { id: "msc", label: "Projects", chapters: ["persona", "orders", "zwolle"] },
   { id: "work", label: "Apps", chapters: ["apps"] },
-  { id: "build", label: "Skills", chapters: ["sides", "study"] },
+  { id: "build", label: "Skills", chapters: ["sides", "path", "study"] },
   { id: "contact", label: "Contact", chapters: ["contact"] },
 ] as const;
 
@@ -42,15 +42,33 @@ export const quick = {
     it: "I like the part of software where requirements meet the system that is already there: what people need, and what the old code will let you change.",
   },
   facts: [
-    { term: "Work", rows: [["Graduate researcher, Topicus", "Sep 2025 to Mar 2026"], ["Enterprise Architect Intern, Topicus", "Feb to Jun 2025"]] },
-    { term: "Degrees", rows: [["MSc Business Information Technology, University of Twente", "2024 to 2026"], ["B.Tech Computer Science and Engineering, VIT Bhopal", "2019 to 2023"]] },
-    { term: "Languages", rows: [["English, Hindi and Bengali, plus A1 German", ""]] },
+    { term: "Work", rows: [["Graduate researcher", "Topicus, Sep 2025 to Mar 2026"], ["Enterprise Architect Intern", "Topicus, Feb to Jun 2025"]] },
+    { term: "Degrees", rows: [["MSc Business Information Technology", "University of Twente, 2024 to 2026"], ["B.Tech Computer Science and Engineering", "VIT Bhopal, 2019 to 2023"]] },
+    { term: "Languages", rows: [["English and Hindi, plus A1 German", ""]] },
     { term: "Based in", rows: [["Enschede, Netherlands", ""]] },
   ],
   numbers: [
     { n: "8.0", href: "#thesis", what: { business: "out of 10 for my thesis on sharing patient records", it: "out of 10 for my thesis, an openEHR and FHIR architecture" } },
     { n: "12", href: "#thesis", what: { business: "experts reviewed my thesis design", it: "experts reviewed the architecture" } },
     { n: "700,000", href: "#experience", what: { business: "lines of code in the healthcare system I planned to divide", it: "lines of code in the monolith I planned to split" } },
+  ],
+};
+
+/** The same questions and the same things, in the words of each side. */
+export const words = {
+  title: { business: "Business asks\u00a0why. IT\u00a0asks\u00a0how.", it: "IT asks\u00a0how. Business\u00a0asks\u00a0why." },
+  line: {
+    business: "It is the same wall. I answer the question on both sides of it.",
+    it: "It is the same wall. I answer the question on both sides of it.",
+  },
+  walk: "Walk round to the other side",
+  heads: { business: "Business says", it: "IT says" },
+  pairs: [
+    { it: "Monolith", business: "One big system where everything is connected" },
+    { it: "Domain", business: "A part of the work with one clear owner" },
+    { it: "Event storming", business: "Everyone in one room, mapping what happens on sticky notes" },
+    { it: "HL7 FHIR", business: "An agreed way for care systems to exchange patient data" },
+    { it: "Reference architecture", business: "A blueprint that many systems can follow" },
   ],
 };
 
@@ -141,11 +159,11 @@ export const zwolle = {
   role: "Coursework for Business Case Development for IT Projects in my Master's, 2024. A study case, not a commission from the city.",
   title: {
     business: "A \u20ac40.4 million plan, and everyone it has to work for",
-    it: "Business case for a \u20ac40.4 million digital twin and mobility hub",
+    it: "Business case for a \u20ac40.4 million plan in Zwolle",
   },
   line: {
     business: "Our team of five wrote the business case for a mobility hub in Zwolle and a digital twin, which is a digital copy you can try ideas on first.",
-    it: "Our team of five wrote the business case for this pilot in the municipality of Zwolle, with KPIs to measure it and an assessment of its risks.",
+    it: "Our team of five wrote the business case for a digital twin and mobility hub, a pilot in the municipality of Zwolle, with KPIs and an assessment of the risks.",
   },
   hint: { business: "Around the plan stand its", it: "Around the case stand its" },
   counts: [
@@ -247,31 +265,41 @@ export const sides = {
       line: { business: "An AI assistant that checks job listings every day and remembers which ones it has seen.", it: "Custom Claude skills that scan job listings every day and keep a ledger, so nothing gets processed twice." },
     },
   ],
-  earlier: "Earlier internships",
-  jobs: [
-    { name: "Mobile Development Intern", where: "The Sparks Foundation, remote", when: "May to Jun 2023", what: "Built transaction history and transaction IDs for a fintech app in Java." },
-    { name: "IT Intern", where: "National Academy of Broadcasting and Multimedia", when: "Jun to Jul 2022", what: "Developed and maintained software for government use with the academy's IT team." },
-  ],
 };
 
 const coursera = "https://www.coursera.org/account/accomplishments/certificate/";
-export const study = {
-  title: "Where I studied",
-  story: {
-    business: "It started during my Bachelor's with Android apps and websites: an app that shows 3D models in your room, a location app with an SOS, an attendance tracker for small businesses and AYNA, which is still online. My Master's then pulled me towards enterprise architecture and data, and to a thesis at Topicus on sharing patient records.",
-    it: "It started during my B.Tech with Android apps and websites: an AR learning app, a location sharing app with an SOS, an attendance tracker for small businesses and AYNA, which is still online. An MSc then pulled me towards enterprise architecture and data, and to a thesis at Topicus on sharing clinical records.",
+/** The way here, in order. `more` is where the page tells the rest of it. */
+export const way = {
+  title: { business: "I started on the IT side and walked over to yours", it: "I started on your side and walked over to business" },
+  line: {
+    business: "First Android apps and websites, then enterprise architecture and data, and a thesis on sharing patient records.",
+    it: "First Android apps and websites, then enterprise architecture and data, and a thesis on sharing clinical records.",
   },
-  degrees: [
-    { name: "MSc Business Information Technology", where: "University of Twente, Enschede", when: "2024 to 2026", what: ["Specialised in IT management and enterprise architecture."] },
+  places: [
     {
       name: "B.Tech Computer Science and Engineering", where: "Vellore Institute of Technology, Bhopal", when: "2019 to 2023",
       what: ["CGPA 8.55 out of 10, and programme representative.", "Led steering and software for Team GarVIT, All India Rank 3 at SAE e-Baja.", "Competed in Google Hash Code and Kick Start Round E in 2021."],
+      more: ["#work", "The apps I made there"],
     },
-  ],
-  school: [
-    { name: "Class XII", where: "Kendriya Vidyalaya, Delhi", when: "2019" },
-    { name: "Class X", where: "Kendriya Vidyalaya, Delhi", when: "2017" },
-  ],
+    { name: "IT Intern", where: "National Academy of Broadcasting and Multimedia", when: "Jun to Jul 2022", what: ["Developed and maintained software for government use with the academy's IT team."] },
+    { name: "Mobile Development Intern", where: "The Sparks Foundation, remote", when: "May to Jun 2023", what: ["Built transaction history and transaction IDs for a fintech app in Java."] },
+    {
+      name: "MSc Business Information Technology", where: "University of Twente, Enschede", when: "2024 to 2026",
+      what: ["Specialised in IT management and enterprise architecture."], more: ["#msc", "My Master's projects"],
+    },
+    {
+      name: "Enterprise Architect Intern", where: "Topicus", when: "Feb to Jun 2025",
+      what: ["Planned how to divide one large healthcare system into seven parts."], more: ["#experience", "How I divided it"],
+    },
+    {
+      name: "Graduate researcher", where: "Topicus, Deventer", when: "Sep 2025 to Mar 2026",
+      what: ["Designed a reference architecture for sharing patient records. Graded 8.0 out of 10."], more: ["#thesis", "The thesis in blocks"],
+    },
+  ] as { name: string; where: string; when: string; what: string[]; more?: [string, string] }[],
+};
+
+export const study = {
+  school: "School: Kendriya Vidyalaya, Delhi. Class X in 2017 and Class XII in 2019.",
   certTitle: "Four certificates you can verify",
   certs: [
     { name: "30 Days of Google Cloud", by: "Winner", when: "2021 to 2022", href: "https://verification.givemycertificate.com/v/040b5538-6e95-4788-90e0-ecb389c4243c" },
@@ -284,7 +312,7 @@ export const study = {
 
 export const contact = {
   title: { business: "Need someone who speaks both languages?", it: "Need someone who can talk to the business too?" },
-  where: "Based in Enschede, Netherlands. I speak English, Hindi and Bengali, plus A1 German.",
+  where: "Based in Enschede, Netherlands. I speak English and Hindi, plus A1 German.",
   subjects: [
     ["Email me about a role", "A role for you"],
     ["Email me about a project", "A project to build"],

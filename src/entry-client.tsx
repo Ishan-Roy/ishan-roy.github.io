@@ -8,3 +8,15 @@ if (root.firstElementChild) hydrateRoot(root, <App />);
 else createRoot(root).render(<App />);
 // The page is drawn for Business first; anyone who asked for IT is moved over once React has taken hold.
 requestAnimationFrame(startReading);
+
+// Paper gets the plain layout, and the screen gets its own back afterwards.
+const page = document.documentElement;
+let lent = false;
+addEventListener("beforeprint", () => {
+  lent ||= !page.hasAttribute("data-flat");
+  page.dataset.flat = "";
+});
+addEventListener("afterprint", () => {
+  if (lent) page.removeAttribute("data-flat");
+  lent = false;
+});

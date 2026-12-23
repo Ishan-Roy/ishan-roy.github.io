@@ -1,27 +1,19 @@
 import { Icon } from "@/components/Icon";
 import { buttonVariants } from "@/components/ui/button";
 import { projects, type Project } from "@/content/projects";
-import { site } from "@/content/site";
+import { PlainHeader } from "./PlainHeader";
 
 const Tab = () => <span className="sr-only"> (opens in a new tab)</span>;
 
 /** A project's slides, on a page with nothing else on it. */
 export function ProjectPage({ project: p }: { project: Project }) {
+  const next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
     <>
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <div className="light" aria-hidden="true" />
-      <header className="bar bar--plain">
-        <a className="bar__name" href="/">
-          <img src="/assets/images/IR.png" alt="" width="44" height="44" />
-          {site.name}
-        </a>
-        <a className="bar__mail" data-past href={`mailto:${site.email}`}>
-          Email me
-        </a>
-      </header>
+      <PlainHeader />
       <main className="project" id="main">
         <h1 className="title">{p.name}</h1>
         <p className="project__line">{p.line}</p>
@@ -50,6 +42,9 @@ export function ProjectPage({ project: p }: { project: Project }) {
             </a>
           )}
         </div>
+        <p className="project__next">
+          Next: <a href={`/${next.file}.html`}>{next.name}</a>
+        </p>
       </main>
     </>
   );

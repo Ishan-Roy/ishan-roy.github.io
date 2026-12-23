@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://royishan.github.io/sitemap.xml
+Sitemap: https://ishan-roy.github.io/sitemap.xml

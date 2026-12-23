@@ -18,7 +18,7 @@ export const projects: Project[] = [
     about: "AYNA, All You Need for Agronomy: project slides.",
     line: "All You Need for Agronomy: weather, government schemes and crop information for Indian farmers, in one website.",
     note: "The site is live. These slides show how it came together.",
-    slides: "DAFYekBN8tI", live: "https://royishan.github.io/AYNA/",
+    slides: "DAFYekBN8tI", live: "https://ishan-roy.github.io/AYNA/",
   },
   {
     file: "prAnubhav", back: "p3", name: "Anubhav",

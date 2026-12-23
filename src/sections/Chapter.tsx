@@ -8,7 +8,7 @@ interface Props {
   id: string;
   /** addresses that older links to the site use for this place */
   also?: string[];
-  role: string;
+  role?: string;
   title: Both;
   line: Both;
   children?: ReactNode;
@@ -28,10 +28,10 @@ export function Chapter({ name, id, also = [], role, title, line, children, over
           <h2 id={`${id}-title`} className="chapter__title">
             <Say text={title} />
           </h2>
+          {role && <p className="chapter__role">{role}</p>}
           <p className="chapter__line">
             <Say text={line} />
           </p>
-          <p className="chapter__role">{role}</p>
         </div>
         <div className="chapter__stage" data-stage>
           {over}

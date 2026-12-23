@@ -11,7 +11,7 @@ const fetchMenu = () => import("./Menu");
 const Menu = lazy(fetchMenu);
 
 /** Chapters whose words scroll past under the header, so it needs something behind it. */
-const PASSING = ["quick", "apps", "sides", "contact"];
+const PASSING = ["quick", "apps", "sides", "study", "contact"];
 
 export function Header() {
   const reading = useReading();
@@ -43,7 +43,7 @@ export function Header() {
           <div className="light" />
         </div>
         <a className="bar__name" href="#top">
-          <img src="/assets/images/IR.png" alt="" width="44" height="44" />
+          <img src="/assets/images/mark.png" alt="" width="44" height="44" />
           {site.name}
         </a>
         <nav className="bar__nav" aria-label="Main">

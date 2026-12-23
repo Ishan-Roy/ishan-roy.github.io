@@ -2,6 +2,7 @@ import gsap from "gsap";
 import { useSyncExternalStore } from "react";
 import { restingPlace } from "@/scene/story";
 import { stage } from "@/scene/stage";
+import { getRead, setRead } from "@/translator/store";
 import { isStill } from "./motion";
 
 /** Moves the page along its story. The visitor's own scroll, key or touch always wins and ends the trip on the spot. */
@@ -70,6 +71,7 @@ export function followLinks(openApp: (id: string) => void) {
 const STOPS: [string, number, number, number][] = [
   ["opening", 0, 0.6, 2.4],
   ["quick", 0, 1.8, 3.4],
+  ["words", 0, 1.8, 5.4],
   ["topicus", 0, 1.6, 1.6],
   ["topicus", 1, 1.4, 1.2],
   ["topicus", 2, 1.6, 2.2],
@@ -82,10 +84,23 @@ const STOPS: [string, number, number, number][] = [
   ["zwolle", 0, 1.8, 2.2],
   ["apps", 0, 1.8, 2.4],
   ["sides", 0, 1.8, 2.4],
+  ["path", 0, 2, 0.5],
+  ["path", 5, 4.5, 1.6],
   ["contact", 0, 2.4, 0],
 ];
 let touring = false;
 let wait = 0;
+/** The tour looks at the wall from both sides, and always comes back to the side the visitor chose. */
+let back: (() => void) | null = null;
+let turnRound = 0;
+function lookBehind() {
+  const mine = getRead();
+  turnRound = window.setTimeout(() => {
+    setRead(mine === "it" ? "business" : "it");
+    back = () => (setRead(mine), (back = null));
+    turnRound = window.setTimeout(() => back?.(), 2600);
+  }, 1100);
+}
 const listeners = new Set<() => void>();
 const tellTour = (on: boolean) => {
   touring = on;
@@ -93,12 +108,16 @@ const tellTour = (on: boolean) => {
 };
 const quit = (e: Event) => {
   if (e.type === "keydown" && ["Shift", "Control", "Alt", "Meta", "Tab"].includes((e as KeyboardEvent).key)) return;
+  // Whoever reaches for a language control answers to the side they see now.
+  if (e.target instanceof Element && e.target.closest(".words__walk, .switch")) back = null;
   stopTour();
 };
 export function stopTour() {
   if (!touring) return;
   halt();
   clearTimeout(wait);
+  clearTimeout(turnRound);
+  back?.();
   LET_GO.forEach((e) => removeEventListener(e, quit, { capture: true }));
   tellTour(false);
 }
@@ -115,6 +134,7 @@ export function startTour() {
       travel,
       () => {
         if (i === 0) stage.scene?.placeKeystone();
+        if (key === "words") lookBehind();
         wait = window.setTimeout(() => next(i + 1), (isStill() ? Math.max(2.6, stay) : stay) * 1000);
       },
     );

@@ -10,8 +10,9 @@ interface Facts {
   index: number;
   products: number;
   piles: number;
+  stand: number; // which place on the way here
 }
-let facts: Facts = { placed: false, ended: false, step: "seven", index: -1, products: PRODUCTS.start, piles: COUNTS[0] };
+let facts: Facts = { placed: false, ended: false, step: "seven", index: -1, products: PRODUCTS.start, piles: COUNTS[0], stand: 0 };
 const listeners = new Set<() => void>();
 const first = facts;
 
@@ -25,7 +26,7 @@ export function pointAt(step: StepName, index: number) {
   tell({ step, index });
   stage.scene?.point(step, index);
 }
-export function arrange(choice: { products?: number; piles?: number }) {
+export function arrange(choice: { products?: number; piles?: number; stand?: number }) {
   tell(choice);
   stage.scene?.arrange(choice);
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import * as content from "@/content/site";
-import { alikeOf, ALIKE, AT, bridge, COUNT, COUNTS, domainOf, KEYSTONE, LATE, lateOrders, linksFor, pileOf, PRODUCTS, records, round, STEPS, story, type Spot } from "./layouts";
+import { alikeOf, ALIKE, AT, bridge, COUNT, COUNTS, domainOf, KEYSTONE, LATE, lateOrders, letterOf, linksFor, path, pileOf, placeOf, PLACES, PRODUCTS, records, round, standAt, STEPS, story, words, type Spot } from "./layouts";
 
 const blocks = bridge();
 /** Nobody stands inside anybody else. Links are thin and may cross close by, so only whole blocks are compared. */
@@ -81,6 +81,44 @@ describe("the numbers told by blocks", () => {
     whole(spots);
     expect(clear(spots)).toBe(true);
     expect(new Set(pileOf(blocks, n).filter((k) => k >= 0)).size).toBe(n);
+  });
+});
+
+describe("the wall", () => {
+  const spots = words(blocks);
+  it("spells three letters on either side", () => {
+    const cells = Array(6).fill(0);
+    letterOf.forEach((k) => k >= 0 && cells[k]++);
+    expect(cells).toEqual([17, 17, 10, 17, 16, 17]);
+  });
+  it("has no holes and nothing stands twice in one cell", () => {
+    const yaw = spots[KEYSTONE].r![1];
+    const cells = spots
+      .map((s) => [s.p[0] * Math.cos(yaw) - s.p[2] * Math.sin(yaw), s.p[1] - 0.5, s.p[0] * Math.sin(yaw) + s.p[2] * Math.cos(yaw)].map((v) => Math.round(v / 1.02)))
+      .filter(([, y, v]) => v === 0 && y < 9);
+    expect(new Set(cells.map(String)).size).toBe(19 * 9);
+    expect(cells).toHaveLength(19 * 9);
+  });
+  it("faces business with WHY and IT with HOW", () => {
+    const front = (i: number) => spots[i].p[0] * Math.sin(spots[i].r![1]) + spots[i].p[2] * Math.cos(spots[i].r![1]);
+    letterOf.forEach((k, i) => k >= 0 && expect(Math.sign(front(i))).toBe(k < 3 ? 1 : -1));
+  });
+});
+describe("the way here", () => {
+  it("has as many places as the page tells of", () => expect(content.way.places).toHaveLength(PLACES));
+  it.each(Array.from({ length: PLACES }, (_, k) => k))("has room for the white block on place %i", (k) => {
+    const spots = path(blocks, k);
+    whole(spots);
+    expect(clear(spots)).toBe(true);
+    expect(spots[KEYSTONE].p).toEqual(standAt(k));
+    expect(Math.max(...spots.filter((_, i) => placeOf[i] === k).map((s) => s.p[1]))).toBe(standAt(k)[1] - 1);
+  });
+});
+describe("the two banks", () => {
+  it.each([false, true])("leave a gap for the white block, narrow: %s", (narrow) => {
+    const spots = story(blocks, narrow)[AT.banks];
+    const near = spots.filter((_, i) => i !== KEYSTONE).map((s) => Math.hypot(s.p[0], s.p[2]));
+    expect(Math.min(...near)).toBeGreaterThan(2);
   });
 });
 

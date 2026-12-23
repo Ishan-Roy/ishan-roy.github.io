@@ -6,14 +6,15 @@
 
 .chapter { position: relative; height: var(--long, 220svh); }
 .chapter--topicus { --long: 290svh; }
-.chapter--zwolle { --long: 160svh; }
+.chapter--zwolle, .chapter--words { --long: 160svh; }
+.chapter--path { --long: 370svh; }
 .chapter__pin { position: sticky; top: 0; display: grid; grid-template: auto 1fr / minmax(0, 4fr) minmax(0, 6fr); column-gap: 32px; height: 100svh; padding: calc(100px + env(safe-area-inset-top)) var(--edge) 32px; overflow: clip; }
 .chapter__words { grid-area: 1 / 1; }
 .chapter__tools { grid-area: 2 / 1; display: flex; flex-direction: column; align-items: flex-start; margin-top: 24px; }
 .chapter__stage { position: relative; grid-area: 1 / 2 / -1 / -1; margin: -20px calc(-0.5 * var(--edge)) 0 0; }
 .js:not([data-flat]) :is(.chapter__words, .chapter__tools) { opacity: var(--show, 1); }
-.chapter__line { max-width: 31em; margin-top: 16px; font-weight: 480; text-wrap: pretty; }
-.chapter__role { max-width: 34em; margin-top: 8px; font-size: 1rem; color: var(--text-soft); text-wrap: pretty; }
+.chapter__line { max-width: 31em; margin-top: 16px; font-size: clamp(1.0625rem, 1.28vw, 1.3125rem); font-weight: 480; text-wrap: pretty; }
+.chapter__role { max-width: 34em; margin-top: 12px; font-size: 1rem; color: var(--text-soft); text-wrap: pretty; }
 .chapter__steps { display: grid; font-size: 1.1875rem; font-weight: 640; line-height: 1.3; }
 .chapter__steps li { grid-area: 1 / 1; opacity: 0; transition: opacity 260ms var(--out); }
 [data-step="1"] .chapter__steps li:nth-child(1), [data-step="2"] .chapter__steps li:nth-child(2), [data-step="3"] .chapter__steps li:nth-child(3) { opacity: 1; }
@@ -24,6 +25,34 @@
 :is(.chapter--thesis, .chapter--zwolle) .chapter__tools { grid-area: 2 / 2; }
 :is(.chapter--thesis, .chapter--zwolle) .chapter__stage { grid-area: 1 / 1 / -1 / 2; margin: -20px 36px 0 calc(-0.5 * var(--edge)); }
 .chapter--zwolle .chapter__stage { margin-right: clamp(36px, 8.5vw, 148px); } /* room for the shadow, so it never falls on a word */
+
+/* the wall: the same things in the words of each side */
+.words__walk { min-height: 48px; }
+.phrases { width: 100%; max-width: 34em; margin-top: 28px; border-collapse: collapse; line-height: 1.3; }
+.phrases :is(th, td) { padding: 9px 0; text-align: left; vertical-align: top; font-weight: 480; direction: ltr; }
+.phrases tbody tr { border-top: 1px solid color-mix(in srgb, var(--text) 26%, transparent); }
+.phrases thead th { padding-block: 0 8px; font-size: 1rem; color: var(--text-soft); }
+.phrases :is(th, td) { width: 50%; }
+.phrases :is(td, thead th:first-child) { padding-right: 24px; }
+.phrases tbody th { font-family: var(--font-it); font-weight: 660; }
+/* whoever reads finds their own words first */
+.js[data-read="it"] .phrases { direction: rtl; }
+.js[data-read="it"] .phrases :is(th, thead th:last-child) { padding-right: 24px; }
+.js[data-read="it"] .phrases :is(td, thead th:first-child) { padding-right: 0; }
+
+/* the way here: six places, one at a time */
+.way { position: relative; width: 100%; max-width: 32em; padding-bottom: 12em; }
+.way__go { display: block; width: calc(100% + 24px); min-height: 36px; margin-left: -12px; padding: 4px 12px; border-radius: 6px; font-weight: 520; line-height: 1.3; text-align: start; color: var(--text-soft); }
+.way__go:active { transform: scale(0.98); }
+.way__go[aria-current] { font-weight: 720; color: var(--text); }
+.way__go[data-on] { background: color-mix(in srgb, var(--text) 10%, transparent); }
+.way__more { position: absolute; inset: auto 0 0; height: 11em; display: grid; align-content: start; gap: 4px; line-height: 1.4; opacity: 0; pointer-events: none; transition: opacity 260ms var(--out); }
+.way li:not([data-here]) .way__more { transition-duration: 120ms; }
+.way li[data-here] .way__more { opacity: 1; pointer-events: auto; }
+.way li:not([data-here]) .way__more a { visibility: hidden; }
+.way__more p { text-wrap: pretty; }
+.way__where { font-weight: 620; }
+.way__link a { font-weight: 620; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, var(--text) 45%, transparent); }
 
 /* lists of things to point at */
 .pick { display: grid; justify-items: start; margin: 8px 0 0 -12px; }
@@ -51,8 +80,8 @@
 .chapter--orders .chapter__words { display: contents; }
 .js:not([data-flat]) .chapter--orders .chapter__words > * { opacity: var(--show, 1); }
 .chapter--orders .chapter__title { grid-area: 1 / 1 / 2 / -1; font-size: clamp(2.2rem, min(5.9vw, 11svh), 6.6rem); font-weight: 760; line-height: 0.98; letter-spacing: -0.035em; }
-.chapter--orders .chapter__line { grid-area: 2 / 1; }
-.chapter--orders .chapter__role { grid-area: 3 / 1; }
+.chapter--orders .chapter__line { grid-area: 3 / 1; }
+.chapter--orders .chapter__role { grid-area: 2 / 1; }
 .chapter--orders .chapter__tools { grid-area: 4 / 1; }
 .chapter--orders .chapter__stage { grid-area: 2 / 2 / -1 / -1; margin: 52px calc(-0.5 * var(--edge)) -16px 0; }
 .either { display: grid; margin-top: 12px; }
@@ -68,7 +97,7 @@
 .counts .counts__one small { display: block; margin-top: 2px; font-size: 0.9375rem; font-weight: 480; }
 .counts .counts__one[aria-pressed="true"] { background: var(--text); color: var(--ground); }
 @media (hover: hover) and (pointer: fine) {
-  .counts .counts__one:not([aria-pressed="true"]):hover, .pick button:not([data-on]):hover { background: color-mix(in srgb, var(--text) 10%, transparent); }
+  .way__go:hover, .counts .counts__one:not([aria-pressed="true"]):hover, .pick button:not([data-on]):hover { background: color-mix(in srgb, var(--text) 10%, transparent); }
 }
 
 /* words, model and controls each get their own band: must match isNarrow() in story.ts */
@@ -90,6 +119,16 @@
   .counter strong { font-size: 3rem; }
   .amount { margin-block: 0; grid-template-columns: 1fr auto; }
   .around { font-size: 1.0625rem; }
+  .words__walk { align-self: flex-start; }
+  .phrases { max-width: none; margin-top: 12px; font-size: 0.9375rem; }
+  .phrases :is(th, td) { padding-block: 6px; }
+  .phrases thead th { font-size: 0.875rem; padding-block: 0 4px; }
+  .phrases tbody tr:nth-child(n + 4) { display: none; }
+  .way { display: grid; max-width: none; padding: 0; }
+  .way li { grid-area: 1 / 1; opacity: 0; pointer-events: none; transition: opacity 260ms var(--out); }
+  .way li[data-here] { opacity: 1; pointer-events: auto; }
+  .way__go { min-height: 40px; font-size: 1.1875rem; }
+  .way__more { position: static; height: auto; font-size: 0.9375rem; }
   .counts { max-width: none; width: calc(100% + 16px); margin: 4px -8px 0; }
   .counts .counts__one { min-height: 52px; padding: 4px 8px; gap: 12px; font-size: 1rem; }
   .counts .counts__one strong { font-size: 2rem; }
@@ -97,12 +136,22 @@
 }
 @media (max-height: 760px) and (max-width: 760px) { .chapter__role, .chapter--persona .note { display: none; } }
 @media (max-height: 700px) and (max-width: 760px) { .chapter__line { display: none; } }
-@media (max-height: 600px) and (max-width: 560px) { .chapter--thesis .note { display: none; } }
+@media (max-height: 640px) and (max-width: 560px) {
+  .chapter--thesis .note, .phrases tbody tr:nth-child(n + 3) { display: none; }
+  .phrases { font-size: 0.875rem; }
+  .words__walk { min-height: 44px; }
+  .way__go { min-height: 32px; font-size: 1.0625rem; }
+  .way__more { gap: 2px; font-size: 0.875rem; line-height: 1.35; }
+}
 @media (max-height: 780px) and (orientation: landscape) {
   .chapter__pin { padding-top: 88px; }
   .chapter__line { margin-top: 12px; font-size: 1rem; }
   .chapter__tools { margin-top: 12px; }
   .counter { margin-top: 8px; }
+  .phrases { margin-top: 12px; }
+  .phrases :is(th, td) { padding-block: 6px; }
+  .way { padding-bottom: 10em; font-size: 1rem; }
+  .way__more { height: 9.5em; }
   .pick--domains { grid-template-columns: auto auto; justify-content: start; }
   .counts .counts__one { min-height: 52px; padding-block: 4px; }
   .counts .counts__one strong { font-size: 2.25rem; }
@@ -110,10 +159,15 @@
 @media (max-height: 720px) and (orientation: landscape) {
   .chapter__pin { padding-top: 76px; padding-bottom: 12px; }
   .chapter__tools { margin-top: 8px; }
-  .pick button { min-height: 32px; }
+  .pick button, .way__go { min-height: 32px; }
+  .phrases :is(th, td) { padding-block: 4px; }
   .counter { margin-top: 4px; }
 }
-@media (max-height: 640px) and (orientation: landscape) { .chapter__role, .proven { display: none; } }
+@media (max-height: 720px) and (max-width: 1200px) and (orientation: landscape) { .phrases tbody tr:nth-child(n + 5) { display: none; } }
+@media (max-height: 640px) and (orientation: landscape) {
+  .chapter__role, .proven { display: none; }
+  .way__go { min-height: 30px; }
+}
 @media (max-height: 500px) and (orientation: landscape) {
   .chapter__pin { padding-top: 72px; padding-bottom: 12px; }
   .chapter__line, .chapter .note { display: none; }
@@ -125,10 +179,26 @@
   .counter strong { font-size: 2.5rem; }
   .counts .counts__one { min-height: 44px; font-size: 0.9375rem; }
   .counts .counts__one small { display: none; }
+  .phrases { margin-top: 8px; font-size: 0.8125rem; }
+  .phrases tbody tr:nth-child(n + 3) { display: none; }
+  .way { display: grid; padding: 0; }
+  .way li { grid-area: 1 / 1; opacity: 0; pointer-events: none; }
+  .way li[data-here] { opacity: 1; pointer-events: auto; }
+  .way__more { position: static; height: auto; font-size: 0.875rem; }
+@media (max-height: 380px) and (orientation: landscape) {
+  .way__go { min-height: 26px; }
+  .way__more { gap: 1px; font-size: 0.8125rem; line-height: 1.3; }
+}
 }
 /* read as plain text when there is no model to scroll through */
 :is([data-flat], html:not(.js)) :is(.chapter, .chapter__pin) { height: auto; }
 :is([data-flat], html:not(.js)) .chapter .chapter__pin { position: static; display: block; padding-block: 48px; }
 :is([data-flat], html:not(.js)) :is(.chapter__steps li, .counter p) { grid-area: auto; opacity: 1; }
 :is([data-flat], html:not(.js)) .pick--domains { opacity: 1; visibility: visible; }
+:is([data-flat], html:not(.js)) .words__walk { display: none; } /* no wall, nothing to walk round */
+:is([data-flat], html:not(.js)) .way { display: grid; gap: 20px; padding: 0; }
+:is([data-flat], html:not(.js)) .way li { grid-area: auto; opacity: 1; pointer-events: auto; }
+:is([data-flat], html:not(.js)) .way li .way__more { position: static; height: auto; opacity: 1; }
+:is([data-flat], html:not(.js)) .way li .way__more a { visibility: visible; }
+:is([data-flat], html:not(.js)) .way__go { color: var(--text); font-weight: 680; pointer-events: none; }
 :is([data-flat], html:not(.js)) :is(.either, .amount, .pick--colours, .chapter--persona .note) { display: none; }

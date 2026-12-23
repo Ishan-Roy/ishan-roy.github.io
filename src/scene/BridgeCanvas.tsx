@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { isStill, onMotionChange } from "@/motion/motion";
 import { getSide, onSide } from "@/translator/store";
 import type { Project } from "./bridge-scene";
-import { getStage, pointAt, stage, tags, tell } from "./stage";
+import { arrange, getStage, pointAt, stage, tags, tell } from "./stage";
 import { readStory, setReading } from "./story";
 
 /** Keeps labels beside the part of the model they name. */
@@ -33,9 +33,10 @@ export function BridgeCanvas() {
     const look = () => {
       const now = readStory();
       setReading(now.chapter);
+      if (now.stand !== getStage().stand) arrange({ stand: now.stand });
+      stage.scene?.setView(now);
       stage.scene?.setVisible(!document.hidden && now.seen);
       el.style.visibility = now.seen ? "" : "hidden"; // asleep, so its last picture must not stay behind the text
-      stage.scene?.setView(now);
     };
     const sizes = new ResizeObserver(look);
     sizes.observe(main);
@@ -58,8 +59,8 @@ export function BridgeCanvas() {
           onReady: () => el.setAttribute("data-ready", ""),
         });
         stage.scene = scene;
-        const { products, piles, step, index } = getStage(); // chosen before the model had loaded
-        scene.arrange({ products, piles });
+        const { products, piles, stand, step, index } = getStage(); // chosen before the model had loaded
+        scene.arrange({ products, piles, stand });
         if (index >= 0) scene.point(step, index);
         look();
         off = [onSide((v) => scene.setSide(v)), onMotionChange(() => scene.setStill(isStill())), () => scene.dispose()];

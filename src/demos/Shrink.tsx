@@ -11,6 +11,7 @@ export function Shrink() {
   const canvas = useRef<HTMLCanvasElement | null>(null);
   const job = useRef({ busy: false, again: false, quality: 40, dead: false });
   const file = useRef<HTMLInputElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const [quality, setQuality] = useState(40);
   const [before, setBefore] = useState({ url: PHOTO, bytes: 0, mine: false });
   const [after, setAfter] = useState({ url: "", bytes: 0 });
@@ -57,11 +58,22 @@ export function Shrink() {
   useEffect(() => {
     const j = job.current;
     j.dead = false;
-    fetch(PHOTO)
-      .then((r) => r.blob())
-      .then((b) => use(b, false))
-      .catch(() => setProblem("The photo could not be loaded. Try one of your own."));
-    return () => void (j.dead = true);
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        near.disconnect();
+        fetch(PHOTO)
+          .then((r) => r.blob())
+          .then((b) => (canvas.current ? undefined : use(b, false))) // unless they were quicker with a photo of their own
+          .catch(() => setProblem("The photo could not be loaded. Try one of your own."));
+      },
+      { rootMargin: "900px" },
+    );
+    near.observe(root.current!);
+    return () => {
+      j.dead = true;
+      near.disconnect();
+    };
   }, [use]);
   // Pictures made here are let go as soon as the next one has replaced them.
   useEffect(() => () => void (after.url && URL.revokeObjectURL(after.url)), [after.url]);
@@ -71,10 +83,10 @@ export function Shrink() {
   const show = (on: boolean) => () => setOriginal(on);
 
   return (
-    <div className="shrink">
+    <div className="shrink" ref={root}>
       <div className="shrink__view" data-mine={before.mine || undefined}>
-        <img src={after.url || PHOTO} alt={before.mine ? "Your photo, at actual size" : "A close crop of Ishan's photo, at actual size"} width="1200" height="1599" />
-        <img src={before.url} alt="" aria-hidden="true" width="1200" height="1599" data-on={original || undefined} />
+        <img src={after.url || PHOTO} alt={before.mine ? "Your photo, at actual size" : "A close crop of Ishan's photo, at actual size"} loading="lazy" width="1200" height="1599" />
+        <img src={before.url} alt="" aria-hidden="true" loading="lazy" width="1200" height="1599" data-on={original || undefined} />
         <span className="shrink__which">{original ? "Original" : less >= 0 ? "Smaller" : "Compressed"}</span>
       </div>
       <div className="shrink__panel">

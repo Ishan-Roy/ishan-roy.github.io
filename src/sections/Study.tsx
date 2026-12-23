@@ -1,43 +1,13 @@
 import { Icon } from "@/components/Icon";
 import { study } from "@/content/site";
-import { Say } from "@/translator/Say";
 
+/** The certificates, each with a link to check it. */
 export function Study() {
   return (
-    <section className="study" id="education" aria-labelledby="education-title">
-      <h2 id="education-title" className="title">
-        {study.title}
-      </h2>
-      <p className="study__story">
-        <Say text={study.story} />
-      </p>
-      <ul className="study__degrees">
-        {study.degrees.map((d) => (
-          <li key={d.name}>
-            <h3>{d.name}</h3>
-            <p className="study__where">
-              {d.where}
-              <span>{d.when}</span>
-            </p>
-            {d.what.map((w) => (
-              <p key={w}>{w}</p>
-            ))}
-          </li>
-        ))}
-      </ul>
-      <dl className="study__school">
-        {study.school.map((s) => (
-          <div key={s.name}>
-            <dt>{s.name}</dt>
-            <dd>
-              {s.where}, {s.when}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <h3 className="study__certs" id="certificates">
+    <section className="study" id="certificates" data-chapter="study" aria-labelledby="certificates-title">
+      <h2 id="certificates-title" className="title">
         {study.certTitle}
-      </h3>
+      </h2>
       <ul className="certs">
         {study.certs.map((c) => (
           <li key={c.name}>
@@ -55,7 +25,10 @@ export function Study() {
           </li>
         ))}
       </ul>
-      <p className="study__also">{study.also}</p>
+      <div className="study__also">
+        <p>{study.also}</p>
+        <p>{study.school}</p>
+      </div>
     </section>
   );
 }

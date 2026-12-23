@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 
 const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
-export const PAGES = ["index", "prAYNA", "prAnubhav", "prGeoPos", "prKIC"];
+export const PAGES = ["index", "prAYNA", "prAnubhav", "prGeoPos", "prKIC", "404"];
 
 /** While developing, the project pages get their words from the same renderer that the build uses. */
 const drawProjects: Plugin = {
@@ -14,7 +14,7 @@ const drawProjects: Plugin = {
     order: "pre",
     async handler(html, { path, server }) {
       const page = path.replace(/^\/|\.html$/g, "");
-      if (!server || !page.startsWith("pr")) return html;
+      if (!server || !PAGES.slice(1).includes(page)) return html;
       const { render } = await server.ssrLoadModule("/src/entry-server.tsx");
       return html.replace("<!--app-->", () => render(page));
     },

@@ -10,6 +10,8 @@ import { Sides } from "./sections/Sides";
 import { Study } from "./sections/Study";
 import { Thesis } from "./sections/Thesis";
 import { Topicus } from "./sections/Topicus";
+import { Way } from "./sections/Way";
+import { Words } from "./sections/Words";
 import { Zwolle } from "./sections/Zwolle";
 
 export function App() {
@@ -23,6 +25,7 @@ export function App() {
       <main>
         <Opening />
         <Quick />
+        <Words />
         <Topicus />
         <Thesis />
         <Persona />
@@ -30,6 +33,7 @@ export function App() {
         <Zwolle />
         <Apps />
         <Sides />
+        <Way />
         <Study />
         <Contact />
       </main>

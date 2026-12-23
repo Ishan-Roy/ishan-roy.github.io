@@ -63,7 +63,7 @@ export function Apps() {
       <Tabs value={open} onValueChange={(v) => setOpen(v as string)}>
         <TabsList activateOnFocus className="apps__shelf" aria-label="Apps">
           {apps.list.map((a) => (
-            <TabsTrigger key={a.id} value={a.id} className="apps__tab" aria-label={a.name}>
+            <TabsTrigger key={a.id} value={a.id} className="apps__tab" aria-label={a.name} aria-controls={a.id}>
               <span className="apps__name">{a.name}</span>
               <Figure name={FIGURES[a.id][0]} label={FIGURES[a.id][1]} />
             </TabsTrigger>

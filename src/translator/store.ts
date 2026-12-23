@@ -76,6 +76,7 @@ export function setRead(next: Read) {
 }
 
 export const getSide = () => side.v;
+export const getRead = () => read;
 export function onSide(l: (v: number) => void) {
   walkers.add(l);
   return () => void walkers.delete(l);

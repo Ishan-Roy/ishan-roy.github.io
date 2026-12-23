@@ -23,7 +23,7 @@ import {
   WebGLRenderer,
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { alikeCentre, alikeOf, AT, bridge, COUNT, COUNTS, domainCentre, domainOf, KEYSTONE, KEYSTONE_SLOT, KEYSTONE_WAIT, lateOrders, pileOf, PRODUCTS, records, rng, round, STEPS, story, tones, type Spot, type StepName } from "./layouts";
+import { alikeCentre, alikeOf, AT, bridge, COUNT, COUNTS, domainCentre, domainOf, KEYSTONE, KEYSTONE_SLOT, KEYSTONE_WAIT, lateOrders, letterOf, path, pileOf, placeCentre, placeOf, PLACES, PRODUCTS, records, rng, round, STEPS, story, tones, type Spot, type StepName } from "./layouts";
 import { createPeople } from "./people";
 
 const STEP = 1 / 120;
@@ -47,6 +47,8 @@ export interface View {
   /** The place on the page for the step behind us and for the one ahead. null: the opening's own framing behind the words. */
   from: Frame | null;
   to: Frame | null;
+  /** The place behind us has left the window, so the model already stands in the next one. */
+  gone: boolean;
   /** a phone, or a tablet held upright */
   narrow: boolean;
 }
@@ -59,7 +61,7 @@ export interface BridgeScene {
   placeKeystone(): void;
   setView(view: View): void;
   point(step: StepName, index: number): void;
-  arrange(choice: { products?: number; piles?: number }): void;
+  arrange(choice: { products?: number; piles?: number; stand?: number }): void;
   dispose(): void;
 }
 
@@ -76,13 +78,13 @@ export interface Options {
 const NAMES = Object.keys(AT) as StepName[];
 /** How high the camera stands over each arrangement: low for things that rise, high for things that lie flat. */
 const LIFT: Record<StepName, number> = {
-  bridge: 0.615, skyline: 0.36, one: 0.745, two: 0.745, seven: 0.745, pairs: 0.76, shared: 0.7, scatter: 0.92, alike: 0.8,
-  orders: 0.98, sorted: 0.9, round: 0.7, shelf: 0.42, banks: 0.56, end: 0.615,
+  bridge: 0.615, skyline: 0.36, words: 0.3, one: 0.745, two: 0.745, seven: 0.745, pairs: 0.76, shared: 0.7, scatter: 0.92, alike: 0.8,
+  orders: 0.98, sorted: 0.9, round: 0.7, shelf: 0.42, banks: 0.56, path: 0.72, end: 0.615,
 };
 /** Steps in which blocks shy away from the pointer. */
 const LOOSE = new Set<number>([AT.bridge, AT.skyline, AT.banks, AT.end]);
 /** How far a group rises when it is pointed at. */
-const RAISE: Partial<Record<StepName, number>> = { seven: 3, alike: 2.4, sorted: 1.4, round: 2.6 };
+const RAISE: Partial<Record<StepName, number>> = { seven: 3, alike: 2.4, sorted: 1.4, round: 2.6, words: 0.9, path: 1.6 };
 
 export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): BridgeScene {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
@@ -120,7 +122,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
   const blocks = bridge();
   let view = opts.view;
   let steps = story(blocks, view.narrow);
-  const choice = { products: PRODUCTS.start, piles: COUNTS[0] as number };
+  const choice = { products: PRODUCTS.start, piles: COUNTS[0] as number, stand: 0 };
   /** Which group each block belongs to, and where the groups stand, for pointing at them. */
   interface Group {
     of: number[];
@@ -129,6 +131,8 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
   }
   const alike: Group = { of: alikeOf(blocks), at: Array.from({ length: 5 }, (_, k) => alikeCentre(k)), r: 5 };
   const groups: Partial<Record<StepName, Group>> = {
+    words: { of: letterOf, at: [], r: 0 },
+    path: { of: placeOf, at: Array.from({ length: PLACES }, (_, k) => placeCentre(k)), r: 3 },
     seven: { of: domainOf(blocks), at: Array.from({ length: 7 }, (_, k) => domainCentre(k)), r: 3.4 },
     scatter: alike,
     alike,
@@ -143,6 +147,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
     steps[AT.pairs] = pairs;
     steps[AT.shared] = shared;
     steps[AT.round] = round(blocks, choice.piles);
+    steps[AT.path] = path(blocks, choice.stand);
     groups.round = {
       of: pileOf(blocks, choice.piles),
       at: Array.from({ length: choice.piles }, (_, k) => [Math.sin(((k + 0.5) / choice.piles) * Math.PI * 2) * 8.4, Math.cos(((k + 0.5) / choice.piles) * Math.PI * 2) * 8.4]),
@@ -428,7 +433,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
       if (on && on.of[i] === pointed.index) {
         if (pointed.step === "scatter") spot(AT.alike, i, here);
         else here[1] += up;
-      }
+      } else if (on && i === KEYSTONE && pointed.step === "path" && pointed.index === choice.stand) here[1] += up; // it rides along
       let [x, y, z, rx, , rz] = here;
       if (hovering && !still && (i !== KEYSTONE || !atBridge() || complete()) && wait[i] <= 0) {
         const dx = x - hover.x, dz = z - hover.z;
@@ -447,6 +452,15 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
       goalR[j] = rx; goalR[j + 1] = here[4]; goalR[j + 2] = rz;
       size[j] = here[6]; size[j + 1] = here[7]; size[j + 2] = here[8];
     }
+  }
+
+  /** What changed while nobody could see it is simply done. */
+  let slept = 0;
+  function settle() {
+    setGoals();
+    pos.set(goal);
+    rot.set(goalR);
+    [vel, spin, free, wait, wave].forEach((a) => a.fill(0));
   }
 
   function step(dt: number): number {
@@ -570,8 +584,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
     const k = Math.min(STEPS - 2, Math.floor(step));
     const from = view.from, to = view.to;
     // When the last place has already left the window, the model simply waits in the next one.
-    const left = k > 0 && !!from && (from.y + from.h < -0.25 * h || from.y > 1.6 * h);
-    const f = left ? 1 : ease(step - k);
+    const f = view.gone ? 1 : ease(step - k);
     const away = ease(step); // 0 at the bridge in the opening
     // A narrow place shows a bridge steeper, so it stays long.
     const tall = (n: number, box: Frame | null) =>
@@ -691,8 +704,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
     last = now;
     let energy = still ? 0 : 1; // stays 1 if this frame was too short for a step, so waking up never fizzles out
     if (still && held < 0) {
-      setGoals();
-      pos.set(goal); rot.set(goalR); vel.fill(0); spin.fill(0); free.fill(0); wait.fill(0); wave.fill(0);
+      settle();
     } else {
       if (held >= 0 && dt > 0) {
         tmp.copy(grip).sub(lastGrip).divideScalar(dt);
@@ -747,6 +759,8 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
       wake();
     },
     setVisible(next) {
+      if (next && !visible && Math.abs(view.step - slept) > 0.02) settle();
+      if (!next && visible) slept = view.step;
       visible = next;
       if (next) wake();
       else cancelAnimationFrame(raf), (raf = 0);
@@ -768,8 +782,10 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
       wake();
     },
     arrange(next) {
+      const walks = next.stand !== undefined && next.stand !== choice.stand;
       Object.assign(choice, next);
       measure();
+      if (walks && !still && near() === AT.path) vel[KEYSTONE * 3 + 1] += 13; // it hops over
       wake();
     },
     dispose() {

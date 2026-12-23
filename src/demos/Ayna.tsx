@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Button, buttonVariants } from "@/components/ui/button";
 
-const SITE = "https://royishan.github.io/AYNA/";
+const SITE = "https://ishan-roy.github.io/AYNA/";
 
 /** AYNA is still online: the screenshot can be swapped for the real site. */
 export function Ayna() {

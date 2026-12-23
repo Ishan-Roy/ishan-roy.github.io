@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 const { render } = await import(new URL("../dist-ssr/entry-server.js", import.meta.url));
 const dist = new URL("../dist/", import.meta.url);
 const pages = readdirSync(dist).filter((f) => f.endsWith(".html"));
-if (pages.length !== 5) throw new Error(`expected 5 pages, found ${pages.length}: ${pages}`);
+if (pages.length !== 6) throw new Error(`expected 6 pages, found ${pages.length}: ${pages}`);
 for (const page of pages) {
   const file = new URL(page, dist);
   const html = readFileSync(file, "utf8");

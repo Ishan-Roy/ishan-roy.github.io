@@ -88,7 +88,7 @@ Two pigments that mix like paint.
 - **Handwriting**: the name, drawn once in the opening, signing off the portrait, degree and employer under it. Nowhere else.
 
 ## Layout
-Text sits upper left, the model runs from lower left to upper right, and the signature with its proof sits lower right. On phones and upright tablets, the words, the model and the controls each get their own band. A phone held sideways puts words left and model right. Side margins are clamp(20px, 4vw, 64px). Breakpoints: 760px, 1100px when upright, and 360px. Spacing steps are multiples of 4px. A model that throws a shadow towards the words keeps extra room on that side.
+Text sits upper left, the model runs from lower left to upper right, and the signature with its proof sits lower right. On phones and upright tablets, the words, the model and the controls each get their own band. A phone held sideways puts words left and model right. Side margins are clamp(20px, 4vw, 64px). Breakpoints: 760px, 1100px when upright, and 360px. On short screens the word table drops its last rows before the model gets smaller. Spacing steps are multiples of 4px. A model that throws a shadow towards the words keeps extra room on that side.
 
 Both languages always take up space, so flipping never moves what is below. Keep the two versions of a title to the same number of lines, or the shorter one leaves a gap.
 
@@ -108,6 +108,14 @@ Two sides, Business and IT, in one solid track with a sliding plate. It is two t
 ### Block model
 One 3D stage stands behind the whole page, seen from above in perspective. The camera leans with the pointer, can be dragged up to about 34 degrees either way and swings back, and walks half a circle round the model when the reader changes side. Scrolling rearranges the blocks from one chapter to the next, and every change can stop halfway and run backwards. In a chapter it stops drawing once nothing moves. On touch, up and down always scrolls the page.
 
+Between chapters it goes in turn: the old words leave, the blocks travel, the new words arrive. Where a picture stands among plain sections, the blocks leave it only once it is under the header, and the next one builds up inside its own place. So blocks never rest on words or controls. After a sudden jump they may still brush past for about a third of a second.
+
+### The wall
+One wall, two questions: WHY in pale coffee blocks on the business side, HOW in pale blue and sand on the IT side. Its board is always blue and its frame always coffee, so the letters stand out from either side. A button walks round to the other side. The table beside it puts the reader's own words first, so its columns change places.
+
+### The way here
+Six places in the order they came, from the IT bank to the business bank. The white block stands on the one being told about and hops to the next. The path shows order only: it has no scale, no lengths of time and no "today". On phones only the current place is written out.
+
 ### Arrival
 The headline, line and buttons rise into place by position only, so they can be read from the first frame. The camera comes in from the side and settles in three seconds, by the clock. Scrolling away cuts it short.
 
@@ -118,7 +126,7 @@ Transparent over the chapters. Where words scroll past underneath, it gets a ban
 On wide screens, "Email me" appears in the header once the opening's own button has scrolled away.
 
 ### People
-Small block figures live on both banks. They queue at the gap until the last block is placed, then cross, and the parcel each one carries takes the bridge's colour at that spot. They belong to the two bridges, in the opening and in contact. If nobody places the last block, it goes in by itself after nine seconds.
+Small block figures live on both banks. They queue at the gap until the last block is placed, then cross, and the parcel each one carries takes the bridge's colour at that spot. They belong to the bridges in the opening, in contact and on the missing page. If nobody places the last block, it goes in by itself after nine seconds.
 
 ### Apps
 Six tiles in one row, each with a line drawing that answers the pointer. The chosen tile fills with the text colour and its app opens below, as something to try where there is a demo. The blocks lie flat as the shelf under the tiles. On phones the row scrolls sideways.
@@ -127,10 +135,13 @@ Six tiles in one row, each with a line drawing that answers the pointer. The cho
 Hairline figures, in the text colour, for the six apps and the four smaller projects only. The big stories are told by the blocks.
 
 ### Tour
-"Show me around" scrolls the page from chapter to chapter. Any key, touch or wheel ends it, and a stop button stays in view.
+"Show me around" scrolls the page from chapter to chapter. Any key, touch or wheel ends it, and a stop button stays in view. At the wall it looks at the other side for a moment, then returns to the side the reader chose.
+
+### Missing page
+An address that does not exist shows the bridge with its last block missing, and one way back to the start.
 
 ### Fallbacks
-Without 3D the sections become plain text at their natural height, and controls that need the model go. Readers who set much larger text in their browser get that same plain layout, with the links moved into the menu. Without JavaScript both languages are shown one under the other, a text that is the same in both only once, and all six apps are open.
+Without 3D the sections become plain text at their natural height, and controls that need the model go. Readers who set much larger text in their browser get that same plain layout, with the links moved into the menu. Without JavaScript both languages are shown one under the other, a text that is the same in both only once, and all six apps are open. Paper gets the plain layout in dark ink on white, with all six apps and without controls.
 
 ## Motion
 Only position, scale and opacity move. Feedback on a press takes 140 to 160ms, things that appear 220 to 320ms, the menu 380ms in and 300ms out. Curves: cubic-bezier(0.23, 1, 0.32, 1) for arriving, cubic-bezier(0.77, 0, 0.175, 1) for travelling. A button keeps its width when its words change.

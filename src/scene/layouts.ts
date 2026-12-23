@@ -147,21 +147,23 @@ export interface Spot {
 export const AT = {
   bridge: 0,
   skyline: 1,
-  one: 2,
-  two: 3,
-  seven: 4,
-  pairs: 5,
-  shared: 6,
-  scatter: 7,
-  alike: 8,
-  orders: 9,
-  sorted: 10,
-  round: 11,
-  shelf: 12,
-  banks: 13,
-  end: 14,
+  words: 2,
+  one: 3,
+  two: 4,
+  seven: 5,
+  pairs: 6,
+  shared: 7,
+  scatter: 8,
+  alike: 9,
+  orders: 10,
+  sorted: 11,
+  round: 12,
+  shelf: 13,
+  banks: 14,
+  path: 15,
+  end: 16,
 } as const;
-export const STEPS = 15;
+export const STEPS = 17;
 export type StepName = keyof typeof AT;
 
 const UNIT: Three = [1, 1, 1];
@@ -237,6 +239,101 @@ export function skyline(blocks: Block[], narrow = false): Spot[] {
     first += cells.length;
   });
   out[KEYSTONE] = { p: across(((wide - 1) / 2) * 1.05 + 2.2, 0.5, 0), s: UNIT, r: TURNED };
+  return out;
+}
+
+/** One wall with a question on either side: business reads WHY, and from the IT bank the same wall reads HOW. */
+const LETTERS: Record<string, string[]> = {
+  W: ["1...1", "1...1", "1...1", "1.1.1", "1.1.1", "1.1.1", ".1.1."],
+  H: ["1...1", "1...1", "1...1", "11111", "1...1", "1...1", "1...1"],
+  Y: ["1...1", "1...1", ".1.1.", "..1..", "..1..", "..1..", "..1.."],
+  O: [".111.", "1...1", "1...1", "1...1", "1...1", "1...1", ".111."],
+};
+/** The cells of a word, as [column, row from the bottom, which letter]. */
+const spell = (word: string) =>
+  [...word].flatMap((letter, k) => LETTERS[letter].flatMap((line, y) => [...line].flatMap((on, x) => (on === "1" ? [[k * 6 + x, 6 - y, k]] : []))));
+const WALL = { wide: 19, high: 9, turn: 0.3 };
+/** Which letter each block belongs to: 0 to 2 for WHY, 3 to 5 for HOW, -1 for the wall itself. */
+export const letterOf: number[] = [];
+export function words(blocks: Block[]): Spot[] {
+  const yaw = Math.PI / 4 - WALL.turn; // a little aside, so the letters show their depth
+  const at = (u: number, y: number, v: number): Spot => ({
+    p: [(u * Math.cos(yaw) + v * Math.sin(yaw)) * 1.02, y * 1.02 + 0.5, (-u * Math.sin(yaw) + v * Math.cos(yaw)) * 1.02],
+    s: UNIT,
+    r: [0, yaw, 0],
+  });
+  const group = alikeOf(blocks);
+  const left = byColour(blocks);
+  /** Takes the blocks that fit best, from the first group named to the last. */
+  const take = (n: number, ...wanted: number[]) => {
+    const got = wanted.flatMap((g) => left.filter((i) => group[i] === g)).slice(0, n);
+    got.forEach((i) => left.splice(left.indexOf(i), 1));
+    return got;
+  };
+  const out: Spot[] = [];
+  letterOf.length = 0;
+  blocks.forEach((_, i) => (letterOf[i] = -1));
+  const middle = (WALL.wide - 1) / 2;
+  const why = spell("WHY"), how = spell("HOW");
+  take(why.length, 1, 0).forEach((i, n) => {
+    out[i] = at(why[n][0] + 1 - middle, why[n][1] + 1, 1);
+    letterOf[i] = why[n][2];
+  });
+  // There is pale blue enough for two letters. The third is made of the sand at the start of the bridge.
+  const last = how.filter((cell) => cell[2] === 2).length;
+  const pale = left.filter((i) => group[i] === 3).slice(0, how.length - last);
+  const sand = left.filter((i) => group[i] === 2).slice(0, last);
+  [...pale, ...sand].forEach((i, n) => {
+    left.splice(left.indexOf(i), 1);
+    out[i] = at(-(how[n][0] + 1 - middle), how[n][1] + 1, -1);
+    letterOf[i] = how[n][2] + 3;
+  });
+  // A dark frame, and inside it the blue that pale letters stand out on, whichever side they are read from.
+  const cells = Array.from({ length: WALL.wide * WALL.high }, (_, n) => [Math.floor(n / WALL.high), n % WALL.high]);
+  const edge = ([x, y]: number[]) => x === 0 || y === 0 || x === WALL.wide - 1 || y === WALL.high - 1;
+  const frame = cells.filter(edge), board = cells.filter((c) => !edge(c));
+  take(frame.length, 0, 1, 2).forEach((i, n) => (out[i] = at(frame[n][0] - middle, frame[n][1], 0)));
+  const blue = left.filter((i) => group[i] === 4);
+  const teal = left.filter((i) => group[i] === 2).slice(-(board.length - blue.length));
+  [...teal, ...blue].forEach((i, n) => {
+    left.splice(left.indexOf(i), 1);
+    out[i] = at(board[n][0] - middle, board[n][1], 0);
+  });
+  // The rest is its foot, in the bridge's own colours.
+  const long = Math.ceil(left.length / 2);
+  left.forEach((i, n) => (out[i] = at((n < long ? n : n - long) - (long - 1) / 2, 0, n < long ? 1 : -1)));
+  out[KEYSTONE] = at(0, WALL.high, 0);
+  return out;
+}
+
+/** The way here: six places in the order they came, from the IT bank to the business bank. Order only, never a scale. */
+export const PLACES = 6;
+const FLOORS = [2, 2, 3, 3, 3, 4];
+const TILES = 6;
+export const placeCentre = (k: number): [number, number] => [k % 2 ? 2.3 : -2.3, (k - (PLACES - 1) / 2) * 6.4];
+/** The white block stands on one of the places. */
+export const standAt = (k: number): Three => [placeCentre(k)[0], FLOORS[k] + 0.5, placeCentre(k)[1]];
+export const placeOf: number[] = [];
+export function path(blocks: Block[], stand = PLACES - 1): Spot[] {
+  const order = byColour(blocks).reverse();
+  const out: Spot[] = [];
+  let from = 0;
+  FLOORS.forEach((floors, k) => {
+    const [x, z] = placeCentre(k);
+    stack(floors * 16, 4, 4, x, z).forEach((p) => {
+      placeOf[order[from]] = k;
+      out[order[from++]] = { p, s: UNIT };
+    });
+    if (k === PLACES - 1) return;
+    const [nx, nz] = placeCentre(k + 1);
+    for (let i = 0; i < TILES; i++) {
+      const f = i < TILES / 2 ? 0.36 : 0.64;
+      placeOf[order[from]] = -1;
+      out[order[from++]] = { p: [x + (nx - x) * f + ((i % 3) - 1) * 1.04, 0.25, (z + nz) / 2 + (i < TILES / 2 ? -0.54 : 0.54)], s: [1, 0.5, 1] };
+    }
+  });
+  placeOf[KEYSTONE] = -1;
+  out[KEYSTONE] = { p: standAt(stand), s: UNIT };
   return out;
 }
 
@@ -492,5 +589,5 @@ export function story(blocks: Block[], narrow = false): Spot[][] {
   const [scatter, alike] = people(blocks);
   const [all, sorted] = orders(blocks);
   const end = asSpots(blocks);
-  return [end, skyline(blocks, narrow), one, two, seven, pairs, shared, scatter, alike, all, sorted, round(blocks, COUNTS[0]), shelf(blocks, narrow), banks(blocks, narrow ? 9 : 13), end];
+  return [end, skyline(blocks, narrow), words(blocks), one, two, seven, pairs, shared, scatter, alike, all, sorted, round(blocks, COUNTS[0]), shelf(blocks, narrow), banks(blocks, narrow ? 11 : 13), path(blocks), end];
 }

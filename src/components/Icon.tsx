@@ -10,10 +10,11 @@ import stop from "@material-design-icons/svg/outlined/stop.svg?raw";
 import mail from "@material-design-icons/svg/outlined/mail.svg?raw";
 import pause from "@material-design-icons/svg/outlined/pause.svg?raw";
 import play from "@material-design-icons/svg/outlined/play_arrow.svg?raw";
+import round from "@material-design-icons/svg/outlined/360.svg?raw";
 import place from "@material-design-icons/svg/outlined/vertical_align_bottom.svg?raw";
 
 /** Material Icons, drawn inline: only the ones in use reach the visitor. */
-const icons = { check, close, copy, download, language, mail, menu, open, pause, person, play, place, stop };
+const icons = { check, close, copy, download, language, mail, menu, open, pause, person, play, place, round, stop };
 
 export function Icon({ name }: { name: keyof typeof icons }) {
   return <span className="icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: icons[name] }} />;

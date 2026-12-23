@@ -60,24 +60,11 @@ export function Sides() {
             <Figure name={p.figure as FigureName} label={DRAWN[p.figure]} />
             <div>
               <h4>{p.name}</h4>
+              <p className="note">{p.when}</p>
               <p>
                 <Say text={p.line} />
               </p>
-              <p className="note">{p.when}</p>
             </div>
-          </li>
-        ))}
-      </ul>
-
-      <h3 className="sides__more">{sides.earlier}</h3>
-      <ul className="jobs">
-        {sides.jobs.map((j) => (
-          <li key={j.name}>
-            <h4>{j.name}</h4>
-            <p>{j.what}</p>
-            <p className="note">
-              {j.where}, {j.when}
-            </p>
           </li>
         ))}
       </ul>

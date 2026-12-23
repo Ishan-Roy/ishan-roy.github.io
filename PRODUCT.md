@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-React 19, TypeScript and Vite, with Tailwind and shadcn/ui on Base UI. GSAP for motion, Three.js for the block model. The page is prerendered to plain HTML and hosted as a GitHub Pages user site (royishan.github.io). No tracking.
+React 19, TypeScript and Vite, with Tailwind and shadcn/ui on Base UI. GSAP for motion, Three.js for the block model. The page is prerendered to plain HTML and hosted as a GitHub Pages user site (ishan-roy.github.io). No tracking.
 
 ## Users
 
@@ -41,7 +41,7 @@ Name: Ishan Roy. Mark: assets/images/logo/IR.png. Contact: ishanroy99@yahoo.com 
 ## Evidence on Hand
 
 - ShrinkPic: image compression and crop app. Published on Google Play; the store page returned not found on 2026-12-21, so the page no longer links to it.
-- AYNA (All You Need for Agronomy): live site at royishan.github.io/AYNA, with weather, government schemes, crop, tech knowledge and feedback pages.
+- AYNA (All You Need for Agronomy): live site at ishan-roy.github.io/AYNA, with weather, government schemes, crop, tech knowledge and feedback pages.
 - Anubhav: AR Android app for education and entertainment, built with Google ARCore and Sceneform, shows 3D anatomy models (slides: prAnubhav.html).
 - GeoPos: location sharing and tracking Android app with an SOS that informs three people, built with Google Maps and Firebase Realtime Database (slides: prGeoPos.html). Group project; claim authorship carefully.
 - Keep In Check: employee management and attendance tracking for small and medium businesses.
