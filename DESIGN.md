@@ -72,7 +72,7 @@ Two pigments that mix like paint.
 
 ### Neutral
 - **Espresso** (#4a2c1d): text and filled controls on latte, and the darkest IT blocks.
-- **Caramel** (#b8743a), **coffee** (#6f4329) and **milk** (#f0dcc0): IT blocks only. Never a page colour: coffee and cobalt are equally dark, so the flip would lose its contrast.
+- **Caramel** (#b8743a), **coffee** (#6f4329) and **milk** (#f0dcc0): IT blocks only, except that caramel is also one end of the ink on the white block. Never a page colour: coffee and cobalt are equally dark, so the flip would lose its contrast.
 - **White** (#ffffff): text and filled controls on cobalt, and the one missing block.
 
 ### The facts view
@@ -80,11 +80,11 @@ Two pigments that mix like paint.
 - **Gold and lava** belong to the black hole: the hot gas round it, its sparks and what comes out of it. No other control or text uses them.
 
 ### Named Rules
-**The Shared Colour Rule.** Teal belongs to the bridge. It only appears where cobalt and latte meet, and it comes from the generated pigment ramp (`scripts/palette.mjs`), never picked by hand.
+**The Shared Colour Rule.** Teal belongs to the bridge. It only appears where cobalt and latte meet, and it comes from the generated pigment ramp (`scripts/palette.mjs`), never picked by hand. The ink on the last block is mixed the same way, from cobalt to caramel, so that it reads on white.
 
 **The Light Rule.** The page colour is lit, never flat. On latte, a pool of light at the upper left only ever lightens it. On cobalt, the edges only ever deepen. So words always gain contrast from the light. The sun in the model comes from the same side.
 
-**The One White Block Rule.** On the model, white marks the last block and nothing else.
+**The One White Block Rule.** On the model, white marks the last block and nothing else, and no other block carries a name.
 
 ## Typography
 **Business Font:** Mona Sans. **IT Font:** Hubot Sans. They are drawn as a human and machine pair, so the page changes voice without changing size or place. Digits are always Mona Sans, because Hubot's barred zero reads as a theta. Both are self-hosted.
@@ -142,8 +142,13 @@ The facts page is one column of thin-lined sections: dates left, one line per en
 ### Contact in the header
 On wide screens, "Email me" appears in the header once the opening's own button has scrolled away.
 
+### The last block
+The white block is Ishan: the piece that joins the two sides. His signature stands on its long faces while it waits over the gap. Once it lies in place only the top and the ends can be seen, so the name writes itself along the top, from left to right. Nobody steps on it before it is written and there has been a moment to read it. That is why the block is as deep as it is: on a thinner one the name could not be read from the opening. Its ends carry his initials, the logo, and so does every visible face when it stands as a cube in the other chapters.
+
+The ink starts in the colour of the side it is read from and ends in the colour of the other one, and the top turns round with the reader. Where the block is too small on screen to read a name, as on phones, it carries the initials everywhere, in a bolder cut. There is no ink on it while it glows. With reduced motion the name is simply there. The mark is part of the block's own surface (`src/scene/mark.ts`), from outlines in `src/generated/marks.ts`. When the block or the bridge changes, make `gap.webp`, `og.jpg`, `og.png` and `work/bridge.jpg` again: they are photographs of it.
+
 ### People
-Small block figures live on both banks. They queue at the gap until the last block is placed, then cross, and the parcel each one carries takes the bridge's colour at that spot. They belong to the bridges in the opening, in contact and on the missing page. If nobody places the last block, it goes in by itself after nine seconds.
+Small block figures live on both banks. They queue at the gap until the last block is placed and signed, then cross, those who waited first, and the parcel each one carries takes the bridge's colour at that spot. They belong to the bridges in the opening, in contact and on the missing page. If nobody places the last block, it goes in by itself after nine seconds.
 
 ### Apps
 Bachelor's work, so it weighs less than the rest: one line and a button, folded up until someone presses it or follows a link into it (Skills, the way here, a project page). It has no entry of its own in the menu; it counts as part of "Projects". Folded up, the blocks pass it by. Opened, there are six tiles in one row, each with a line drawing that answers the pointer. The chosen tile fills with the text colour and its app opens below, as something to try where there is a demo. The blocks lie flat as the shelf under the tiles. On phones the row scrolls sideways. ShrinkPic works on a picture of the bridge itself.

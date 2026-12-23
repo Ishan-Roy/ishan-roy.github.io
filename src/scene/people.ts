@@ -1,6 +1,6 @@
 import { Color, DynamicDrawUsage, Euler, InstancedMesh, Matrix4, MeshStandardMaterial, Quaternion, Vector3, type BufferGeometry } from "three";
 import { RAMP } from "@/generated/palette";
-import { archTilt, archY, HALF, rng } from "./layouts";
+import { archTilt, archY, GAP, HALF, rng } from "./layouts";
 
 /** Where feet stand on the bridge: on top of a tilted block, not at its middle. */
 const deck = (z: number) => archY(z) + 0.5 / Math.cos(archTilt(z)) + 0.06;
@@ -12,7 +12,7 @@ const CLIMB = 5.6; // people climb on and off beside the foot of the bridge
  */
 const N = 24;
 const PARTS = 3; // body, head, parcel
-const GAP = 1.15;
+const EDGE = GAP / 2 + 0.88; // how close they come to the gap
 const BUSINESS_COATS = ["#a8d4fb", "#ffffff", "#478eee"];
 const IT_COATS = ["#4a2c1d", "#f0dcc0", "#b8743a"];
 const SKIN = ["#8a5a3a", "#e2b48c", "#5f3b26", "#c98f63"];
@@ -67,7 +67,7 @@ export function createPeople(geometry: BufferGeometry, settled: boolean) {
       return at[k - 1] + ((path[k - 1].z - z) / (path[k - 1].z - path[k].z)) * (at[k] - at[k - 1]);
     };
     const back = Math.floor(i / 6) * 0.75 + rand() * 0.3; // the queue
-    const gap: [number, number] = [stop(GAP + back), stop(-GAP - back)];
+    const gap: [number, number] = [stop(EDGE + back), stop(-EDGE - back)];
     const end = at[at.length - 1];
     mesh.setColorAt(i * PARTS, tint.set((it ? IT_COATS : BUSINESS_COATS)[i % 3]));
     mesh.setColorAt(i * PARTS + 1, tint.set(SKIN[Math.floor(rand() * SKIN.length)]));
@@ -89,6 +89,8 @@ export function createPeople(geometry: BufferGeometry, settled: boolean) {
     return out.lerpVectors(p.path[k - 1], p.path[k], Math.min(1, Math.max(0, (s - p.at[k - 1]) / (p.at[k] - p.at[k - 1]))));
   };
 
+  const waits = (p: Person) => p.s === p.gap[0] || p.s === p.gap[1];
+
   function step(dt: number, open: boolean) {
     for (const p of people) {
       const end = p.at[p.at.length - 1];
@@ -96,8 +98,10 @@ export function createPeople(geometry: BufferGeometry, settled: boolean) {
       p.hop = Math.max(0, p.hop + p.hopV * dt);
       if (p.hop === 0) p.hopV = Math.max(0, p.hopV);
       if (p.rest > 0) {
-        if ((p.rest -= dt) <= 0 && p.s >= end) p.dir = -1;
-        else if (p.rest <= 0 && p.s <= 0) p.dir = 1;
+        if ((p.rest -= dt) > 0) continue;
+        if (p.s >= end) p.dir = -1;
+        else if (p.s <= 0) p.dir = 1;
+        else if (!open && waits(p)) p.dir = p.dir > 0 ? -1 : 1; // waited for nothing
         continue;
       }
       const before = p.s;
@@ -108,8 +112,8 @@ export function createPeople(geometry: BufferGeometry, settled: boolean) {
         p.rest = 0.3 + rand() * rand() * 6;
       } else if (!open) {
         const [a, b] = p.gap;
-        if (p.dir > 0 && before <= a && p.s > a) (p.s = a), (p.rest = 2 + rand() * 3), (p.dir = -1);
-        else if (p.dir < 0 && before >= b && p.s < b) (p.s = b), (p.rest = 2 + rand() * 3), (p.dir = 1);
+        if (p.dir > 0 && before <= a && p.s > a) (p.s = a), (p.rest = 2 + rand() * 3);
+        else if (p.dir < 0 && before >= b && p.s < b) (p.s = b), (p.rest = 2 + rand() * 3);
       }
     }
   }
@@ -124,9 +128,7 @@ export function createPeople(geometry: BufferGeometry, settled: boolean) {
     if (!mesh.visible) return;
     people.forEach((p, i) => {
       place(p, p.s, v);
-      // Someone waiting at the gap still looks across it: they turn round only when they set off.
-      const facing = p.rest > 0 && p.s > 0 && p.s < p.at[p.at.length - 1] ? -p.dir : p.dir;
-      place(p, p.s + facing * 0.3, w).sub(v);
+      place(p, p.s + p.dir * 0.3, w).sub(v);
       const flat = Math.hypot(w.x, w.z);
       const rise = flat > 0.1 ? Math.max(0, w.y / flat) : 0; // hold the parcel clear of the slope
       if (flat > 0.02) {
@@ -167,8 +169,13 @@ export function createPeople(geometry: BufferGeometry, settled: boolean) {
         if (p.hop > 0) continue;
         if (near && Math.hypot(place(p, p.s, v).x - near.x, v.z - near.z) > reach) continue;
         p.hopV = 4.2 + rand() * 2.2;
-        if (!near) p.rest = Math.min(p.rest, 0.5 + rand() * 0.7);
+        // Whoever waits at the gap stays to see what happens, the others come.
+        if (!near) p.rest = waits(p) ? Math.max(p.rest, 3) : Math.min(p.rest, 0.5 + rand() * 0.7);
       }
+    },
+    /** The bridge is finished: those who waited for it cross first. */
+    cross() {
+      for (const p of people) if (waits(p)) p.rest = Math.min(p.rest, rand() * 0.6);
     },
     dispose() {
       (mesh.material as MeshStandardMaterial).dispose();

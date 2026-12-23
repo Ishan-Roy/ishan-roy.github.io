@@ -77,7 +77,7 @@ export function followLinks(open: (id: string) => void) {
 /* ---------- the tour ---------- */
 /** chapter, turn, seconds to get there, seconds to stay */
 const STOPS: [string, number, number, number][] = [
-  ["opening", 0, 0.6, 2.4],
+  ["opening", 0, 0.6, 3.4],
   ["quick", 0, 1.8, 3.4],
   ["words", 0, 1.8, 5.4],
   ["topicus", 0, 1.6, 1.6],

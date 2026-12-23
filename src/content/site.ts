@@ -339,7 +339,7 @@ export const contact = {
     ["Email me about a role", "A role for you"],
     ["Email me about a project", "A project to build"],
   ],
-  done: { business: "That was the last block. Say hello.", it: "That was the last block. Say hello." },
+  done: { business: "The block that joins both sides has my name on it. Say hello.", it: "The block that joins both sides has my name on it. Say hello." },
 };
 
 /** The menu while only the facts are shown. */

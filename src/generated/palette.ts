@@ -2,3 +2,4 @@
 export const RAMP = ["#1746d1","#1647cf","#134ac8","#0f4ebf","#0c52b5","#0d57ab","#125ca2","#19629b","#216994","#2b6f8f","#36768b","#417d87","#4d8384","#5a8a82","#679080","#74957e","#82997c","#909d7b","#9ea07a","#aba278","#b8a478","#c3a577","#cca676","#d1a676","#d3a676"] as const;
 export const BUSINESS_TONES = ["#1746d1","#478eee","#a8d4fb","#1542bc","#113087"] as const;
 export const IT_TONES = ["#b8743a","#d3a676","#f0dcc0","#6f4329","#4a2c1d"] as const;
+export const INK = ["#1746d1","#0e577a","#43674e","#87733f","#b8743a"] as const;

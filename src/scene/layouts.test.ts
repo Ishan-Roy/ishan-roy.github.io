@@ -29,6 +29,12 @@ describe("bridge layout", () => {
   it("agrees with its own count", () => expect(COUNT).toBe(303));
   it("keeps the keystone last", () => expect(blocks[KEYSTONE].kind).toBe("keystone"));
   it("is the same for every visitor", () => expect(bridge()).toEqual(blocks));
+  it("leaves a gap that the last block just fills", () => {
+    const edges = blocks.filter((b) => b.kind === "arch").map((b) => Math.abs(b.p[2]) - (b.s[2] * Math.cos(b.r[0])) / 2);
+    const room = Math.min(...edges) - blocks[KEYSTONE].s[2] / 2;
+    expect(room).toBeGreaterThan(0);
+    expect(room).toBeLessThan(0.06);
+  });
 });
 
 describe.each([false, true])("the story, narrow: %s", (narrow) => {

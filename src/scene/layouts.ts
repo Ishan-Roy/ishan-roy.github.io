@@ -11,6 +11,9 @@ const ARCH = ARCH_SIDE * 2 * ARCH_WIDE;
 const IT = 120;
 export const COUNT = BUSINESS + IT + ARCH + 1; // 303
 export const KEYSTONE = COUNT - 1;
+/** The last block. Deep enough to carry a name on top, the one long face that stays in view once it is in place. */
+const LAST: [number, number, number] = [3.32, 1.12, 1.1];
+export const GAP = LAST[2] + 0.03;
 
 export type Kind = "business" | "it" | "arch" | "keystone";
 export interface Block {
@@ -87,11 +90,11 @@ function itBank(): Block[] {
 }
 
 function arch(): Block[] {
-  const step = (HALF * 2) / (ARCH_SIDE * 2 + 1);
+  const step = (HALF * 2 - GAP) / (ARCH_SIDE * 2);
   const out: Block[] = [];
   for (let i = -ARCH_SIDE; i <= ARCH_SIDE; i++) {
     if (i === 0) continue;
-    const z = -i * step; // i < 0 is the business side
+    const z = -Math.sign(i) * (GAP / 2 + (Math.abs(i) - 0.5) * step); // i < 0 is the business side
     const tilt = archTilt(z);
     for (let w = 0; w < ARCH_WIDE; w++)
       out.push({
@@ -114,7 +117,7 @@ export function bridge(): Block[] {
     ...businessBank(rng(11)),
     ...itBank(),
     ...arch(),
-    { kind: "keystone", p: KEYSTONE_SLOT, r: [0, 0, 0], s: [3.24, 1.12, 0.52], t: 0.5, order: ARCH } satisfies Block,
+    { kind: "keystone", p: KEYSTONE_SLOT, r: [0, 0, 0], s: LAST, t: 0.5, order: ARCH } satisfies Block,
   ];
   return blocks;
 }
@@ -576,7 +579,7 @@ export function banks(blocks: Block[], apart = 13): Spot[] {
       out[i] = { p: [c[0] + b.p[0], b.p[1], c[2] + b.p[2] - mid], s: b.s, r: b.r };
     }
   });
-  out[KEYSTONE] = { p: [0, 0.56, 0], s: [3.24, 1.12, 0.52], r: TURNED };
+  out[KEYSTONE] = { p: [0, LAST[1] / 2, 0], s: LAST, r: TURNED };
   return out;
 }
 

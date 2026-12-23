@@ -25,6 +25,7 @@ import {
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { fit as funnel, sink, smooth, type Mouth } from "@/facts/flow";
 import { alikeCentre, alikeOf, AT, bridge, COUNT, COUNTS, domainCentre, domainOf, KEYSTONE, KEYSTONE_SLOT, KEYSTONE_WAIT, lateOrders, letterOf, path, pileOf, placeCentre, placeOf, PLACES, PRODUCTS, records, rng, round, STEPS, story, tones, type Spot, type StepName } from "./layouts";
+import { createMark } from "./mark";
 import { createPeople } from "./people";
 
 const STEP = 1 / 120;
@@ -167,6 +168,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
   mesh.castShadow = mesh.receiveShadow = true;
   mesh.frustumCulled = false;
   scene.add(mesh);
+  const mark = createMark(mesh.material, geometry, KEYSTONE);
   const people = createPeople(geometry, opts.still);
   scene.add(people.mesh);
 
@@ -195,6 +197,10 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
   const settled = () => Math.abs(view.step - near()) < 0.4;
   const atBridge = () => (near() === AT.bridge || near() === AT.end) && Math.abs(view.step - near()) < 0.3;
   const complete = () => (near() === AT.end ? ended : placed);
+  /** A finished bridge is signed: the name writes itself along the top of the last block. */
+  const finished = () => complete() && (near() === AT.bridge || near() === AT.end);
+  const SIGNED = 1.2;
+  const READ = 2; // and there is a moment to read it before anyone steps on it
   const lag = Float32Array.from(blocks, () => rand()); // each block sets off a little earlier or later
   const size = new Float32Array(COUNT * 3);
   const ease = (x: number) => (x = Math.min(1, Math.max(0, x))) * x * (3 - 2 * x);
@@ -388,6 +394,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
       rot.fill(0, KEYSTONE * 3, COUNT * 3);
     } else {
       vel[KEYSTONE * 3 + 1] = -9;
+      mark.uSigned.value = -0.6; // once it lies still
       people.cheer();
       // The bridge takes the weight: a wave runs from the middle to both banks.
       blocks.forEach((b, i) => {
@@ -450,6 +457,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
       p3.toArray(a, j + 12);
       if (!block) continue;
       const heat = smooth(0.42, 1, to.torn);
+      if (i === KEYSTONE) mark.uHeat.value = Math.max(mark.uHeat.value, heat);
       if (erupting > 0) mesh.getColorAt(i, tint);
       else tint.copy(own[i]);
       mesh.setColorAt(i, tint.lerp(HOT[2], smooth(0, 0.35, heat)).lerp(HOT[1], smooth(0.3, 0.8, heat) * 0.8).lerp(HOT[0], smooth(0.7, 1, heat) * 0.6));
@@ -491,6 +499,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
       const t = Math.min(1, Math.max(0, (age[i] / GLOW) * (1.25 - lag[i] * 0.25) + (age[i] > 0 ? lag[i] * 0.12 : 0)));
       tint.copy(HOT[0]).lerp(HOT[1], ease(t * 4)).lerp(HOT[2], ease(t * 2.4 - 0.5)).lerp(own[i], ease(t * 2 - 1));
       mesh.setColorAt(i, tint);
+      if (i === KEYSTONE) mark.uHeat.value = 1 - ease(t * 2 - 1);
     }
     mesh.instanceColor!.needsUpdate = true;
   }
@@ -561,6 +570,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
     setGoals();
     pos.set(goal);
     rot.set(goalR);
+    mark.uSigned.value = finished() ? READ : 0;
     [vel, spin, free, wait, wave].forEach((a) => a.fill(0));
   }
 
@@ -634,6 +644,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
       mesh.setMatrixAt(i, m4);
     }
     mesh.instanceMatrix.needsUpdate = true;
+    mark.uBlock.value.fromArray(size, KEYSTONE * 3);
   }
 
   // ---- camera -------------------------------------------------------------
@@ -737,6 +748,8 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     camera.updateMatrixWorld();
 
+    mark.uFrom.value = 1 - side * 2;
+    mark.uNear.value = ease((1 / shot.unit - 15) / 4);
     const l = base - 0.95; // the light walks along, so the visible faces stay lit
     const blue = 1 - side; // over blue the sun stands higher and shadows are deeper
     sun.position.set(Math.sin(l) * 31, 25 + blue * 5, Math.cos(l) * 31);
@@ -823,7 +836,8 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
         setGoals();
         energy = step(STEP);
         if (view.step < 0.9 || view.step > AT.end - 0.9) {
-          const open = view.step < 1 ? placed : ended;
+          const open = (view.step < 1 ? placed : ended) && mark.uSigned.value >= READ;
+          if (open && !wasOpen) people.cross();
           if (wasOpen && !open) people.part();
           wasOpen = open;
           people.step(STEP, open);
@@ -839,6 +853,8 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
     const living = erupting > 0 || pulled.p > 0 || (!still && (view.step < 0.95 || view.step > AT.end - 0.95));
     if (dirty || living || swing > 0.0005) frame();
     dirty = false;
+    if (!still) mark.uSigned.value = finished() ? Math.min(READ, mark.uSigned.value + dt / 0.75) : Math.max(0, Math.min(SIGNED, mark.uSigned.value) - dt * 5);
+    mark.uHeat.value = 0;
     cool();
     if (erupting > 0 && (erupting -= dt) <= 0) people.cheer();
     suck(mesh, true);
@@ -916,7 +932,8 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
       canvas.removeEventListener("touchstart", onTouch);
       people.dispose();
       geometry.dispose();
-      (mesh.material as MeshStandardMaterial).dispose();
+      mark.dispose();
+      mesh.material.dispose();
       mesh.dispose();
       ground.geometry.dispose();
       ground.material.dispose();
