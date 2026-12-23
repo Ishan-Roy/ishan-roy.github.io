@@ -129,8 +129,8 @@ export function tones(blocks: Block[]): string[] {
     return from[0];
   };
   return blocks.map((b) =>
-    b.kind === "business" ? pick(BUSINESS_TONES, [0.3, 0.26, 0.2, 0.16, 0.08])
-    : b.kind === "it" ? pick(IT_TONES, [0.34, 0.22, 0.12, 0.2, 0.12])
+    b.kind === "business" ? pick(BUSINESS_TONES, [0.34, 0.12, 0.22, 0.2, 0.12])
+    : b.kind === "it" ? pick(IT_TONES, [0.3, 0.26, 0.2, 0.16, 0.08])
     : b.kind === "arch" ? RAMP[Math.round(b.t * (RAMP.length - 1))]
     : "#ffffff",
   );
@@ -275,18 +275,18 @@ export function words(blocks: Block[]): Spot[] {
   blocks.forEach((_, i) => (letterOf[i] = -1));
   const middle = (WALL.wide - 1) / 2;
   const why = spell("WHY"), how = spell("HOW");
-  take(why.length, 1, 0).forEach((i, n) => {
-    out[i] = at(why[n][0] + 1 - middle, why[n][1] + 1, 1);
-    letterOf[i] = why[n][2];
-  });
-  // There is pale blue enough for two letters. The third is made of the sand at the start of the bridge.
-  const last = how.filter((cell) => cell[2] === 2).length;
-  const pale = left.filter((i) => group[i] === 3).slice(0, how.length - last);
-  const sand = left.filter((i) => group[i] === 2).slice(0, last);
-  [...pale, ...sand].forEach((i, n) => {
-    left.splice(left.indexOf(i), 1);
+  take(how.length, 1, 0).forEach((i, n) => {
     out[i] = at(-(how[n][0] + 1 - middle), how[n][1] + 1, -1);
     letterOf[i] = how[n][2] + 3;
+  });
+  // There is pale blue enough for two letters. The third is made of the sand at the far end of the bridge.
+  const last = why.filter((cell) => cell[2] === 2).length;
+  const pale = left.filter((i) => group[i] === 3).slice(0, why.length - last);
+  const sand = left.filter((i) => group[i] === 2).slice(-last);
+  [...pale, ...sand].forEach((i, n) => {
+    left.splice(left.indexOf(i), 1);
+    out[i] = at(why[n][0] + 1 - middle, why[n][1] + 1, 1);
+    letterOf[i] = why[n][2];
   });
   // A dark frame, and inside it the blue that pale letters stand out on, whichever side they are read from.
   const cells = Array.from({ length: WALL.wide * WALL.high }, (_, n) => [Math.floor(n / WALL.high), n % WALL.high]);
@@ -294,14 +294,14 @@ export function words(blocks: Block[]): Spot[] {
   const frame = cells.filter(edge), board = cells.filter((c) => !edge(c));
   take(frame.length, 0, 1, 2).forEach((i, n) => (out[i] = at(frame[n][0] - middle, frame[n][1], 0)));
   const blue = left.filter((i) => group[i] === 4);
-  const teal = left.filter((i) => group[i] === 2).slice(-(board.length - blue.length));
+  const teal = left.filter((i) => group[i] === 2).slice(0, board.length - blue.length);
   [...teal, ...blue].forEach((i, n) => {
     left.splice(left.indexOf(i), 1);
     out[i] = at(board[n][0] - middle, board[n][1], 0);
   });
-  // The rest is its foot, in the bridge's own colours.
+  // The rest is its foot: coffee under the blue letters, blue and green under the coffee ones, so no letter runs into it.
   const long = Math.ceil(left.length / 2);
-  left.forEach((i, n) => (out[i] = at((n < long ? n : n - long) - (long - 1) / 2, 0, n < long ? 1 : -1)));
+  left.reverse().forEach((i, n) => (out[i] = at((n < long ? n : n - long) - (long - 1) / 2, 0, n < long ? 1 : -1)));
   out[KEYSTONE] = at(0, WALL.high, 0);
   return out;
 }
@@ -441,14 +441,14 @@ export function records(blocks: Block[], n: number): [Spot[], Spot[]] {
   return [apart, joined];
 }
 
-/** PersonaMap: blocks that look alike belong together. The keystone belongs to none (-1). */
+/** PersonaMap: blocks that look alike belong together: dark coffee, pale coffee, the bridge, pale blue, dark blue. The keystone belongs to none (-1). */
 export const ALIKE = 5;
 export function alikeOf(blocks: Block[]): number[] {
   const colour = tones(blocks);
   const paleB: string[] = [BUSINESS_TONES[1], BUSINESS_TONES[2]];
   const paleI: string[] = [IT_TONES[1], IT_TONES[2]];
   return blocks.map((b, i) =>
-    b.kind === "keystone" ? -1 : b.kind === "arch" ? 2 : b.kind === "business" ? (paleB.includes(colour[i]) ? 1 : 0) : paleI.includes(colour[i]) ? 3 : 4,
+    b.kind === "keystone" ? -1 : b.kind === "arch" ? 2 : b.kind === "business" ? (paleB.includes(colour[i]) ? 3 : 4) : paleI.includes(colour[i]) ? 1 : 0,
   );
 }
 export function alikeCentre(k: number): [number, number] {

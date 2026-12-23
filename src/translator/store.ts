@@ -30,7 +30,7 @@ function paint() {
   root().style.setProperty("--ground", `rgb(${pigmentAt(side.v).join(" ")})`);
   root().style.setProperty("--side", side.v.toFixed(3));
   if (side.v === 0 || side.v === 1) tint();
-  root().dataset.tone = side.v > 0.42 ? "light" : "dark"; // where white starts to read better than espresso
+  root().dataset.tone = side.v < 0.58 ? "light" : "dark"; // where espresso starts to read better than white
   walkers.forEach((l) => l(side.v));
 }
 

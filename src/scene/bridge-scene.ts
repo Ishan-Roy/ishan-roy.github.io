@@ -111,17 +111,16 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
   sc.far = 90;
   const sky = new HemisphereLight(0xffffff, 0xffffff, 1.25);
   scene.add(sun, sun.target, new AmbientLight(0xffffff, 0.5), sky);
-  // Late sun over coffee, clear morning over blue. [business, IT]
-  const SUN = [new Color("#ffeedb"), new Color("#eef4ff")];
-  const ABOVE = [new Color("#d3e0ff"), new Color("#b9d0ff")];
-  const BELOW = [new Color("#c08a58"), new Color("#2c55cf")];
+  // Clear morning over blue, late sun over coffee. [business, IT]
+  const SUN = [new Color("#eef4ff"), new Color("#ffeedb")];
+  const ABOVE = [new Color("#b9d0ff"), new Color("#d3e0ff")];
+  const BELOW = [new Color("#2c55cf"), new Color("#c08a58")];
 
   const ground = new Mesh(new PlaneGeometry(240, 240), new ShadowMaterial({ opacity: 0.26 }));
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
-  const warmShade = new Color("#2e1608");
-  const coolShade = new Color("#020a33");
+  const SHADE = [new Color("#020a33"), new Color("#2e1608")];
 
   // ---- the blocks ---------------------------------------------------------
   const blocks = bridge();
@@ -739,13 +738,14 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
     camera.updateMatrixWorld();
 
     const l = base - 0.95; // the light walks along, so the visible faces stay lit
-    sun.position.set(Math.sin(l) * 31, 25 + side * 5, Math.cos(l) * 31);
+    const blue = 1 - side; // over blue the sun stands higher and shadows are deeper
+    sun.position.set(Math.sin(l) * 31, 25 + blue * 5, Math.cos(l) * 31);
     sun.color.lerpColors(SUN[0], SUN[1], side);
-    sun.intensity = 3.3 - side * 0.2;
+    sun.intensity = 3.3 - blue * 0.2;
     sky.color.lerpColors(ABOVE[0], ABOVE[1], side);
     sky.groundColor.lerpColors(BELOW[0], BELOW[1], side);
-    ground.material.color.copy(warmShade).lerp(coolShade, side);
-    ground.material.opacity = (0.36 + side * 0.14) * (1 - ease(pulled.p * 5)) * (1 - ease(erupting - 0.5));
+    ground.material.color.lerpColors(SHADE[0], SHADE[1], side);
+    ground.material.opacity = (0.36 + blue * 0.14) * (1 - ease(pulled.p * 5)) * (1 - ease(erupting - 0.5));
     const cover = Math.max(18, Math.max(reach, spread[k]) + 3);
     if (Math.abs(sc.right - cover) > 0.5) {
       sc.left = sc.bottom = -cover;

@@ -13,7 +13,7 @@ export interface Moment {
   open: number;
   /** seconds since the start */
   t: number;
-  /** 0 business, 1 IT */
+  /** 0 business (blue), 1 IT (coffee) */
   side: number;
   ground: readonly number[];
 }
@@ -37,7 +37,7 @@ const REST: Look = { px: 3.8, outer: 9.4, power: CALM, molten: 0, hot: 0, glow: 
 const HEAD = `#version 300 es
 precision highp float;
 uniform vec2 uSize, uHole;
-uniform float uDpr, uTime, uOpen, uSide, uP, uCore, uRim;
+uniform float uDpr, uTime, uOpen, uBlue, uP, uCore, uRim;
 uniform bool uOut;
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) {
@@ -95,10 +95,10 @@ vec3 page(vec2 p) {
   float a = length((p - vec2(0.2 * uSize.x, 0.0)) / vec2(1.2 * uSize.x, 1.3 * uLight));
   vec3 warm = mix(vec3(0.973, 0.875, 0.729), vec3(0.925, 0.792, 0.627), clamp(a / 0.32, 0.0, 1.0));
   warm = mix(warm, vec3(0.863, 0.698, 0.514), clamp((a - 0.32) / 0.3, 0.0, 1.0));
-  c = mix(c, warm, (1.0 - uSide) * (1.0 - clamp((a - 0.62) / 0.3, 0.0, 1.0)));
+  c = mix(c, warm, (1.0 - uBlue) * (1.0 - clamp((a - 0.62) / 0.3, 0.0, 1.0)));
   float b = length((p - vec2(0.58 * uSize.x, 0.42 * uLight)) / vec2(0.85 * uSize.x, uLight));
   vec3 deep = mix(vec3(0.051, 0.184, 0.62), vec3(0.031, 0.125, 0.435), clamp((b - 0.74) / 0.26, 0.0, 1.0));
-  return mix(c, deep, uSide * clamp((b - 0.28) / 0.46, 0.0, 1.0));
+  return mix(c, deep, uBlue * clamp((b - 0.28) / 0.46, 0.0, 1.0));
 }
 vec4 drained(vec2 p) {
   vec2 q = above(p - uHole), ray, from;
@@ -111,7 +111,7 @@ vec4 drained(vec2 p) {
   float quick = loose * smoothstep(uReach * 0.75, 0.0, r);
   float thread = noise(ray * 7.0 + r0 / 300.0) * 0.55 + noise(ray * 19.0 - r0 / 170.0 + 9.0) * 0.45;
   float fold = (smoothstep(0.3, 0.75, thread) - 0.35) * quick;
-  vec3 dark = mix(vec3(0.17, 0.075, 0.03), vec3(0.02, 0.045, 0.2), uSide);
+  vec3 dark = mix(vec3(0.17, 0.075, 0.03), vec3(0.02, 0.045, 0.2), uBlue);
   c = mix(c, dark, clamp(0.96 * smoothstep(uRim * 4.2, uRim * 0.9, r) * loose + fold * 0.6, 0.0, 0.96));
   // then it gets so hot that it glows, in the same light as the disc it falls into
   float heat = smoothstep(uRim * 3.6, uRim * 0.7, r) * loose;
@@ -145,7 +145,7 @@ vec4 lava(vec2 p) {
   float vein = 1.0 - smoothstep(0.0, 0.1, abs(rough - 0.5));
   float t = clamp(heat * 1.02 + (rough - 0.5) * 0.5 * smoothstep(1.0, 0.75, heat) * smoothstep(0.0, 0.3, heat) + vein * 0.24 * smoothstep(0.05, 0.4, heat), 0.0, 1.0);
   vec3 base = page(p);
-  vec3 crust = mix(vec3(0.42, 0.2, 0.09), vec3(0.05, 0.08, 0.32), uSide);
+  vec3 crust = mix(vec3(0.42, 0.2, 0.09), vec3(0.05, 0.08, 0.32), uBlue);
   vec3 c = mix(base, crust, smoothstep(0.02, 0.24, t));
   c = mix(c, vec3(0.75, 0.2, 0.03), smoothstep(0.26, 0.46, t));
   c = mix(c, vec3(1.0, 0.5, 0.08), smoothstep(0.46, 0.7, t));
@@ -398,7 +398,7 @@ export function createHole() {
       const [x, y] = above(-mouth.x, innerHeight - mouth.y, mouth.core);
       const fall = m.out ? 0 : smooth(0, 0.12, m.p) * smooth(1, 0.94, m.p);
       const feed = Math.atan2(y, x) - WHIRL * Math.log(1 + (mouth.core / mouth.rim) ** 2) / 2 - BEND;
-      const all = { uHole: [mouth.x, mouth.y], uOut: m.out, uTime: m.t, uOpen: o, uSide: m.side, uP: m.p, uCore: mouth.core, uRim: mouth.rim, uReach: mouth.reach };
+      const all = { uHole: [mouth.x, mouth.y], uOut: m.out, uTime: m.t, uOpen: o, uBlue: 1 - m.side, uP: m.p, uCore: mouth.core, uRim: mouth.rim, uReach: mouth.reach };
       under!.clear();
       field({ ...all, uGround: m.ground.map((c) => c / 255), uFar: mouth.far, uLight: tall });
       turn(0.55 + 2.6 * o);

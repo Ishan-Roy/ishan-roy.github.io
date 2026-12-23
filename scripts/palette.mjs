@@ -4,8 +4,8 @@ import { writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
 const spectral = createRequire(import.meta.url)("spectral.js");
-const BUSINESS = "#d3a676"; // latte
-const IT = "#1746d1";
+const BUSINESS = "#1746d1"; // cobalt
+const IT = "#d3a676"; // latte
 const STEPS = 25;
 
 const hex = (c) =>
@@ -13,8 +13,8 @@ const hex = (c) =>
 const mix = (a, b, t) => hex(spectral.mix([new spectral.Color(a), 1 - t], [new spectral.Color(b), t]));
 
 const ramp = Array.from({ length: STEPS }, (_, i) => mix(BUSINESS, IT, i / (STEPS - 1)));
-const business = ["#b8743a", BUSINESS, "#f0dcc0", "#6f4329", "#4a2c1d"]; // caramel, latte, milk, coffee, espresso
-const it = [IT, mix(IT, "#ffffff", 0.4), mix(IT, "#ffffff", 0.7), mix(IT, "#05103a", 0.3), mix(IT, "#05103a", 0.55)];
+const business = [BUSINESS, mix(BUSINESS, "#ffffff", 0.4), mix(BUSINESS, "#ffffff", 0.7), mix(BUSINESS, "#05103a", 0.3), mix(BUSINESS, "#05103a", 0.55)];
+const it = ["#b8743a", IT, "#f0dcc0", "#6f4329", "#4a2c1d"]; // caramel, latte, milk, coffee, espresso
 
 writeFileSync(
   new URL("../src/generated/palette.ts", import.meta.url),

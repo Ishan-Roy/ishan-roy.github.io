@@ -5,9 +5,9 @@
   --espresso: #4a2c1d;
   --white: #ffffff;
 
-  --ground: var(--latte);
-  --text: var(--espresso);
-  --text-soft: color-mix(in srgb, var(--espresso) 92%, var(--ground));
+  --ground: var(--cobalt);
+  --text: var(--white);
+  --text-soft: color-mix(in srgb, var(--white) 88%, var(--ground));
 
   --font-business: "Mona Sans Variable", "Helvetica Neue", Arial, sans-serif;
   --font-it: "Hubot Sans Variable", "Mona Sans Variable", "Helvetica Neue", Arial, sans-serif;
@@ -32,8 +32,8 @@
   --destructive: #a3200d;
   --radius: 8px;
 }
-:root[data-read="it"] { --ground: var(--cobalt); --side: 1; }
-:root[data-tone="light"] { --text: var(--white); --text-soft: color-mix(in srgb, var(--white) 88%, var(--ground)); }
+:root[data-read="it"] { --ground: var(--latte); --side: 1; }
+:root[data-tone="dark"] { --text: var(--espresso); --text-soft: color-mix(in srgb, var(--espresso) 92%, var(--ground)); }
 
 @theme inline {
   --color-background: var(--background);
@@ -110,8 +110,8 @@ html:not(.js) :is(.switch, .opening__tools) { display: none; }
 /* Light on the ground, not paint. Coffee is only ever lightened and blue only ever darkened, so words on it gain contrast. */
 .light, .light::before, .light::after { position: fixed; z-index: 0; inset: 0; height: 100lvh; pointer-events: none; }
 .light::before, .light::after { content: ""; position: absolute; }
-.light::before { opacity: calc(1 - var(--side)); background: radial-gradient(120% 130% at 20% 0%, #f8dfba 0%, #eccaa0 32%, #dcb283 62%, transparent 92%); }
-.light::after { opacity: var(--side); background: radial-gradient(85% 100% at 58% 42%, transparent 28%, #0d2f9e 74%, #08206f 100%); }
+.light::before { opacity: var(--side); background: radial-gradient(120% 130% at 20% 0%, #f8dfba 0%, #eccaa0 32%, #dcb283 62%, transparent 92%); }
+.light::after { opacity: calc(1 - var(--side)); background: radial-gradient(85% 100% at 58% 42%, transparent 28%, #0d2f9e 74%, #08206f 100%); }
 main { position: relative; z-index: 1; pointer-events: none; }
 /* text can be selected and controls used; everywhere else the pointer reaches the blocks */
 main :is(a, button, input, label, h1, h2, h3, p, li, dl, table, iframe, img, [data-slot="slider"], [data-solid]) { pointer-events: auto; }

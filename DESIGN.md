@@ -2,8 +2,8 @@
 name: Ishan Roy, The Bridge
 description: Two banks of blocks, business and IT, and the bridge one person builds between them.
 colors:
-  latte: "#d3a676"
   cobalt: "#1746d1"
+  latte: "#d3a676"
   espresso: "#4a2c1d"
   caramel: "#b8743a"
   coffee: "#6f4329"
@@ -38,13 +38,13 @@ spacing:
   unit: "4px"
 components:
   button-primary:
-    backgroundColor: "{colors.espresso}"
-    textColor: "{colors.latte}"
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.cobalt}"
     rounded: "{rounded.lg}"
     height: "52px"
   button-primary-it:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.cobalt}"
+    backgroundColor: "{colors.espresso}"
+    textColor: "{colors.latte}"
     rounded: "{rounded.lg}"
     height: "52px"
 ---
@@ -59,7 +59,7 @@ Business stands on one bank and IT on the other. Both are built from the same bl
 The page is a full field of one strong colour with solid, lit blocks standing on it. It is physical and a little playful: blocks can be pushed, thrown and put in place. The text stays large, short and calm.
 
 **Key Characteristics:**
-- One colour floods the screen, lit like a place: late sun on latte for business, clear light on cobalt for IT.
+- One colour floods the screen, lit like a place: clear light on cobalt for business, late sun on latte for IT.
 - One set of 303 blocks, rearranged and never swapped out, with small block people living on it.
 - The translator switch is the signature and stays in reach on every screen.
 
@@ -67,12 +67,12 @@ The page is a full field of one strong colour with solid, lit blocks standing on
 Two pigments that mix like paint.
 
 ### Primary
-- **Latte** (#d3a676): the page behind the business side, and one of its block colours. Text on it is espresso.
-- **Cobalt** (#1746d1): the IT bank and the page behind it. Text on it is white.
+- **Cobalt** (#1746d1): the business bank and the page behind it, so also the first page anyone sees, the app icon and the shared preview. Text on it is white.
+- **Latte** (#d3a676): the page behind the IT side, and one of its block colours. Text on it is espresso.
 
 ### Neutral
-- **Espresso** (#4a2c1d): text and filled controls on latte, and the darkest business blocks.
-- **Caramel** (#b8743a), **coffee** (#6f4329) and **milk** (#f0dcc0): business blocks only. Never a page colour: coffee and cobalt are equally dark, so the flip would lose its contrast.
+- **Espresso** (#4a2c1d): text and filled controls on latte, and the darkest IT blocks.
+- **Caramel** (#b8743a), **coffee** (#6f4329) and **milk** (#f0dcc0): IT blocks only. Never a page colour: coffee and cobalt are equally dark, so the flip would lose its contrast.
 - **White** (#ffffff): text and filled controls on cobalt, and the one missing block.
 
 ### The facts view
@@ -80,7 +80,7 @@ Two pigments that mix like paint.
 - **Gold and lava** belong to the black hole: the hot gas round it, its sparks and what comes out of it. No other control or text uses them.
 
 ### Named Rules
-**The Shared Colour Rule.** Teal belongs to the bridge. It only appears where latte and cobalt meet, and it comes from the generated pigment ramp (`scripts/palette.mjs`), never picked by hand.
+**The Shared Colour Rule.** Teal belongs to the bridge. It only appears where cobalt and latte meet, and it comes from the generated pigment ramp (`scripts/palette.mjs`), never picked by hand.
 
 **The Light Rule.** The page colour is lit, never flat. On latte, a pool of light at the upper left only ever lightens it. On cobalt, the edges only ever deepen. So words always gain contrast from the light. The sun in the model comes from the same side.
 
@@ -121,7 +121,7 @@ Between chapters it goes in turn: the old words leave, the blocks travel, the ne
 A chapter title names something Ishan can do, never what the project was called or what was in it. The project is the proof: role, one short paragraph, then one line of skills. Details only insiders would know, such as the names of a client's domains, stay out. The internship shows its three steps as a list, with the one the blocks have come to in bold.
 
 ### The wall
-One wall, two questions: WHY in pale coffee blocks on the business side, HOW in pale blue and sand on the IT side. Its board is always blue and its frame always coffee, so the letters stand out from either side. A button walks round to the other side. The table beside it puts the reader's own words first, so its columns change places.
+One wall, two questions: WHY in pale blue and sand on the business side, HOW in pale coffee blocks on the IT side. Its board is always blue and its frame always coffee, and each side stands on a foot in the other colour, so the letters stand out from either side. A button walks round to the other side. The table beside it puts the reader's own words first, so its columns change places.
 
 ### The way here
 Six places in the order they came, from the IT bank to the business bank. The white block stands on the one being told about and hops to the next. The path shows order only: it has no scale, no lengths of time and no "today". On phones only the current place is written out.

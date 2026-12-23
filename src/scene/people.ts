@@ -13,8 +13,8 @@ const CLIMB = 5.6; // people climb on and off beside the foot of the bridge
 const N = 24;
 const PARTS = 3; // body, head, parcel
 const GAP = 1.15;
-const BUSINESS_COATS = ["#4a2c1d", "#f0dcc0", "#b8743a"];
-const IT_COATS = ["#a8d4fb", "#ffffff", "#478eee"];
+const BUSINESS_COATS = ["#a8d4fb", "#ffffff", "#478eee"];
+const IT_COATS = ["#4a2c1d", "#f0dcc0", "#b8743a"];
 const SKIN = ["#8a5a3a", "#e2b48c", "#5f3b26", "#c98f63"];
 
 interface Person {
