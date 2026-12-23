@@ -12,7 +12,7 @@ export function Persona() {
   // The same button works before and after the blocks have gathered.
   const now = () => (Number(document.querySelector<HTMLElement>('[data-chapter="persona"]')?.dataset.step) > 1 ? "alike" : "scatter");
   return (
-    <Chapter name="persona" id="msc" role={persona.role} title={persona.title} line={persona.line}>
+    <Chapter name="persona" id="msc" role={persona.role} title={persona.title} line={persona.line} skills={persona.skills}>
       <Steps list={persona.steps} />
       <p className="note">
         <Say text={persona.hint} />

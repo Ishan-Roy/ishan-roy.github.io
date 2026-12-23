@@ -13,8 +13,6 @@ interface Chapter {
   /** Words lie between this place and the last one. The blocks never cross them: they leave once the last place has
    *  scrolled away. "build": they rearrange as this one comes in. "wait": they already stand there. */
   own?: "build" | "wait";
-  /** The part of the way in during which the blocks travel. */
-  during?: [number, number];
   /** nothing but words, so the blocks stay as they were */
   text?: true;
 }
@@ -27,7 +25,7 @@ export const chapters: Chapter[] = [
   { key: "persona", first: AT.scatter, turns: [[0.34, 0.76]] },
   { key: "orders", first: AT.orders, turns: [[0.32, 0.74]] },
   { key: "zwolle", first: AT.round, turns: [] },
-  { key: "apps", first: AT.shelf, turns: [], during: [0.12, 0.42] }, // before its tabs come up,
+  { key: "apps", first: AT.shelf, turns: [], own: "build" }, // folded up it has no place for blocks, and they pass it by
   { key: "sides", first: AT.banks, turns: [], own: "build" },
   { key: "path", first: AT.path, turns: [], own: "build" },
   { key: "study", first: AT.path, turns: [], text: true },
@@ -37,7 +35,7 @@ export const chapters: Chapter[] = [
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const find = (key: string) => document.querySelector<HTMLElement>(`[data-chapter="${key}"]`);
 const frameOf = (el: Element | null | undefined): Frame | null => {
-  if (!el || getComputedStyle(el).display === "none") return null;
+  if (!el?.getClientRects().length) return null; // hidden, or folded up with what is around it
   const r = el.getBoundingClientRect();
   return { x: r.left, y: r.top, w: Math.max(1, r.width), h: Math.max(1, r.height) };
 };
@@ -73,17 +71,20 @@ export function readStory(): Story {
     const box = boxes[i];
     const enter = i === 0 ? 1 : clamp(1 - box.top / h);
     if (enter > 0.5) reading = c.key;
-    if (c.text) return;
-    // How far the blocks have come over to this chapter.
-    const [leave, arrive] = c.during ?? TRAVEL;
-    let come = i === 0 ? 1 : clamp((enter - leave) / (arrive - leave));
     const mine = stages[i];
+    if (c.text || (c.own && !mine)) return;
+    // How far the blocks have come over to this chapter.
+    const [leave, arrive] = TRAVEL;
+    let come = i === 0 ? 1 : clamp((enter - leave) / (arrive - leave));
     const last = stages.slice(0, i).findLast(Boolean);
     if (underway) come = 0;
     else if (c.own && mine && last) {
-      gone = last.y + last.h < HEAD;
-      const seen = h - mine.y;
-      come = !gone ? 0 : c.own === "wait" ? 1 : clamp(seen / Math.min(h * 0.6, mine.h));
+      const past = HEAD - last.y - last.h;
+      gone = past > 0;
+      // This place may already be in full view when the last one leaves. Then it still builds up as the page moves on,
+      // and is done by the time its chapter has come to the top.
+      const seen = Math.min((h - mine.y) / Math.min(h * 0.6, mine.h), past / Math.max(1, Math.min(h * 0.24, past + box.top)));
+      come = !gone ? 0 : c.own === "wait" ? 1 : clamp(seen);
     }
     underway ||= come < 1;
     if (enter <= 0 && come <= 0) return;

@@ -8,7 +8,7 @@ import { Chapter } from "./Chapter";
 export function Zwolle() {
   const { piles } = useStage();
   return (
-    <Chapter name="zwolle" id="zwolle" role={zwolle.role} title={zwolle.title} line={zwolle.line}>
+    <Chapter name="zwolle" id="zwolle" role={zwolle.role} title={zwolle.title} line={zwolle.line} skills={zwolle.skills}>
       <p className="around" id="around">
         <Say text={zwolle.hint} />
       </p>

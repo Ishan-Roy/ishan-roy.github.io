@@ -11,13 +11,15 @@ interface Props {
   role?: string;
   title: Both;
   line: Both;
+  /** what it took, for whoever reads for skills first */
+  skills?: Both;
   children?: ReactNode;
   /** what lies on the model's side: labels that move with it */
   over?: ReactNode;
 }
 
 /** A chapter that stays in the window while the blocks rearrange: words on one side, the model on the other. */
-export function Chapter({ name, id, also = [], role, title, line, children, over }: Props) {
+export function Chapter({ name, id, also = [], role, title, line, skills, children, over }: Props) {
   return (
     <section className={`chapter chapter--${name}`} id={id} data-chapter={name} data-step="1" aria-labelledby={`${id}-title`}>
       {also.map((a) => (
@@ -32,6 +34,11 @@ export function Chapter({ name, id, also = [], role, title, line, children, over
           <p className="chapter__line">
             <Say text={line} />
           </p>
+          {skills && (
+            <p className="chapter__skills">
+              <strong>Skills:</strong> <Say text={skills} />
+            </p>
+          )}
         </div>
         <div className="chapter__stage" data-stage>
           {over}

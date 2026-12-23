@@ -44,11 +44,10 @@ describe.each([false, true])("the story, narrow: %s", (narrow) => {
 });
 
 describe("the numbers told by blocks", () => {
-  it("makes seven domains of about equal size", () => {
+  it("divides one system into parts of about equal size", () => {
     const sizes = Array(7).fill(0);
     domainOf(blocks).forEach((d) => d >= 0 && sizes[d]++);
     expect(Math.min(...sizes)).toBeGreaterThan(42);
-    expect(content.topicus.domains).toHaveLength(sizes.length);
   });
   it("needs 15 links for 6 products, or 6 with a shared record", () => {
     expect(linksFor(6)).toBe(15);

@@ -1,7 +1,10 @@
 import { Icon } from "@/components/Icon";
 import { buttonVariants } from "@/components/ui/button";
 import { quick, site } from "@/content/site";
+import type { Both } from "@/content/types";
 import { Say } from "@/translator/Say";
+
+const Text = ({ of }: { of: Both | string }) => (typeof of === "string" ? of : <Say text={of} />);
 
 /** Everything a recruiter looks for first, on one screen. */
 export function Quick() {
@@ -22,9 +25,13 @@ export function Quick() {
             <div key={f.term}>
               <dt>{f.term}</dt>
               {f.rows.map(([what, when]) => (
-                <dd key={what}>
-                  {what}
-                  {when && <span>{when}</span>}
+                <dd key={typeof what === "string" ? what : what.it}>
+                  <Text of={what} />
+                  {when && (
+                    <span className="quick__when">
+                      <Text of={when} />
+                    </span>
+                  )}
                 </dd>
               ))}
             </div>

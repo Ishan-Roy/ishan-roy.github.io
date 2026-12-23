@@ -18,6 +18,12 @@
 .chapter__steps { display: grid; font-size: 1.1875rem; font-weight: 640; line-height: 1.3; }
 .chapter__steps li { grid-area: 1 / 1; opacity: 0; transition: opacity 260ms var(--out); }
 [data-step="1"] .chapter__steps li:nth-child(1), [data-step="2"] .chapter__steps li:nth-child(2), [data-step="3"] .chapter__steps li:nth-child(3) { opacity: 1; }
+/* the internship: how I go about it, with the step the blocks have come to in bold */
+.chapter--topicus .chapter__steps { gap: 12px; }
+.chapter--topicus .chapter__steps li { grid-area: auto; opacity: 1; font-weight: 480; color: var(--text-soft); }
+[data-step="1"].chapter--topicus .chapter__steps li:nth-child(1), [data-step="2"].chapter--topicus .chapter__steps li:nth-child(2), [data-step="3"].chapter--topicus .chapter__steps li:nth-child(3) { font-weight: 680; color: var(--text); }
+.chapter__skills { display: flex; gap: 0.4em; max-width: 34em; margin-top: 12px; line-height: 1.4; text-wrap: pretty; }
+.chapter__skills strong { font-weight: 680; }
 
 /* the thesis and Zwolle: model left, words right */
 :is(.chapter--thesis, .chapter--zwolle) .chapter__pin { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); }
@@ -60,8 +66,6 @@
 .pick button:active, .counts .counts__one:active { transform: scale(0.98); }
 .pick button[data-on] { background: var(--text); color: var(--ground); }
 .pick [data-say] { align-items: center; }
-.pick--domains { opacity: 0; visibility: hidden; transition: opacity 260ms var(--out), visibility 260ms; }
-[data-step="3"] .pick--domains { opacity: 1; visibility: visible; }
 .pick--colours { grid-template-columns: auto auto; column-gap: 12px; margin-block: 4px 12px; }
 .chapter--persona .chapter__steps { margin-bottom: 16px; }
 .swatch { flex: none; width: 18px; height: 18px; border-radius: 4px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 40%, transparent); }
@@ -72,13 +76,14 @@
 .chapter--thesis .counts .counts__one strong { width: 1.4em; }
 
 /* orders: the one chapter with its number across the whole window */
-.chapter--orders .chapter__pin { grid-template: auto auto auto 1fr / minmax(0, 3fr) minmax(0, 7fr); }
+.chapter--orders .chapter__pin { grid-template: auto auto auto auto 1fr / minmax(0, 3fr) minmax(0, 7fr); }
 .chapter--orders .chapter__words { display: contents; }
 .js:not([data-flat]) .chapter--orders .chapter__words > * { opacity: var(--show, 1); }
 .chapter--orders .chapter__title { grid-area: 1 / 1 / 2 / -1; font-size: clamp(2.2rem, min(5.9vw, 11svh), 6.6rem); font-weight: 760; line-height: 0.98; letter-spacing: -0.035em; }
 .chapter--orders .chapter__line { grid-area: 3 / 1; }
+.chapter--orders .chapter__skills { grid-area: 4 / 1; }
 .chapter--orders .chapter__role { grid-area: 2 / 1; }
-.chapter--orders .chapter__tools { grid-area: 4 / 1; }
+.chapter--orders .chapter__tools { grid-area: 5 / 1; }
 .chapter--orders .chapter__stage { grid-area: 2 / 2 / -1 / -1; margin: 52px calc(-0.5 * var(--edge)) -16px 0; }
 .either { display: grid; margin-top: 12px; }
 .either > * { grid-area: 1 / 1; }
@@ -107,6 +112,8 @@
   .chapter__line { margin-top: 8px; font-size: 1rem; line-height: 1.4; }
   .chapter__role { margin-top: 6px; font-size: 0.9375rem; line-height: 1.35; }
   .chapter__steps { font-size: 1.0625rem; }
+  .chapter--topicus .chapter__steps { gap: 4px; }
+  .chapter__skills { margin-top: 6px; font-size: 0.9375rem; line-height: 1.35; }
   .pick { grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; justify-items: stretch; margin: 0 -8px; }
   .pick button { width: 100%; height: 100%; min-height: 44px; padding: 4px 8px; font-size: 0.9375rem; line-height: 1.2; }
   .chapter--persona .chapter__steps { margin-bottom: 4px; }
@@ -134,6 +141,7 @@
   .phrases { font-size: 0.875rem; }
   .words__walk { min-height: 44px; }
   .proven { font-size: 0.875rem; line-height: 1.35; }
+  .chapter--thesis .chapter__skills { display: none; }
   .chapter--thesis .counts .counts__one { min-height: 44px; padding-block: 2px; font-size: 0.9375rem; }
   .way__go { min-height: 32px; font-size: 1.0625rem; }
   .way__more { gap: 2px; font-size: 0.875rem; line-height: 1.35; }
@@ -146,7 +154,6 @@
   .phrases :is(th, td) { padding-block: 6px; }
   .way { padding-bottom: 10em; font-size: 1rem; }
   .way__more { height: 9.5em; }
-  .pick--domains { grid-template-columns: auto auto; justify-content: start; }
   .counts .counts__one { min-height: 52px; padding-block: 4px; }
   .counts .counts__one strong { font-size: 2.25rem; }
 }
@@ -167,6 +174,8 @@
   .chapter--orders .chapter__stage { margin-top: 32px; }
   .chapter .chapter__title { font-size: 1.375rem; }
   .chapter__steps, .around { font-size: 1rem; }
+  .chapter--topicus .chapter__steps { gap: 2px; font-size: 0.9375rem; }
+  .chapter__skills { margin-top: 6px; font-size: 0.875rem; line-height: 1.3; }
   .pick { grid-template-columns: 1fr 1fr; }
   .pick button { font-size: 0.875rem; padding: 2px 8px; line-height: 1.15; }
   .counts .counts__one { min-height: 44px; font-size: 0.9375rem; }
@@ -185,8 +194,9 @@
 /* read as plain text when there is no model to scroll through */
 :is([data-flat], html:not(.js)) :is(.chapter, .chapter__pin) { height: auto; }
 :is([data-flat], html:not(.js)) .chapter .chapter__pin { position: static; display: block; padding-block: 48px; }
+:is([data-flat], html:not(.js)) .chapter .chapter__tools { margin-top: 20px; }
 :is([data-flat], html:not(.js)) .chapter__steps li { grid-area: auto; opacity: 1; }
-:is([data-flat], html:not(.js)) .pick--domains { opacity: 1; visibility: visible; }
+:is([data-flat], html:not(.js)) .chapter--topicus .chapter__steps li { font-weight: 560; color: var(--text); }
 :is([data-flat], html:not(.js)) .chapter--thesis .counts { max-width: 34em; }
 :is([data-flat], html:not(.js)) .chapter--thesis .counts__one { background: none; color: inherit; pointer-events: none; } /* both are told at once */
 :is([data-flat], html:not(.js)) .words__walk { display: none; } /* no wall, nothing to walk round */

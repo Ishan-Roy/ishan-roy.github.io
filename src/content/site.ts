@@ -20,9 +20,9 @@ export const opening: { headline: Both; line: Both; proof: Both[] } = {
     it: "I design enterprise architecture and data models, and I build apps too.",
   },
   proof: [
-    { business: "From one huge system to seven clear parts", it: "From a 700,000-line monolith to 7 domains" },
-    { business: "My plan for healthcare software at Topicus", it: "My plan for healthcare software at Topicus" },
+    { business: "Healthcare IT at Topicus, 2025 to 2026", it: "Architecture at Topicus, 2025 to 2026" },
     { business: "MSc Business IT, University of Twente", it: "MSc Business IT, University of Twente" },
+    { business: "Based in Enschede, Netherlands", it: "Based in Enschede, Netherlands" },
   ],
 };
 
@@ -43,15 +43,22 @@ export const quick = {
     it: "I like the part of software where requirements meet the system that is already there: what people need, and what the old code will let you change.",
   },
   facts: [
+    {
+      term: "Good at",
+      rows: [[
+        { business: "Requirements, stakeholder analysis, workshops and business cases", it: "Enterprise architecture, data modelling and Domain-Driven Design" },
+        { business: "Plus architecture, data and building apps", it: "Python, SQL, PostgreSQL, ArchiMate, HL7 FHIR and openEHR" },
+      ]],
+    },
     { term: "Work", rows: [["Graduate researcher", "Topicus, Sep 2025 to Mar 2026"], ["Enterprise Architect Intern", "Topicus, Feb to Jun 2025"]] },
     { term: "Degrees", rows: [["MSc Business Information Technology", "University of Twente, 2024 to 2026"], ["B.Tech Computer Science and Engineering", "VIT Bhopal, 2019 to 2023"]] },
     { term: "Languages", rows: [["English and Hindi, plus A1 German", ""]] },
     { term: "Based in", rows: [["Enschede, Netherlands", ""]] },
-  ],
+  ] as { term: string; rows: [Both | string, Both | string][] }[],
   numbers: [
     { n: "8.0", href: "#thesis", what: { business: "out of 10 for my thesis on sharing patient records", it: "out of 10 for my thesis, an openEHR and FHIR architecture" } },
     { n: "12", href: "#thesis", what: { business: "experts reviewed my thesis design", it: "experts reviewed the architecture" } },
-    { n: "700,000", href: "#experience", what: { business: "lines of code in one healthcare system, and my plan to divide it", it: "lines of code in one monolith, and my plan to split it" } },
+    { n: "700,000", href: "#experience", what: { business: "lines of code in the healthcare system I made a plan for", it: "lines of code in one monolith, and my plan to split it" } },
   ],
 };
 
@@ -73,37 +80,37 @@ export const words = {
   ],
 };
 
-export const topicus: { role: string; title: Both; line: Both; steps: Both[]; domains: Both[] } = {
+/** Every chapter from here to Zwolle leads with something I can do. The project is the proof, and `skills` names what it took. */
+export const topicus: { role: string; title: Both; line: Both; skills: Both; steps: Both[] } = {
   role: "Enterprise Architect Intern at Topicus, February to June 2025",
   title: {
-    business: "How to divide one huge healthcare system into seven clear parts",
-    it: "How to divide a 700,000-line monolith into seven domains",
+    business: "Planning how to untangle one huge system",
+    it: "Planning how to split a 700,000-line monolith",
   },
   line: {
-    business: "I worked out where to divide it, checked that with the people who plan and build it, and laid out the move in small steps.",
+    business: "I worked out where to divide a large healthcare system, checked that with the people who plan and build it, and laid out the move in small steps.",
     it: "I set the boundaries with domain-driven design, checked them against the code and in an event-storming workshop, and planned a phased migration.",
   },
+  skills: {
+    business: "stakeholder analysis, workshops, requirements, planning change",
+    it: "Domain-Driven Design, event storming, stakeholder analysis, migration planning",
+  },
   steps: [
-    { business: "The start: one system, everything connected", it: "The start: one codebase, everything coupled" },
-    { business: "First step: daily care and back office", it: "Phase one: two macro-domains" },
-    { business: "Then: seven parts, each with a clear owner", it: "Then: seven domains with clear owners" },
-  ],
-  domains: [
-    { business: "Patients and records", it: "Patient & Dossier" },
-    { business: "Appointments", it: "Appointments & Scheduling" },
-    { business: "Registrations and lab", it: "Registrations & Lab Handling" },
-    { business: "Tasks", it: "Tasks & Workflow" },
-    { business: "Finance", it: "Finance" },
-    { business: "Reports", it: "Reporting" },
-    { business: "Administration and links", it: "Administration & Integrations" },
+    { business: "Understand how everything connects", it: "Map what depends on what" },
+    { business: "Find where it can be divided", it: "Find the boundaries" },
+    { business: "Plan the move in small steps", it: "Plan the migration in phases" },
   ],
 };
 
 export const thesis = {
   role: "Graduate researcher at Topicus, Deventer, September 2025 to March 2026",
   title: {
-    business: "One shared patient record instead of a web of connections",
-    it: "A reference architecture for clinical records",
+    business: "Designing how systems share information",
+    it: "Designing a reference architecture",
+  },
+  skills: {
+    business: "interviews, workshops, research, enterprise architecture",
+    it: "reference architecture, data modelling, ArchiMate, openEHR, HL7 FHIR",
   },
   line: {
     business: "Healthcare products each keep the same patient information in their own way, so every connection needs its own translation. I designed one shared record they can all use. Products move over one at a time.",
@@ -122,9 +129,10 @@ export const thesis = {
 export const persona = {
   role: "PersonaMap, team project in my Master's, 2025",
   title: {
-    business: "Finding who belongs together in 21 million records",
-    it: "Clustering personas in a 21-million-record dataset",
+    business: "Finding patterns in 21 million records",
+    it: "Clustering 21 million records by similarity",
   },
+  skills: { business: "data analysis, machine learning, Python", it: "machine learning, natural language processing, Python" },
   line: {
     business: "Our team wrote a program in Python that reads the text in the data and puts personas that are alike together.",
     it: "Our team built an NLP pipeline in Python and grouped the personas with K-Means and hierarchical Ward clustering.",
@@ -140,11 +148,12 @@ export const persona = {
 
 export const orders = {
   role: "Logistics analysis, coursework for Data Science in my Master's, 2024",
-  title: { business: "248 of 303 orders arrived on time", it: "82% on time across 303 orders" },
+  title: { business: "Finding what makes orders late", it: "Finding what makes orders late" },
   line: {
-    business: "To get the other 55 there on time too, the advice was to spend no more than four days preparing an order.",
-    it: "Analysed with Python, PostgreSQL and Tableau. The advice: cap order preparation at four days to reduce delays.",
+    business: "248 of 303 orders arrived on time. To get the other 55 there on time too, the advice was to spend no more than four days preparing an order.",
+    it: "82% of 303 orders arrived on time. The advice: cap order preparation at four days to reduce delays.",
   },
+  skills: { business: "data analysis, dashboards, clear advice", it: "Python, PostgreSQL, Tableau" },
   steps: [
     { business: "Every block is one order", it: "One block per order" },
     { business: "Sorted: the late ones stand apart", it: "Sorted by delivery status" },
@@ -158,12 +167,16 @@ export const orders = {
 export const zwolle = {
   role: "Coursework for Business Case Development for IT Projects in my Master's, 2024",
   title: {
-    business: "A \u20ac40.4 million plan, and everyone it has to work for",
-    it: "Business case for a \u20ac40.4 million plan in Zwolle",
+    business: "Making the case for a \u20ac40.4 million plan",
+    it: "Building the case for a \u20ac40.4 million plan",
+  },
+  skills: {
+    business: "business cases, stakeholder analysis, risk assessment, KPIs",
+    it: "business cases, stakeholder analysis, risk assessment, KPIs",
   },
   line: {
     business: "Our team of five wrote the business case for a mobility hub in Zwolle and a digital twin, which is a digital copy you can try ideas on first.",
-    it: "Our team of five wrote the business case for a digital twin and mobility hub, a pilot in the municipality of Zwolle, with KPIs and an assessment of the risks.",
+    it: "Our team of five wrote the business case for a digital twin and mobility hub pilot in Zwolle, with KPIs and a risk assessment.",
   },
   hint: { business: "Around the plan stand its", it: "Around the case stand its" },
   counts: [
@@ -182,11 +195,13 @@ export interface AppText {
   note: string;
 }
 export const apps = {
-  title: { business: "Apps you can play with", it: "Apps you can run right here" },
+  title: { business: "Apps from my Bachelor's", it: "Apps from my B.Tech" },
   line: {
-    business: "Six projects from my Bachelor's, rebuilt small so you can try them right here.",
-    it: "Six projects from my B.Tech, rebuilt small so you can try them in the browser.",
+    business: "Five Android apps and a website, rebuilt small so you can try them here.",
+    it: "Five Android apps and a website, rebuilt small so you can try them here.",
   },
+  show: "Show them",
+  hide: "Hide them",
   list: [
     {
       id: "p1", name: "ShrinkPic", note: "Nothing is uploaded: your browser does the work",
@@ -232,8 +247,8 @@ export const sides = {
   forBusiness: {
     name: "On the business side",
     services: [
-      { name: "Architecture and analysis", what: "Workshops, requirements, business cases and ArchiMate views that business and tech can both read.", links: [["#experience", "My work at Topicus"]] },
-      { name: "UI and UX", what: "Screens for phones and the browser, like the ones you can press and drag on this page.", links: [["#p1", "ShrinkPic"], ["#p4", "GeoPos"], ["#p6", "CountDown"]] },
+      { name: "Find out what people need", what: "Interviews and workshops with the people involved, written down as requirements everyone can agree on.", links: [["#experience", "My work at Topicus"]] },
+      { name: "Make the case for a plan", what: "What it costs, who gains or loses, what could go wrong and how to tell whether it worked.", links: [["#zwolle", "The Zwolle business case"]] },
     ],
     skills: ["Enterprise architecture", "stakeholder analysis", "requirements management", "business case development", "digital strategy"],
     toolsName: "Frameworks and tools",
@@ -242,9 +257,9 @@ export const sides = {
   forIt: {
     name: "On the IT side",
     services: [
-      { name: "Data", what: "Data models, dashboards and pipelines in SQL, Python and Tableau.", links: [["#msc", "My Master's projects"]] },
-      { name: "Android apps", what: "Apps for Android phones, from photo compression to location sharing with an SOS.", links: [["#p3", "Anubhav"], ["#p5", "Keep In Check"]] },
-      { name: "Websites", what: "Websites built from the first line of code and kept online.", links: [["#p2", "AYNA"]] },
+      { name: "Design how systems fit together", what: "Reference architectures and ArchiMate views that business and tech can both read.", links: [["#thesis", "My thesis"]] },
+      { name: "Turn data into answers", what: "Data models, pipelines and dashboards in SQL, Python and Tableau.", links: [["#msc", "My Master's projects"]] },
+      { name: "Build the app or website", what: "From the screens people press to the code behind them.", links: [["#work", "Six projects from my Bachelor's"]] },
     ],
     skills: ["Solution architecture", "Domain-Driven Design", "data modelling", "enterprise integration patterns", "HL7 FHIR", "openEHR"],
     toolsName: "Languages and tools",
@@ -292,7 +307,7 @@ export const way = {
     },
     {
       name: "Enterprise Architect Intern", where: "Topicus", when: "Feb to Jun 2025",
-      what: ["Planned how to divide one large healthcare system into seven parts."], more: ["#experience", "How I divided it"],
+      what: ["Planned how to divide one large healthcare system in small steps."], more: ["#experience", "How I planned it"],
     },
     {
       name: "Graduate researcher", where: "Topicus, Deventer", when: "Sep 2025 to Mar 2026",

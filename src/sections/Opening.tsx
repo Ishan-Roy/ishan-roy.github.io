@@ -43,16 +43,19 @@ export function Opening() {
       </div>
 
       <div className="opening__stage" data-stage aria-hidden="true" />
-      <Signature />
-      <div className="proof">
-        <img src="/assets/images/ishan.jpg" alt="Ishan Roy" width="112" height="112" />
-        <ul>
-          {opening.proof.map((text) => (
-            <li key={text.business}>
-              <Say text={text} />
-            </li>
-          ))}
-        </ul>
+      <div className="me">
+        <img src="/assets/images/ishan.jpg" alt="Ishan Roy" width="360" height="360" />
+        <div>
+          <Signature />
+          <p className="me__name">{site.name}</p>
+          <ul>
+            {opening.proof.map((text) => (
+              <li key={text.business}>
+                <Say text={text} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <div className="opening__tools">

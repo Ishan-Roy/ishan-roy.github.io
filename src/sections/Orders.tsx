@@ -30,7 +30,7 @@ export function Orders() {
       id="orders"
       role={orders.role}
       title={orders.title}
-      line={orders.line}
+      line={orders.line} skills={orders.skills}
       over={
         <>
           <Tag text={orders.fine} p={ORDER_TAGS.fine} />

@@ -85,10 +85,10 @@ Two pigments that mix like paint.
 ### Hierarchy
 - **Display** (760, clamp(2.6rem, min(5.6vw, 9svh), 6rem), 0.98, at most 9.4em wide): one statement per section.
 - **Body** (480, 1.0625rem and up, at most 25em beside the model): one short paragraph.
-- **Handwriting**: the name, drawn once in the opening, signing off the portrait and, under it, one result, the employer and the degree. Nowhere else.
+- **Handwriting**: the name, drawn once in the opening, beside the portrait and above the employer, the degree and the town. Face and name always stand together. On phones the name is set in the body font. Nowhere else.
 
 ## Layout
-Text sits upper left, the model runs from lower left to upper right, and the signature with its proof sits lower right. On phones and upright tablets, the words, the model and the controls each get their own band. A phone held sideways puts words left and model right. Side margins are clamp(20px, 4vw, 64px). Breakpoints: 760px, 1100px when upright, and 360px. On short screens the word table drops its last rows before the model gets smaller. Spacing steps are multiples of 4px. A model that throws a shadow towards the words keeps extra room on that side.
+Text sits upper left, the model runs from lower left to upper right, and the portrait with the signature sits lower right. On phones and upright tablets, the words, the model and the controls each get their own band. A phone held sideways puts words left and model right. Side margins are clamp(20px, 4vw, 64px). Breakpoints: 760px, 1100px when upright, and 360px. On short screens the word table drops its last rows before the model gets smaller. Spacing steps are multiples of 4px. A model that throws a shadow towards the words keeps extra room on that side.
 
 Both languages always take up space, so flipping never moves what is below. Keep the two versions of a title to the same number of lines, or the shorter one leaves a gap.
 
@@ -110,6 +110,9 @@ One 3D stage stands behind the whole page, seen from above in perspective. The c
 
 Between chapters it goes in turn: the old words leave, the blocks travel, the new words arrive. Where a picture stands among plain sections, the blocks leave it only once it is under the header, and the next one builds up inside its own place. So blocks never rest on words or controls. After a sudden jump they may still brush past for about a third of a second.
 
+### Chapters for a reader who hires
+A chapter title names something Ishan can do, never what the project was called or what was in it. The project is the proof: role, one short paragraph, then one line of skills. Details only insiders would know, such as the names of a client's domains, stay out. The internship shows its three steps as a list, with the one the blocks have come to in bold.
+
 ### The wall
 One wall, two questions: WHY in pale coffee blocks on the business side, HOW in pale blue and sand on the IT side. Its board is always blue and its frame always coffee, so the letters stand out from either side. A button walks round to the other side. The table beside it puts the reader's own words first, so its columns change places.
 
@@ -129,19 +132,19 @@ On wide screens, "Email me" appears in the header once the opening's own button 
 Small block figures live on both banks. They queue at the gap until the last block is placed, then cross, and the parcel each one carries takes the bridge's colour at that spot. They belong to the bridges in the opening, in contact and on the missing page. If nobody places the last block, it goes in by itself after nine seconds.
 
 ### Apps
-Six tiles in one row, each with a line drawing that answers the pointer. The chosen tile fills with the text colour and its app opens below, as something to try where there is a demo. The blocks lie flat as the shelf under the tiles. On phones the row scrolls sideways.
+Bachelor's work, so it weighs less than the rest: one line and a button, folded up until someone presses it or follows a link into it (the menu, Skills, a project page). Folded up, the blocks pass it by. Opened, there are six tiles in one row, each with a line drawing that answers the pointer. The chosen tile fills with the text colour and its app opens below, as something to try where there is a demo. The blocks lie flat as the shelf under the tiles. On phones the row scrolls sideways. ShrinkPic works on a picture of the bridge itself.
 
 ### Line drawings
 Hairline figures, in the text colour, for the six apps and the four smaller projects only. The big stories are told by the blocks.
 
 ### Tour
-"Show me around" scrolls the page from chapter to chapter. Any key, touch or wheel ends it, and a stop button stays in view. At the wall it looks at the other side for a moment, then returns to the side the reader chose.
+"Show me around" scrolls the page from chapter to chapter. Any key, touch or wheel ends it, and a stop button stays in view. At the wall it looks at the other side for a moment, then returns to the side the reader chose. It passes the folded apps by.
 
 ### Missing page
 An address that does not exist shows the bridge with its last block missing, and one way back to the start.
 
 ### Fallbacks
-Without 3D the sections become plain text at their natural height, and controls that need the model go. Readers who set much larger text in their browser get that same plain layout, with the links moved into the menu. Without JavaScript both languages are shown one under the other, a text that is the same in both only once, and all six apps are open. Paper gets the plain layout in dark ink on white, with all six apps and without controls.
+Without 3D the sections become plain text at their natural height, and controls that need the model go. Readers who set much larger text in their browser get that same plain layout, with the links moved into the menu. Without JavaScript both languages are shown one under the other, a text that is the same in both only once, and all six apps are open. Paper gets the plain layout in dark ink on white, without controls, and with the apps section only if the reader had opened it.
 
 ## Motion
 Only position, scale and opacity move. Feedback on a press takes 140 to 160ms, things that appear 220 to 320ms, the menu 380ms in and 300ms out. Curves: cubic-bezier(0.23, 1, 0.32, 1) for arriving, cubic-bezier(0.77, 0, 0.175, 1) for travelling. A button keeps its width when its words change.

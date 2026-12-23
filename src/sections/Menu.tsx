@@ -3,7 +3,7 @@ import { Icon } from "@/components/Icon";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Drawer, DrawerClose, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
 import { menu, site } from "@/content/site";
-import { goTo, startTour } from "@/motion/travel";
+import { startTour, visit } from "@/motion/travel";
 
 interface Props {
   open: boolean;
@@ -43,8 +43,7 @@ export default function Menu({ open, setOpen, current }: Props) {
               onClick={(e) => {
                 e.preventDefault();
                 leave(() => {
-                  history.pushState(null, "", `#${m.id}`);
-                  goTo(m.id);
+                  visit(m.id);
                 });
               }}
             >

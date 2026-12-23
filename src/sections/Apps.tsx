@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { buttonVariants } from "@/components/ui/button";
+import { Icon } from "@/components/Icon";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { apps } from "@/content/site";
 import { Ayna } from "@/demos/Ayna";
@@ -29,15 +30,22 @@ const DEMOS: Record<string, ReactNode> = {
 };
 const isApp = (id: string) => id in DEMOS;
 
-/** Six apps stand on a shelf of blocks. Taking one down opens it underneath. */
+/**
+ * Older work, so it stays folded up until someone asks for it, or follows a link into it. Then six apps stand on a shelf
+ * of blocks, and taking one down opens it underneath.
+ */
 export function Apps() {
   const [open, setOpen] = useState("p1");
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const show = (id: string) => isApp(id) && setOpen(id);
+    const show = (id: string) => {
+      if (isApp(id)) setOpen(id);
+      if (isApp(id) || id === "work") setShown(true);
+    };
     const byAddress = () => {
       const id = location.hash.slice(1);
-      if (!isApp(id)) return;
+      if (!isApp(id) && id !== "work") return;
       show(id);
       requestAnimationFrame(() => goTo(id)); // it was hidden, so the browser could not go there itself
     };
@@ -51,16 +59,22 @@ export function Apps() {
   }, []);
 
   return (
-    <section className="apps" id="work" data-chapter="apps" aria-labelledby="work-title">
+    <section className="apps" id="work" data-chapter="apps" data-shown={shown || undefined} aria-labelledby="work-title">
       <div className="apps__head">
-        <h2 id="work-title" className="title">
-          <Say text={apps.title} />
-        </h2>
-        <p>
-          <Say text={apps.line} />
-        </p>
+        <div>
+          <h2 id="work-title" className="title">
+            <Say text={apps.title} />
+          </h2>
+          <p>
+            <Say text={apps.line} />
+          </p>
+        </div>
+        <Button className="apps__toggle" variant="outline" size="lg" aria-expanded={shown} aria-controls="apps" onClick={() => setShown(!shown)}>
+          {shown ? apps.hide : apps.show}
+          <Icon name="more" />
+        </Button>
       </div>
-      <Tabs value={open} onValueChange={(v) => setOpen(v as string)}>
+      <Tabs id="apps" className="apps__fold" value={open} onValueChange={(v) => setOpen(v as string)}>
         <TabsList activateOnFocus className="apps__shelf" aria-label="Apps">
           {apps.list.map((a) => (
             <TabsTrigger key={a.id} value={a.id} className="apps__tab" aria-label={a.name} aria-controls={a.id}>

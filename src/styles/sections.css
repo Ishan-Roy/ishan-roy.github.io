@@ -9,7 +9,8 @@
 .quick__facts > div { display: grid; grid-template-columns: 6.2em 1fr; gap: 2px 12px; }
 .quick__facts dt { grid-column: 1; font-weight: 480; color: var(--text-soft); }
 .quick__facts dd { grid-column: 2; font-weight: 620; line-height: 1.35; }
-.quick__facts dd span { display: block; font-weight: 480; font-size: 0.9375rem; }
+.quick__facts dd { text-wrap: pretty; }
+.quick__when { display: block; font-weight: 480; font-size: 0.9375rem; }
 .quick__numbers { grid-area: 2 / 3; display: grid; align-content: start; gap: 12px; margin-top: 20px; }
 .quick__numbers a { display: grid; gap: 8px; line-height: 1.35; }
 .quick__numbers strong { justify-self: start; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; text-decoration-color: color-mix(in srgb, var(--text) 45%, transparent); font-size: clamp(2.4rem, 3.7vw, 4rem); font-weight: 760; line-height: 1; letter-spacing: -0.04em; }
@@ -45,11 +46,15 @@
 /* ---------- sections that scroll by ---------- */
 :is(.apps, .sides, .study, .contact) { position: relative; padding: clamp(96px, 14svh, 148px) var(--edge) 0; }
 :is(.apps, .sides, .study) :is(h3, h4) { line-height: 1.2; }
-.js:not([data-flat]) .apps__head { opacity: var(--show, 1); }
 
-/* ---------- apps on a shelf ---------- */
-.apps__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 48px; }
-.apps__head p { max-width: 25em; font-weight: 480; }
+/* ---------- apps on a shelf, folded up until asked for ---------- */
+.apps__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 48px; }
+.apps__head p { margin-top: 12px; font-weight: 480; }
+.apps__toggle { min-width: 176px; }
+.apps__toggle .icon { transition: transform 220ms var(--out); }
+.apps__toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.js .apps:not([data-shown]) .apps__fold { display: none; }
+.js .apps[data-shown] .apps__shelf { animation: open 320ms var(--out) backwards; }
 .apps__shelf { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 8px; margin-top: clamp(20px, 4svh, 44px); }
 .apps__tab { display: flex; flex-direction: column; justify-content: flex-end; padding: 12px 6px 4px; border-radius: 10px 10px 0 0; text-align: center; }
 .apps__name { font-size: clamp(1rem, 1.35vw, 1.25rem); font-weight: 660; }
@@ -75,8 +80,7 @@
 /* the demos */
 .shrink { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, 1fr); gap: 24px 32px; }
 .shrink__view { position: relative; aspect-ratio: 7 / 6; overflow: hidden; border-radius: 12px; background: var(--text); }
-.shrink__view img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: none; object-position: 47% 44%; }
-.shrink__view[data-mine] img { object-position: 50% 50%; }
+.shrink__view img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .shrink__view img + img { opacity: 0; }
 .shrink__view img[data-on] { opacity: 1; }
 .shrink__which { position: absolute; left: 12px; bottom: 12px; padding: 4px 8px; border-radius: 6px; background: var(--espresso); color: #fff; font-size: 0.9375rem; font-weight: 620; }
@@ -253,14 +257,14 @@
 }
 @media (hover: none) { .apps__tab .figure { pointer-events: none !important; } .apps__tab .figure * { touch-action: auto; } }
 
-/* without JavaScript every app lies open and nothing pretends to be a control */
+/* without JavaScript there is no button to unfold them, so every app lies open and nothing pretends to be a control */
 html:not(.js) :is([data-stage], #p1 .note, #p3 .note, #p5 .note, #p6 .note) { display: none; }
 /* Tailwind hides these with !important inside its base layer, and only the same layer can answer that */
 @layer base {
   html:not(.js) .app[hidden] { display: grid !important; }
   @media print { .app[hidden] { display: block !important; } }
 }
-html:not(.js) :is(.apps__shelf, .apps__stage, .shrink, .sos, .timer, .ayna__buttons button, .contact__mail button, .contact__place, .bar__menu, .opening__tour, .figure) { display: none; }
+html:not(.js) :is(.apps__toggle, .apps__shelf, .apps__stage, .shrink, .sos, .timer, .ayna__buttons button, .contact__mail button, .contact__place, .bar__menu, .opening__tour, .figure) { display: none; }
 html:not(.js) .bar:not(.bar--plain) { position: absolute; }
 html:not(.js) .small li { grid-template-columns: 1fr; }
 :is([data-flat], html:not(.js)) .sides__pair { margin-top: 36px; }
@@ -297,13 +301,14 @@ html:not(.js) .bar__nav { display: flex; flex-wrap: wrap; }
 @media print {
   :root { --ground: #fff !important; --text: #1c120c !important; --text-soft: #4d4038 !important; }
   html, body { background: #fff !important; }
-  :is(.light, .bar, .tour, .skip, .opening__actions, .quick__actions, .words__walk, .apps__shelf, .app__demo, .small .figure, .contact__copy, .contact__ways, .contact__place, .foot, .certs a) { display: none !important; }
+  :is(.light, .bar, .tour, .skip, .opening__actions, .quick__actions, .words__walk, .apps__toggle, .apps__shelf, .app__demo, .small .figure, .contact__copy, .contact__ways, .contact__place, .foot, .certs a) { display: none !important; }
   :is(.opening, .quick, .contact) { min-height: 0; }
   :is(.opening, .quick, .apps, .sides, .study, .contact, .chapter .chapter__pin) { padding: 0 0 20px; margin: 0; }
   .app { display: block; }
   .app { grid-template-columns: 1fr; padding-top: 12px; }
   .small, .sides__pair, .certs { grid-template-columns: 1fr 1fr !important; }
-  .small li { display: block !important; }
+  :is(.small, .certs) li, .certs :is(strong, li > span) { display: block !important; }
+  .js .apps:not([data-shown]) { display: none; } /* a closed drawer says nothing on paper */
   .phrases tbody tr { display: table-row !important; }
   .app:not(#p4) .note { display: none; } /* they explain demos that paper does not have */
   :is(.counts, .chapter, .chapter__tools, .chapter__words) * { opacity: 1 !important; transition: none !important; }
@@ -329,7 +334,7 @@ html:not(.js) .bar__nav { display: flex; flex-wrap: wrap; }
 [data-flat] .chapter { scroll-margin-top: 48px; }
 @media (max-width: 760px) {
   [data-big] :is(.quick__facts > div, .quick__numbers a) { display: block; }
-  [data-big] :is(.shrink, .pick--domains) { grid-template-columns: minmax(0, 1fr); }
+  [data-big] .shrink { grid-template-columns: minmax(0, 1fr); }
   [data-big] :is(.app__demo, .contact) :is(button, a) { height: auto; min-height: 48px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
   [data-big] .bar__name { width: 44px; overflow: hidden; }
   [data-big] .bar__name img { flex: none; }

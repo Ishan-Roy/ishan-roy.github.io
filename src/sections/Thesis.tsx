@@ -11,7 +11,7 @@ import { Chapter } from "./Chapter";
 export function Thesis() {
   const { joined } = useStage();
   return (
-    <Chapter name="thesis" id="thesis" role={thesis.role} title={thesis.title} line={thesis.line}>
+    <Chapter name="thesis" id="thesis" role={thesis.role} title={thesis.title} line={thesis.line} skills={thesis.skills}>
       <p className="proven">
         <Say text={thesis.proof} />
       </p>

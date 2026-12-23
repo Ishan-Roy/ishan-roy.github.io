@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 
-const PHOTO = "/assets/images/about/about-8.jpg";
+/** The bridge from the top of this page, with everyone on their way across. */
+const PHOTO = "/assets/images/work/bridge.jpg";
 const MAX = 4000;
 const size = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)}\u00a0MB` : `${Math.round(n / 1024)}\u00a0KB`);
 
@@ -84,9 +85,9 @@ export function Shrink() {
 
   return (
     <div className="shrink" ref={root}>
-      <div className="shrink__view" data-mine={before.mine || undefined}>
-        <img src={after.url || PHOTO} alt={before.mine ? "Your photo, at actual size" : "A close crop of Ishan's photo, at actual size"} loading="lazy" width="1200" height="1599" />
-        <img src={before.url} alt="" aria-hidden="true" loading="lazy" width="1200" height="1599" data-on={original || undefined} />
+      <div className="shrink__view">
+        <img src={after.url || PHOTO} alt={before.mine ? "Your photo, made smaller" : "Small block people crossing the finished bridge"} loading="lazy" width="1400" height="1200" />
+        <img src={before.url} alt="" aria-hidden="true" loading="lazy" width="1400" height="1200" data-on={original || undefined} />
         <span className="shrink__which">{original ? "Original" : less >= 0 ? "Smaller" : "Compressed"}</span>
       </div>
       <div className="shrink__panel">

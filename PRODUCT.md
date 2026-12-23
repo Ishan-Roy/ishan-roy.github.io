@@ -20,7 +20,7 @@ The personal portfolio of Ishan Roy, a Business IT graduate in enterprise archit
 
 ## Positioning
 
-Newer work (two Topicus roles, a master's thesis, university projects) sits above six B.Tech projects. Of those six, AYNA is still online; ShrinkPic was published on Google Play but its store page returned not found on 2026-12-21; and the portfolio is itself a hand-built piece of front-end work that responds to the visitor. Inferred from the existing site, not a stated claim of the user.
+Newer work (two Topicus roles, a master's thesis, university projects) sits above six B.Tech projects, which are folded up. Of those six, AYNA is still online; ShrinkPic was published on Google Play but its store page returned not found on 2026-12-21; and the portfolio is itself a hand-built piece of front-end work that responds to the visitor. Inferred from the existing site, not a stated claim of the user.
 
 ## Operating Context
 
@@ -30,7 +30,7 @@ Visitors arrive with a link, scan, and either email or leave. Some ideas can be 
 
 - Confirmed facts only. No invented metrics, testimonials, install counts, employers or dates.
 - The phone number is not written on the pages. It is in the downloadable CV, which the owner approved. The 2021 CV PDF is not linked because it is stale.
-- Confirmed by the owner: seven domains in the Topicus project. Team credits for the apps are not needed.
+- Confirmed by the owner: the names and number of the Topicus domains stay off the page, because they mean nothing to HR. Lead with skills and what Ishan can do. The Bachelor's projects stay folded up until someone asks for them. Team credits for the apps are not needed.
 - Undecided, needs the owner: the correct slide deck for Keep In Check (its page shows the logo until there is one), real app screenshots for ShrinkPic and the Android apps, any availability statement.
 - Three project pages (prAYNA, prAnubhav, prGeoPos) embed Canva decks; all four, prKIC included, share the site's new styling.
 

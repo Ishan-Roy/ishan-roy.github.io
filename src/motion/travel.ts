@@ -44,23 +44,31 @@ export function goTo(id: string) {
     () => el.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(el).scrollMarginTop || "0"),
     undefined,
     () => {
-      if (!el.matches("a, button, input, [tabindex]")) el.tabIndex = -1;
-      el.focus({ preventScroll: true });
+      const start = el.matches(".app") ? el.querySelector("h3")! : el; // the panel would get a frame all round it
+      if (!start.matches("a, button, input, [tabindex]")) start.tabIndex = -1;
+      start.focus({ preventScroll: true });
     },
   );
 }
 
-/** Links within the page travel there. Links to an app open it first. */
-export function followLinks(openApp: (id: string) => void) {
+/** Goes to a place on the page as a link would. What is folded up there opens first. */
+let unfold = (_id: string) => {};
+export function visit(id: string) {
+  unfold(id);
+  history.pushState(null, "", `#${id}`);
+  requestAnimationFrame(() => goTo(id));
+}
+
+/** Links within the page travel there. */
+export function followLinks(open: (id: string) => void) {
+  unfold = open;
   const click = (e: MouseEvent) => {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
     const id = link?.hash.slice(1);
     if (!id || !document.getElementById(id)) return;
     e.preventDefault();
-    openApp(id);
-    history.pushState(null, "", `#${id}`);
-    requestAnimationFrame(() => goTo(id));
+    visit(id);
   };
   document.addEventListener("click", click);
   return () => document.removeEventListener("click", click);
@@ -82,7 +90,6 @@ const STOPS: [string, number, number, number][] = [
   ["orders", 0, 1.8, 1.4],
   ["orders", 1, 2, 2],
   ["zwolle", 0, 1.8, 2.2],
-  ["apps", 0, 1.8, 2.4],
   ["sides", 0, 1.8, 2.4],
   ["path", 0, 2, 0.5],
   ["path", 5, 4.5, 1.6],
