@@ -200,7 +200,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
   /** A finished bridge is signed: the name writes itself along the top of the last block. */
   const finished = () => complete() && (near() === AT.bridge || near() === AT.end);
   const SIGNED = 1.2;
-  const READ = 2; // and there is a moment to read it before anyone steps on it
+  const READ = 1.4; // and there is a moment to read it before anyone steps on it
   const lag = Float32Array.from(blocks, () => rand()); // each block sets off a little earlier or later
   const size = new Float32Array(COUNT * 3);
   const ease = (x: number) => (x = Math.min(1, Math.max(0, x))) * x * (3 - 2 * x);
@@ -396,6 +396,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
       vel[KEYSTONE * 3 + 1] = -9;
       mark.uSigned.value = -0.6; // once it lies still
       people.cheer();
+      people.meet();
       // The bridge takes the weight: a wave runs from the middle to both banks.
       blocks.forEach((b, i) => {
         if (i === KEYSTONE) return;
@@ -810,7 +811,6 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
   let debt = 0;
   let dirty = true;
   let alone = 0;
-  let wasOpen = false;
   function wake() {
     if (!raf && visible) {
       last = performance.now();
@@ -824,6 +824,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
     let energy = still ? 0 : 1; // stays 1 if this frame was too short for a step, so waking up never fizzles out
     if (still && held < 0) {
       settle();
+      people.rest(complete());
     } else {
       if (held >= 0 && dt > 0) {
         tmp.copy(grip).sub(lastGrip).divideScalar(dt);
@@ -835,20 +836,14 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
         time += STEP;
         setGoals();
         energy = step(STEP);
-        if (view.step < 0.9 || view.step > AT.end - 0.9) {
-          const open = (view.step < 1 ? placed : ended) && mark.uSigned.value >= READ;
-          if (open && !wasOpen) people.cross();
-          if (wasOpen && !open) people.part();
-          wasOpen = open;
-          people.step(STEP, open);
-        }
+        if (!still && (view.step < 0.9 || view.step > AT.end - 0.9)) people.step(STEP, view.step < 1 ? placed : ended, mark.uSigned.value >= READ);
         if (!placed && view.step < 0.05 && held < 0 && (alone += STEP) > LONELY) place();
         debt -= STEP;
       }
     }
     write();
     const at = still ? near() : view.step;
-    people.write((1 - ease(Math.min(at, AT.end - at) * 2.6)) * (1 - ease(erupting * 2 - 1.6)), still ? 0 : dt);
+    people.write((1 - ease(Math.min(at, AT.end - at) * 2.6)) * (1 - ease(erupting * 2 - 1.6)), still ? 0 : dt, 1 - side * 2);
     const swing = moveEye(dt);
     const living = erupting > 0 || pulled.p > 0 || (!still && (view.step < 0.95 || view.step > AT.end - 0.95));
     if (dirty || living || swing > 0.0005) frame();
@@ -867,7 +862,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
   setGoals();
   frame();
   write();
-  people.write(1, 0);
+  people.write(1, 0, 1 - side * 2);
   resize();
   watcher.observe(canvas);
   renderer.render(scene, camera);

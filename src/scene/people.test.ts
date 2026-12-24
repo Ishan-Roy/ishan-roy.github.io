@@ -4,37 +4,94 @@ import { GAP } from "./layouts";
 import { createPeople } from "./people";
 
 describe("the people at the gap", () => {
-  const people = createPeople(new BoxGeometry(), false);
   const m = new Matrix4();
-  const pass = (seconds: number, open: boolean) => {
-    for (let t = 0; t < seconds * 120; t++) people.step(1 / 120, open);
-  };
-  /** how far along the bridge everybody is, 0 being the middle */
-  const where = () => {
-    people.write(1, 0);
-    return Array.from({ length: people.mesh.count / 3 }, (_, i) => (people.mesh.getMatrixAt(i * 3, m), m.elements[14]));
+  const start = () => {
+    const people = createPeople(new BoxGeometry(), false);
+    const { crowd, first, each } = people.look();
+    let closed = false;
+    let signed = false;
+    const at = (i: number) => (people.mesh.getMatrixAt(i, m), [m.elements[12], m.elements[14]]);
+    return {
+      people,
+      close: () => ((closed = true), people.meet()),
+      sign: () => (signed = true),
+      open: () => (closed = signed = false),
+      pass(seconds: number) {
+        for (let t = 0; t < seconds * 120; t++) people.step(1 / 120, closed, signed);
+      },
+      /** how far along the bridge everybody is, 0 being the middle */
+      where: () => (people.write(1, 0), Array.from({ length: crowd }, (_, i) => at(i * 3)[1])),
+      /** and the two in front, business first: across and along */
+      two: () => (people.write(1, 0), [at(first), at(first + each)]),
+      mood: () => people.look().mood,
+    };
   };
 
   it("never step into it while the last block is missing", () => {
+    const { pass, where, two, mood } = start();
     for (let i = 0; i < 60; i++) {
-      pass(0.5, false);
-      expect(Math.min(...where().map(Math.abs))).toBeGreaterThan(GAP / 2 + 0.4);
+      pass(0.5);
+      expect(Math.min(...[...where(), ...two().map((p) => p[1])].map(Math.abs))).toBeGreaterThan(GAP / 2 + 0.4);
     }
+    expect(mood()).toBe("angry");
+    const [business, it] = two();
+    expect([business[1] > 0, it[1] < 0]).toEqual([true, true]); // each on its own side
   });
 
-  it("wait until the block is signed, and then cross", () => {
+  it("wait until the two in front have hugged on the signed block, and then cross", () => {
+    const { pass, where, two, mood, close, sign } = start();
+    pass(6);
     let waiting: number[] = [];
     while (waiting.length < 3) {
       const before = where();
-      pass(0.25, false);
-      waiting = where().flatMap((z, i) => (Math.abs(z) < 4 && z === before[i] ? [i] : []));
+      pass(0.25);
+      waiting = where().flatMap((z, i) => (Math.abs(z) < 5 && z === before[i] ? [i] : []));
     }
     const from = where();
-    people.cheer();
-    pass(1.9, false);
-    waiting.forEach((i) => expect(where()[i]).toBe(from[i]));
-    people.cross();
-    pass(6, true);
+    const corners = two();
+    close();
+    pass(1.4);
+    expect(mood()).toBe("calm");
+    two().forEach(([x, z], k) => expect(Math.hypot(x - corners[k][0], z - corners[k][1])).toBeLessThan(0.3)); // the name can be read first
+    sign();
+    pass(2);
+    expect(mood()).toBe("meet");
+    two().forEach(([x, z]) => expect(Math.hypot(x, z)).toBeLessThan(GAP / 2));
+    waiting.forEach((i) => expect(Math.sign(where()[i])).toBe(Math.sign(from[i])));
+    pass(1.5);
+    expect(mood()).toBe("walk");
+    pass(7);
     waiting.forEach((i) => expect(Math.sign(where()[i])).toBe(-Math.sign(from[i])));
+  });
+
+  it("carry on without a jump after the hug", () => {
+    const { pass, two, close, sign, mood } = start();
+    pass(6);
+    close();
+    sign();
+    let last = two();
+    for (let i = 0; i < 120 * 8; i++) {
+      pass(1 / 120);
+      const now = two();
+      now.forEach(([x, z], k) => expect(Math.hypot(x - last[k][0], z - last[k][1])).toBeLessThan(0.1));
+      last = now;
+    }
+    expect(mood()).toBe("walk");
+  });
+
+  it("quarrel again at a gap that is open, and stand still beside the name without motion", () => {
+    const { people, pass, two, close, sign, open, mood } = start();
+    close();
+    sign();
+    pass(12);
+    expect(mood()).toBe("walk");
+    open();
+    pass(0.1);
+    expect(mood()).toBe("angry");
+    people.rest(true);
+    expect(mood()).toBe("aside");
+    two().forEach(([, z]) => expect(z).toBeGreaterThan(GAP / 2 + 0.4));
+    people.rest(false);
+    expect(mood()).toBe("angry");
   });
 });

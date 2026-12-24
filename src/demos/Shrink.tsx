@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 
-/** The bridge from the top of this page, with everyone on their way across. */
+/** The bridge from the top of this page, just finished. */
 const PHOTO = "/assets/images/work/bridge.jpg";
 const MAX = 4000;
 const size = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)}\u00a0MB` : `${Math.round(n / 1024)}\u00a0KB`);
@@ -86,7 +86,7 @@ export function Shrink() {
   return (
     <div className="shrink" ref={root}>
       <div className="shrink__view">
-        <img src={after.url || PHOTO} alt={before.mine ? "Your photo, made smaller" : "Small block people crossing the finished bridge"} loading="lazy" width="1400" height="1200" />
+        <img src={after.url || PHOTO} alt={before.mine ? "Your photo, made smaller" : "Two block people, one from each side, hugging on the finished bridge"} loading="lazy" width="1400" height="1200" />
         <img src={before.url} alt="" aria-hidden="true" loading="lazy" width="1400" height="1200" data-on={original || undefined} />
         <span className="shrink__which">{original ? "Original" : less >= 0 ? "Smaller" : "Compressed"}</span>
       </div>
