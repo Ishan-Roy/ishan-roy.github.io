@@ -26,12 +26,12 @@ export const opening: { headline: Both; line: Both; proof: Both[] } = {
   ],
 };
 
-/** The menu: where each entry goes, and the parts of the page that light it up. */
+/** The menu: where each entry goes, and the parts of the page that light it up. Education and certificates have no entry. */
 export const menu = [
   { id: "about", label: "About", chapters: ["quick", "words"] },
   { id: "experience", label: "Experience", chapters: ["topicus", "thesis"] },
-  { id: "msc", label: "Projects", chapters: ["persona", "orders", "zwolle", "apps"] },
-  { id: "build", label: "Skills", chapters: ["sides", "path", "study"] },
+  { id: "build", label: "Skills", chapters: ["sides"] },
+  { id: "msc", label: "Projects", chapters: ["persona", "orders", "zwolle", "smaller", "apps"] },
   { id: "contact", label: "Contact", chapters: ["contact"] },
 ] as const;
 
@@ -264,7 +264,11 @@ export const sides = {
     toolsName: "Languages and tools",
     tools: ["Python", "SQL", "PostgreSQL", "Java", "C", "C++", "HTML, CSS and JavaScript", "Android Studio", "Firebase", "Microsoft Azure", "GitHub"],
   },
-  more: { business: "Smaller projects", it: "Smaller projects" },
+};
+
+/** They follow the big projects, before the apps. */
+export const smaller = {
+  title: { business: "Smaller projects", it: "Smaller projects" },
   projects: [
     {
       figure: "plot", name: "BI dashboard", when: "Team project, 2024",
@@ -345,9 +349,9 @@ export const contact = {
 /** The menu while only the facts are shown. */
 export const factsMenu = [
   { id: "facts-experience", label: "Experience" },
+  { id: "facts-skills", label: "Skills" },
   { id: "facts-education", label: "Education" },
   { id: "facts-projects", label: "Projects" },
-  { id: "facts-skills", label: "Skills" },
   { id: "facts-certificates", label: "Certificates" },
 ] as const;
 
@@ -360,7 +364,7 @@ interface Fact {
   /** names, some with a page of their own */
   apps?: [string, string?][];
 }
-const small = (name: string) => sides.projects.find((p) => p.name === name)!.line;
+const small = (name: string) => smaller.projects.find((p) => p.name === name)!.line;
 export const facts = {
   line: {
     business: "Business IT graduate. I find out what people need, design how their systems share data, and can build the app too.",

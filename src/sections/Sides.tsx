@@ -1,15 +1,6 @@
 import { Fragment } from "react";
 import { sides } from "@/content/site";
-import type { FigureName } from "@/figures/all";
-import { Figure } from "@/figures/Figure";
 import { Say } from "@/translator/Say";
-
-const DRAWN: Record<string, string> = {
-  plot: "Bars on a board that answer the pointer",
-  exploded: "The layers of an app window, pulled apart",
-  casement: "A window with two sashes that swing open",
-  slow: "Crates going through a gate one by one",
-};
 
 function Side({ side, name }: { side: typeof sides.forBusiness | typeof sides.forIt; name: "business" | "it" }) {
   return (
@@ -52,24 +43,6 @@ export function Sides() {
         <Side side={sides.forBusiness} name="business" />
         <Side side={sides.forIt} name="it" />
       </div>
-
-      <h3 className="sides__more">
-        <Say text={sides.more} />
-      </h3>
-      <ul className="small">
-        {sides.projects.map((p) => (
-          <li key={p.name}>
-            <Figure name={p.figure as FigureName} label={DRAWN[p.figure]} />
-            <div>
-              <h4>{p.name}</h4>
-              <p className="note">{p.when}</p>
-              <p>
-                <Say text={p.line} />
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

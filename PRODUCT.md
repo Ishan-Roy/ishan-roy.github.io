@@ -30,7 +30,7 @@ Visitors arrive with a link, scan, and either email or leave. Some ideas can be 
 
 - Confirmed facts only. No invented metrics, testimonials, install counts, employers or dates.
 - The phone number is not written on the pages. It is in the downloadable CV, which the owner approved. The 2021 CV PDF is not linked because it is stale.
-- Confirmed by the owner: the names and number of the Topicus domains stay off the page, because they mean nothing to HR. Lead with skills and what Ishan can do. The Bachelor's projects stay folded up until someone asks for them, and have no entry in the menu. Team credits for the apps are not needed. The black hole must look like a real one, not like a CD or a record player.
+- Confirmed by the owner: the names and number of the Topicus domains stay off the page, because they mean nothing to HR. Lead with skills and what Ishan can do. On the page and in both menus, Skills comes after Experience and before Projects. The Bachelor's projects stay folded up until someone asks for them, and have no entry in the menu. Team credits for the apps are not needed. The black hole must look like a real one, not like a CD or a record player.
 - Undecided, needs the owner: the correct slide deck for Keep In Check (its page shows the logo until there is one), real app screenshots for ShrinkPic and the Android apps, any availability statement.
 - Three project pages (prAYNA, prAnubhav, prGeoPos) embed Canva decks; all four, prKIC included, share the site's new styling.
 

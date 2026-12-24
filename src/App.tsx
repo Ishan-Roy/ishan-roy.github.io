@@ -8,6 +8,7 @@ import { Orders } from "./sections/Orders";
 import { Persona } from "./sections/Persona";
 import { Quick } from "./sections/Quick";
 import { Sides } from "./sections/Sides";
+import { Smaller } from "./sections/Smaller";
 import { Study } from "./sections/Study";
 import { Thesis } from "./sections/Thesis";
 import { Topicus } from "./sections/Topicus";
@@ -34,11 +35,12 @@ export function App() {
           <Words />
           <Topicus />
           <Thesis />
+          <Sides />
           <Persona />
           <Orders />
           <Zwolle />
+          <Smaller />
           <Apps />
-          <Sides />
           <Way />
           <Study />
           <Contact />

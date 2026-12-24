@@ -118,6 +118,8 @@ One 3D stage stands behind the whole page, seen from above in perspective. The c
 Between chapters it goes in turn: the old words leave, the blocks travel, the new words arrive. Where a picture stands among plain sections, the blocks leave it only once it is under the header, and the next one builds up inside its own place. So blocks never rest on words or controls. After a sudden jump they may still brush past for about a third of a second.
 
 ### Chapters for a reader who hires
+The order is about, experience, skills, projects, then the way here, certificates and contact. Projects run from the three big ones to the smaller ones and end with the apps. The facts page follows the same order for experience, skills and projects.
+
 A chapter title names something Ishan can do, never what the project was called or what was in it. The project is the proof: role, one short paragraph, then one line of skills. Details only insiders would know, such as the names of a client's domains, stay out. The internship shows its three steps as a list, with the one the blocks have come to in bold.
 
 ### The wall
@@ -130,7 +132,7 @@ Six places in the order they came, from the IT bank to the business bank. The wh
 The headline, line and buttons rise into place by position only, so they can be read from the first frame. The camera comes in from the side and settles in three seconds, by the clock. Scrolling away cuts it short.
 
 ### Header
-Transparent over the chapters. Where words scroll past underneath, it gets a band painted with the page's own light, fading out at the bottom. No blur. Up to 1100px the links move into a menu that opens from the bottom and follows the finger.
+Transparent over the chapters. Where words scroll past underneath, it gets a band painted with the page's own light, fading out at the bottom, and keeps it until the last of those words has gone past. No blur. Up to 1100px the links move into a menu that opens from the bottom and follows the finger.
 
 ### The black hole and the facts
 A black hole stands directly right of the translator switch and is the button. It is drawn as light would show it: a black shadow with a hair-thin ring, and a flat disc of hot gas seen almost from the side, whose far half is bent up over the shadow. The gas is white hot inside, gold further out and dark brown at its edge, which is what makes it show on latte, cobalt and paper alike. It has no plate or frame, and the disc is never shown from above: that looks like a record. The shadow never leaves its place, in either view. The gas turns slowly while the opening is in view, faster and brighter when pointed at, and stands still further down, next to text. Where there is room it carries words, "Just the facts" and "Bring it all back": from 1200px, and from 940 to 1100px. The menu has them too.
@@ -153,7 +155,7 @@ Two of them carry the story. One from each side stands at the gap, 1.7 times as 
 The others are small block figures that live on both banks. They queue a little behind the two until the last block is placed and signed and the hug is over, then cross, those who waited first, and the parcel each one carries takes the bridge's colour at that spot. They belong to the bridges in the opening, in contact and on the missing page. If nobody places the last block, it goes in by itself after nine seconds.
 
 ### Apps
-Bachelor's work, so it weighs less than the rest: one line and a button, folded up until someone presses it or follows a link into it (Skills, the way here, a project page). It has no entry of its own in the menu; it counts as part of "Projects". Folded up, the blocks pass it by. Opened, there are six tiles in one row, each with a line drawing that answers the pointer. The chosen tile fills with the text colour and its app opens below, as something to try where there is a demo. The blocks lie flat as the shelf under the tiles. On phones the row scrolls sideways. ShrinkPic works on a picture of the bridge itself.
+Bachelor's work, so it weighs less than the rest: one line and a button, folded up until someone presses it or follows a link into it (Skills, the way here, a project page). It has no entry of its own in the menu; it counts as part of "Projects". The way here and the certificates have no entry either, and light none up. Folded up, the blocks pass it by. Opened, there are six tiles in one row, each with a line drawing that answers the pointer. The chosen tile fills with the text colour and its app opens below, as something to try where there is a demo. The blocks lie flat as the shelf under the tiles. On phones the row scrolls sideways. ShrinkPic works on a picture of the bridge itself.
 
 ### Line drawings
 Hairline figures, in the text colour, for the six apps and the four smaller projects only. The big stories are told by the blocks.

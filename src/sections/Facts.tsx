@@ -71,12 +71,6 @@ export function Facts() {
         <Part id="facts-experience">
           <Rows rows={facts.experience} />
         </Part>
-        <Part id="facts-education">
-          <Rows rows={facts.education} />
-        </Part>
-        <Part id="facts-projects">
-          <Rows rows={facts.projects} />
-        </Part>
         <Part id="facts-skills">
           <dl>
             {facts.skills.map(([name, skills]) => (
@@ -86,6 +80,12 @@ export function Facts() {
               </div>
             ))}
           </dl>
+        </Part>
+        <Part id="facts-education">
+          <Rows rows={facts.education} />
+        </Part>
+        <Part id="facts-projects">
+          <Rows rows={facts.projects} />
         </Part>
         <Part id="facts-certificates">
           <ul>

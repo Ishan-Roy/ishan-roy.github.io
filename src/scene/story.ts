@@ -13,6 +13,8 @@ interface Chapter {
   /** Words lie between this place and the last one. The blocks never cross them: they leave once the last place has
    *  scrolled away. "build": they rearrange as this one comes in. "wait": they already stand there. */
   own?: "build" | "wait";
+  /** Long enough to be read while it leaves, so its words arrive after the blocks but do not fade at the end. */
+  long?: true;
   /** nothing but words, so the blocks stay as they were */
   text?: true;
 }
@@ -22,11 +24,12 @@ export const chapters: Chapter[] = [
   { key: "words", first: AT.words, turns: [] },
   { key: "topicus", first: AT.one, turns: [[0.14, 0.38], [0.54, 0.82]] },
   { key: "thesis", first: AT.pairs, turns: [[0.34, 0.74]] },
-  { key: "persona", first: AT.scatter, turns: [[0.34, 0.76]] },
+  { key: "sides", first: AT.banks, turns: [], long: true },
+  { key: "persona", first: AT.scatter, turns: [[0.34, 0.76]], own: "build" },
   { key: "orders", first: AT.orders, turns: [[0.32, 0.74]] },
   { key: "zwolle", first: AT.round, turns: [] },
+  { key: "smaller", first: AT.round, turns: [], text: true },
   { key: "apps", first: AT.shelf, turns: [], own: "build" }, // folded up it has no place for blocks, and they pass it by
-  { key: "sides", first: AT.banks, turns: [], own: "build" },
   { key: "path", first: AT.path, turns: [], own: "build" },
   { key: "study", first: AT.path, turns: [], text: true },
   { key: "contact", first: AT.end, turns: [], own: "wait" },
@@ -97,7 +100,7 @@ export function readStory(): Story {
     }
     if (c.key === "thesis") joined = inside >= 0.5;
     if (c.key === "path") stand = Math.min(PLACES - 1, Math.floor(run * PLACES));
-    const show = clamp((enter - 0.76) / 0.2) * clamp(1 - (h * 0.96 - box.bottom) / (h * 0.24));
+    const show = clamp((enter - 0.76) / 0.2) * (c.long ? 1 : clamp(1 - (h * 0.96 - box.bottom) / (h * 0.24)));
     c.el.style.setProperty("--show", show.toFixed(3));
     c.el.dataset.step = String(Math.round(inside) + 1);
   });

@@ -156,13 +156,13 @@ export const AT = {
   seven: 5,
   pairs: 6,
   shared: 7,
-  scatter: 8,
-  alike: 9,
-  orders: 10,
-  sorted: 11,
-  round: 12,
-  shelf: 13,
-  banks: 14,
+  banks: 8,
+  scatter: 9,
+  alike: 10,
+  orders: 11,
+  sorted: 12,
+  round: 13,
+  shelf: 14,
   path: 15,
   end: 16,
 } as const;
@@ -592,5 +592,5 @@ export function story(blocks: Block[], narrow = false): Spot[][] {
   const [scatter, alike] = people(blocks);
   const [all, sorted] = orders(blocks);
   const end = asSpots(blocks);
-  return [end, skyline(blocks, narrow), words(blocks), one, two, seven, pairs, shared, scatter, alike, all, sorted, round(blocks, COUNTS[0]), shelf(blocks, narrow), banks(blocks, narrow ? 11 : 13), path(blocks), end];
+  return [end, skyline(blocks, narrow), words(blocks), one, two, seven, pairs, shared, banks(blocks, narrow ? 11 : 13), scatter, alike, all, sorted, round(blocks, COUNTS[0]), shelf(blocks, narrow), path(blocks), end];
 }

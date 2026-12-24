@@ -699,9 +699,10 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
     const h = canvas.clientHeight || 1;
     const step = still ? near() : view.step;
     const k = Math.min(STEPS - 2, Math.floor(step));
-    const from = view.from, to = view.to;
+    // With reduced motion the nearest arrangement may be the one still ahead, and then it stands in its own place.
+    const from = k > Math.floor(view.step) ? view.to : view.from, to = view.to;
     // When the last place has already left the window, the model simply waits in the next one.
-    const f = view.gone ? 1 : ease(step - k);
+    const f = view.gone && !still ? 1 : ease(step - k);
     const away = ease(step); // 0 at the bridge in the opening
     // A narrow place shows a bridge steeper, so it stays long.
     const tall = (n: number, box: Frame | null) =>

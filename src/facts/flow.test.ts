@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { facts, factsMenu, menu, study, way } from "@/content/site";
+import { chapters } from "@/scene/story";
 import { above, arrive, COOL, fit, mouthAt, seen, since, sink } from "./flow";
 
 const windows = [[1440, 900, 1358, 40], [390, 844, 300, 36], [1920, 1080, 1832, 40], [844, 390, 700, 36]] as const;
@@ -75,9 +76,16 @@ describe("the facts", () => {
   it("have a heading for every entry in their menu", () => expect(new Set(factsMenu.map((m) => m.id)).size).toBe(5));
 });
 
-it("lights up one entry of the menu for every part of the page, also for the apps, which have none of their own", () => {
+it("lights up at most one entry of the menu for a part of the page, also for the apps, which have none of their own", () => {
   const lit = menu.flatMap((m) => [...m.chapters]);
   expect(new Set(lit).size).toBe(lit.length);
   expect(menu.map((m) => m.label)).not.toContain("Apps");
   expect(menu.find((m) => (m.chapters as readonly string[]).includes("apps"))?.label).toBe("Projects");
+});
+it("tells of skills after experience and before projects, in both menus and on the page", () => {
+  const order = (list: string[]) => list.filter((x) => ["Experience", "Skills", "Projects"].includes(x));
+  for (const m of [menu, factsMenu]) expect(order(m.map((x) => x.label))).toEqual(["Experience", "Skills", "Projects"]);
+  const keys = chapters.map((c) => c.key);
+  expect(menu.flatMap((m) => [...m.chapters])).toEqual(keys.filter((k) => !["opening", "path", "study"].includes(k)));
+  expect(chapters.map((c) => c.first)).toEqual(chapters.map((c) => c.first).sort((a, b) => a - b));
 });
