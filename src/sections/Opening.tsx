@@ -20,7 +20,7 @@ export function Opening() {
         <p className="opening__line">
           <Say text={opening.line} />
         </p>
-        <div className="opening__actions">
+        <div className="opening__actions actions">
           <a className={buttonVariants({ size: "lg" })} href={`mailto:${site.email}`}>
             <Icon name="mail" />
             Email me

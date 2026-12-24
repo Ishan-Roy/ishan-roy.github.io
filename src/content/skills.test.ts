@@ -8,6 +8,13 @@ const names = (q: string) => search(q).map((s) => s.name);
 describe("the skills that can be searched", () => {
   const listed = [sides.forBusiness, sides.forIt].flatMap((s) => [...s.skills, ...s.tools]).flatMap((s) => s.split(/, | and /));
   it.each(listed)("have %s, which the section below lists", (name) => expect(search(name)).not.toHaveLength(0));
+  // The core competencies in public/Ishan-Roy-CV.pdf, in their order. Whoever has just read them must not hear that one is not on the list.
+  it.each([
+    "stakeholder management", "workshops", "requirements engineering", "process analysis", "business case development", "improvement proposals", "presentations", "demos", "agile", "scrum",
+    "low-code", "workflow", "process automation", "process optimisation", "role-based access control", "integration patterns", "C4", "ArchiMate",
+    "reference architecture", "TOGAF", "domain driven design", "roadmaps", "target operating models", "architecture governance", "Archi",
+    "Python", "SQL", "machine learning", "BI", "dashboarding", "KPI design", "ETL", "generative AI", "Java", "Git", "GitHub", "Figma", "Azure fundamentals",
+  ])("have %s, which the CV lists", (name) => expect(search(name)).not.toHaveLength(0));
   it("name nothing twice", () => expect(new Set(skills.map((s) => s.name.toLowerCase())).size).toBe(skills.length));
   it("put six in the bar and leave the rest in the tube", () => {
     expect(top).toHaveLength(6);

@@ -118,6 +118,7 @@ function start(to: View) {
     root.dataset.seen = "";
     scrollTo(0, placeOf("full"));
     dispatchEvent(new Event("scroll")); // the blocks and the words of this chapter take their places now, not a frame later
+    leave("full"); // in a window that has changed its shape, the same words lie elsewhere
   }
 
   const mouth = middle();
@@ -153,6 +154,7 @@ function start(to: View) {
     removeEventListener("resize", finish);
     document.removeEventListener("visibilitychange", finish);
     clean(pieces);
+    leave("full"); // the page has moved along if the window changed its shape during the show
     delete root.dataset.show;
     land(landed);
     stage.scene?.pull(0, null);

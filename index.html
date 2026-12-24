@@ -31,6 +31,9 @@
         // Much larger text than usual does not fit beside the model: give those readers the plain layout.
         var px = parseFloat(getComputedStyle(d).fontSize);
         if (px >= 22 || (px > 17 && innerHeight < 42 * px)) d.dataset.flat = d.dataset.big = "";
+        // Nor do both fit in a very low window, like that of a phone held sideways. BridgeCanvas.tsx follows when it changes.
+        window.tooLow = "(max-height: 21em), (max-height: 23em) and (max-width: 49em), (max-height: 24.5em) and (max-width: 44em), (max-height: 26em) and (max-width: 49em) and (pointer: coarse), (max-height: 31.25em) and (max-width: 41em), (max-height: 36em) and (max-width: 22em)";
+        if (matchMedia(window.tooLow).matches && !("flat" in d.dataset)) d.dataset.flat = d.dataset.low = "";
         // ?view=facts opens the short page at once
         if (q.get("view") === "facts") d.dataset.view = "facts";
         if (r === "it") { d.dataset.read = "it"; d.dataset.tone = "dark"; }

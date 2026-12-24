@@ -4,7 +4,7 @@ import { archTilt, archY, GAP, HALF, rng } from "./layouts";
 
 /** Where feet stand on the bridge: on top of a tilted block, not at its middle. */
 const deck = (z: number) => archY(z) + 0.5 / Math.cos(archTilt(z)) + 0.06;
-const CLIMB = 5.6; // people climb on and off beside the foot of the bridge
+const CLIMB = 6.9; // people climb on and off at the last stone, the one that stands on the ground
 
 /**
  * The people who live here. Half belong to business, half to IT. Until the last block is in place they walk up to
@@ -76,8 +76,8 @@ export function createPeople(geometry: BufferGeometry, settled: boolean) {
     const lane = front ? x * CORNER.x : ((i % 3) - 1) * 0.95 + (rand() - 0.5) * 0.25;
     const path = [
       new Vector3(x * (5 + rand() * 1.8), 0, 8.4 + rand() * 4),
-      new Vector3(x * (4.6 + rand() * 0.6), 0, 7),
-      new Vector3(x * 2.4, 0, 6),
+      new Vector3(x * (4.6 + rand() * 0.6), 0, 7.4),
+      new Vector3(x * 2.6, 0, 7),
       new Vector3(x * 2.05, 0, CLIMB),
       new Vector3(x * 2.05, deck(CLIMB) + 0.25, CLIMB),
     ];
@@ -85,7 +85,7 @@ export function createPeople(geometry: BufferGeometry, settled: boolean) {
       const z = CLIMB * (1 - k / 10);
       path.push(new Vector3(lane, deck(z), z));
     }
-    path.push(new Vector3(x * 2.05, deck(CLIMB) + 0.25, -CLIMB), new Vector3(x * 2.05, 0, -CLIMB), new Vector3(x * 2.4, 0, -6), new Vector3(x * (3.6 + rand() * 0.6), 0, -7.2), new Vector3(x * (3.9 + rand() * 1.8), 0, -8.6 - rand() * 4));
+    path.push(new Vector3(x * 2.05, deck(CLIMB) + 0.25, -CLIMB), new Vector3(x * 2.05, 0, -CLIMB), new Vector3(x * 2.6, 0, -7), new Vector3(x * (3.6 + rand() * 0.6), 0, -7.4), new Vector3(x * (3.9 + rand() * 1.8), 0, -8.6 - rand() * 4));
     const at = [0];
     for (let k = 1; k < path.length; k++) at.push(at[k - 1] + path[k].distanceTo(path[k - 1]));
     const stop = (z: number) => {

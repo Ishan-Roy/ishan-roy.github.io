@@ -20,7 +20,7 @@ export const opening: { headline: Both; line: Both; proof: Both[] } = {
     it: "I design enterprise architecture and data models, and I build apps too.",
   },
   proof: [
-    { business: "Healthcare IT at Topicus, 2025 to 2026", it: "Architecture at Topicus, 2025 to 2026" },
+    { business: "Internship and thesis at Topicus", it: "Internship and thesis at Topicus" },
     { business: "MSc Business IT, University of Twente", it: "MSc Business IT, University of Twente" },
     { business: "Based in Enschede, Netherlands", it: "Based in Enschede, Netherlands" },
   ],
@@ -140,7 +140,7 @@ export const persona = {
     { business: "Before: everyone mixed together", it: "Before: raw records, no structure" },
     { business: "After: those who are alike stand together", it: "After: clustered by similarity" },
   ],
-  hint: { business: "Point at a colour to gather its group", it: "Point at a colour to gather its cluster" },
+  hint: { business: "Pick a colour to gather its group", it: "Pick a colour to gather its cluster" },
   groups: ["Dark coffee", "Light coffee", "Green", "Light blue", "Dark blue"],
   note: "Sample data: here, blocks are alike when their colours are",
 };
@@ -149,7 +149,7 @@ export const orders = {
   role: "Logistics analysis, coursework for Data Science in my Master's, 2024",
   title: { business: "Finding what makes orders late", it: "Finding what makes orders late" },
   line: {
-    business: "248 of 303 orders arrived on time. To get the other 55 there on time too, the advice was to spend no more than four days preparing an order.",
+    business: "248 of 303 orders arrived on time. The advice for fewer late ones: prepare each order within four days.",
     it: "82% of 303 orders arrived on time. The advice: cap order preparation at four days to reduce delays.",
   },
   skills: { business: "data analysis, dashboards, clear advice", it: "Python, PostgreSQL, Tableau" },
@@ -228,7 +228,7 @@ export const apps = {
       },
     },
     {
-      id: "p5", name: "Keep In Check", slides: "/prKIC.html", note: "Sample data. Point at a row to see that person's week",
+      id: "p5", name: "Keep In Check", slides: "/prKIC.html", note: "Sample data. Pick a row to see that person's week",
       line: {
         business: "An Android app that helps small and medium businesses manage staff and see who came in.",
         it: "Employee management and attendance tracking for small and medium businesses, as an Android app.",
@@ -337,7 +337,7 @@ export const study = {
 };
 
 export const contact = {
-  title: { business: "Need someone who speaks both languages?", it: "Need someone who can talk to the business too?" },
+  title: { business: "Need someone who speaks business and IT?", it: "Need someone who can talk to the business too?" },
   where: "Based in Enschede, Netherlands. I speak English and Hindi, plus A1 German.",
   subjects: [
     ["Email me about a role", "A role for you"],

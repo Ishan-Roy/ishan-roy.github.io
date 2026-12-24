@@ -15,6 +15,19 @@
 .quick__numbers a { display: grid; gap: 8px; line-height: 1.35; }
 .quick__numbers strong { justify-self: start; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; text-decoration-color: color-mix(in srgb, var(--text) 45%, transparent); font-size: clamp(2.4rem, 3.7vw, 4rem); font-weight: 760; line-height: 1; letter-spacing: -0.04em; }
 .quick__actions { grid-area: 3 / 2; display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 24px; }
+.quick__actions > [class*="underline"] { padding-inline: 0; } /* a link starts where the line does */
+.quick__short { margin-left: 8px; }
+@media (max-width: 471px) { .quick__short { margin-left: 0; } } /* there it has a line to itself */
+/* the header says it by itself where there is room */
+@media (min-width: 940px) and (max-width: 1099px), (min-width: 1200px) { html:not([data-big]) .quick__short { display: none; } }
+/* on a low laptop everything up to the buttons still fits in the first window */
+@media (min-width: 1101px) and (max-height: 700px) {
+  .quick { padding-top: 80px; }
+  .quick__line { margin-top: 10px; font-size: 1.0625rem; }
+  .quick__facts { gap: 6px; margin-top: 14px; }
+  .quick__numbers { margin-top: 10px; }
+  .quick__actions { margin-top: 14px; }
+}
 .quick__stage { flex: 1 0 clamp(150px, 24svh, 280px); margin: 12px calc(-1 * var(--edge)) 0; }
 @media (hover: hover) and (pointer: fine) { .quick__numbers a:hover strong { text-decoration-color: currentColor; } }
 @media (max-width: 1100px) {
@@ -32,9 +45,10 @@
   .quick__line { font-size: 1.0625rem; }
   .quick__facts { clear: both; padding-top: 4px; }
   .quick__facts > div { grid-template-columns: 5.4em 1fr; }
-  .quick__numbers { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  .quick__numbers a { grid-template-columns: 7.2em 1fr; align-items: center; gap: 12px; font-size: 1rem; }
-  .quick__numbers strong { justify-self: start; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; text-decoration-color: color-mix(in srgb, var(--text) 45%, transparent); font-size: 1.95rem; }
+  .quick__numbers { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .quick__numbers a { grid-template-columns: 7.2em 1fr; align-items: center; gap: 12px; min-height: 44px; font-size: 1rem; }
+  .quick__numbers a [data-say] { align-items: center; }
+  .quick__numbers strong { font-size: 1.95rem; }
 }
 
 /* ---------- line figures ---------- */
@@ -156,7 +170,7 @@
 .contact > * { grid-column: 1; }
 .contact .title { max-width: 9.5em; font-size: clamp(2.3rem, min(5vw, 8.6svh), 5.4rem); font-weight: 760; }
 .contact__mail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 20px; }
-.contact__mail a { font-size: clamp(1.3rem, 2.5vw, 2.4rem); font-weight: 640; letter-spacing: -0.015em; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.contact__mail a { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(1.3rem, 2.5vw, 2.4rem); font-weight: 640; letter-spacing: -0.015em; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
 .contact__copy { min-width: 124px; } /* the same width when it says Copied */
 .contact__ways { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 20px; }
 .contact__links { display: flex; gap: 24px; margin-top: 8px; }
@@ -199,33 +213,38 @@
   .bar { gap: 8px; }
   .bar__name { gap: 6px; font-size: 1.0625rem; }
   .bar__name img { width: 36px; height: 36px; }
-  .bar .switch__track { width: 150px; }
-  .bar .switch__track .switch__side { padding: 0; font-size: 0.9375rem; }
+  .bar .switch__track { width: min(162px, 100vw - 184px); } /* what the mark, the hole and the menu leave */
+  .bar .switch__track .switch__side { padding: 0; font-size: clamp(0.8125rem, 4vw, 0.9375rem); }
 }
-@media (min-width: 380px) and (max-width: 460px) { .bar .switch__track { width: 162px; } }
-@media (min-width: 360px) and (max-width: 379px) {
-  .bar:not(.bar--plain) .bar__name { gap: 4px; font-size: 1rem; }
-  .bar .switch__track { width: 148px; }
-}
-@media (max-width: 359px) { .bar:not(.bar--plain) .bar__name { width: 36px; overflow: hidden; } }
 .drawer__shade { position: fixed; z-index: 40; inset: 0; min-height: 100dvh; background: #1d0f08; opacity: calc(0.5 * (1 - var(--drawer-swipe-progress, 0))); transition: opacity 320ms var(--out); }
 .drawer__shade:is([data-starting-style], [data-ending-style]) { opacity: 0; }
 .drawer__shade[data-swiping] { transition-duration: 0ms; }
 .drawer__view { position: fixed; z-index: 41; inset: 0; display: flex; align-items: flex-end; }
-.drawer { width: 100%; max-height: calc(100dvh - 40px); padding-bottom: 60px; margin-bottom: -60px; border-radius: 18px 18px 0 0; background: var(--ground); color: var(--text); transform: translateY(var(--drawer-swipe-movement-y, 0px)); transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1); outline: none; overscroll-behavior: contain; }
+.drawer { position: relative; width: 100%; border-radius: 18px 18px 0 0; background: var(--ground); color: var(--text); transform: translateY(var(--drawer-swipe-movement-y, 0px)); transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1); outline: none; }
+/* its foot, for when it is pulled up; no part of its height, or a slow swipe would have to go well past half to close it */
+.drawer::after { content: ""; position: absolute; top: calc(100% - 1px); right: 0; left: 0; height: 61px; background: inherit; }
 .drawer:is([data-starting-style], [data-ending-style]) { transform: translateY(100%); }
 .drawer[data-ending-style] { transition-duration: calc(var(--drawer-swipe-strength, 1) * 300ms); }
 .drawer[data-swiping] { transition-duration: 0ms; user-select: none; }
 /* on its way out it no longer stands between a finger and the page */
 :is(.drawer__view, .drawer__shade)[data-ending-style] { pointer-events: none; }
-.drawer__in { position: relative; padding: 20px var(--edge) calc(20px + env(safe-area-inset-bottom)); }
+.drawer__in { position: relative; max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; padding: 20px var(--edge) calc(20px + env(safe-area-inset-bottom)); }
 .drawer__close { position: absolute; z-index: 1; top: 14px; right: calc(var(--edge) - 12px); display: grid; place-items: center; width: 48px; height: 48px; }
 .drawer__close .icon { width: 28px; height: 28px; }
 .drawer__nav a { display: flex; align-items: center; min-height: 52px; font-size: 1.625rem; font-weight: 680; letter-spacing: -0.015em; }
 .drawer__nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
 .drawer__end { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 @media (max-height: 500px) { .drawer__nav { display: grid; grid-template-columns: 1fr 1fr; } .drawer__nav a { min-height: 44px; font-size: 1.25rem; } }
-.tour { position: fixed !important; z-index: 30; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); translate: -50% 0; box-shadow: 0 10px 30px -12px rgb(30 12 4 / 0.6); }
+/* the tour's stop button takes a place in the header that nobody needs meanwhile, so it never lies on words */
+.bar[data-touring] .bar__mail { display: none; }
+@media (max-width: 1519px) {
+  .bar__rest { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bar__stop { width: 76px; gap: 2px; padding-inline: 0 2px; } /* as wide as "Email me", so nothing beside it moves */
+}
+@media (max-width: 760px) {
+  .bar[data-touring] :is(.hole, .bar__menu) { visibility: hidden; }
+  .bar__stop { position: absolute; right: var(--edge); width: 96px; gap: 4px; }
+}
 
 /* ---------- narrower ---------- */
 @media (max-width: 1000px) {
@@ -260,6 +279,13 @@
   .certs strong { font-size: 1.0625rem; }
   .contact .title { font-size: clamp(2rem, 9.6vw, 3.2rem); }
 }
+/* a phone: the copy button beside the address as a picture, and the ways to write as wide as each other */
+@media (max-width: 480px) {
+  .contact__mail { gap: 8px 12px; }
+  .contact__copy { width: 44px; min-width: 0; padding: 0; }
+  .contact__copy .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .contact__ways { display: grid; width: max-content; max-width: 100%; }
+}
 @media (hover: none) { .apps__tab .figure { pointer-events: none !important; } .apps__tab .figure * { touch-action: auto; } }
 
 /* without JavaScript there is no button to unfold them, so every app lies open and nothing pretends to be a control */
@@ -269,7 +295,7 @@ html:not(.js) :is([data-stage], #p1 .note, #p3 .note, #p5 .note, #p6 .note) { di
   html:not(.js) .app[hidden] { display: grid !important; }
   @media print { .app[hidden] { display: block !important; } }
 }
-html:not(.js) :is(.apps__toggle, .apps__shelf, .apps__stage, .shrink, .sos, .timer, .ayna__buttons button, .contact__mail button, .contact__place, .bar__menu, .opening__tour, .figure) { display: none; }
+html:not(.js) :is(.quick__short, .apps__toggle, .apps__shelf, .apps__stage, .shrink, .sos, .timer, .ayna__buttons button, .contact__mail button, .contact__place, .bar__menu, .opening__tour, .figure) { display: none; }
 html:not(.js) .bar:not(.bar--plain) { position: absolute; }
 html:not(.js) .small li { grid-template-columns: 1fr; }
 :is([data-flat], html:not(.js)) .sides__pair { margin-top: 36px; }
@@ -297,7 +323,7 @@ html:not(.js) .bar__nav { display: flex; flex-wrap: wrap; }
 
 /* ---------- a page that is not there ---------- */
 .missing { padding: clamp(24px, 7svh, 72px) var(--edge) 32px; }
-.missing .title { max-width: 9em; font-size: clamp(2.6rem, 6vw, 6rem); font-weight: 760; }
+.missing .title { max-width: 9em; font-size: clamp(min(2.6rem, 11.8vw), 6vw, 6rem); font-weight: 760; }
 .missing p { max-width: 24em; margin: 20px 0 24px; font-size: 1.1875rem; text-wrap: pretty; }
 .missing img { position: fixed; z-index: -1; right: 0; bottom: 0; width: min(66vw, 118svh); height: auto; }
 @media (max-width: 760px) { .missing img { width: 108vw; max-width: none; } }
@@ -306,9 +332,10 @@ html:not(.js) .bar__nav { display: flex; flex-wrap: wrap; }
 @media print {
   :root { --ground: #fff !important; --text: #1c120c !important; --text-soft: #4d4038 !important; }
   html, body { background: #fff !important; }
-  :is(.light, .bar, .tour, .skip, .opening__actions, .quick__actions, .words__walk, .apps__toggle, .apps__shelf, .app__demo, .small .figure, .contact__copy, .contact__ways, .contact__place, .foot, .certs a) { display: none !important; }
+  :is(.light, .bar, .skip, .opening__actions, .quick__actions, .words__walk, .apps__toggle, .apps__shelf, .app__demo, .small .figure, .contact__copy, .contact__ways, .contact__place, .foot, .certs a) { display: none !important; }
   :is(.opening, .quick, .contact) { min-height: 0; }
-  :is(.opening, .quick, .apps, .sides, .smaller, .study, .contact, .chapter .chapter__pin) { padding: 0 0 20px; margin: 0; }
+  :is(.opening, .quick, .apps, .sides, .smaller, .study, .contact), :root .chapter.chapter .chapter__pin { padding: 0 0 20px; margin: 0; }
+  :root .chapter.chapter .chapter__tools { margin-top: 8px; }
   .app { display: block; }
   .app { grid-template-columns: 1fr; padding-top: 12px; }
   .small, .sides__pair, .certs { grid-template-columns: 1fr 1fr !important; }
@@ -322,7 +349,7 @@ html:not(.js) .bar__nav { display: flex; flex-wrap: wrap; }
   .chapter__stage { display: none !important; }
   :is(h1, .title, .chapter__title) { font-size: 22pt !important; }
   :is(h2, h3) { break-after: avoid; }
-  :is(li, tr, .app, .quick__facts > div) { break-inside: avoid; }
+  :is(li, tr, .app, .quick__facts > div, .quick__numbers, .chapter, .sides, .smaller, .contact) { break-inside: avoid; }
   body { font-size: 10.5pt; }
   .quick__photo { max-height: 6cm; }
 }
@@ -337,6 +364,8 @@ html:not(.js) .bar__nav { display: flex; flex-wrap: wrap; }
 [data-big] :is(h1, h2, h3) { overflow-wrap: anywhere; }
 /* In the plain layout every section scrolls past under the header. */
 [data-flat] .bar__back { opacity: 1; }
+[data-low] .bar { position: absolute; } /* in a window this low the header scrolls away, or it would take a quarter of it */
+[data-low] .bar__back { opacity: 0; }
 [data-flat] .chapter { scroll-margin-top: 48px; }
 @media (max-width: 760px) {
   [data-big] :is(.quick__facts > div, .quick__numbers a) { display: block; }

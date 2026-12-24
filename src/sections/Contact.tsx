@@ -37,7 +37,7 @@ export function Contact() {
         </a>
         <Button className="contact__copy" variant="outline" onClick={copy}>
           <Icon name={copied === "yes" ? "check" : "copy"} />
-          {copied === "yes" ? "Copied" : "Copy"}
+          <span className="label">{copied === "yes" ? "Copied" : "Copy"}</span>
         </Button>
         <span role="status" className={copied === "no" ? "note" : "sr-only"}>
           {copied === "yes" && "Email address copied"}

@@ -10,6 +10,8 @@ export function Way() {
   const { stand } = useStage();
   const pointed = usePointed("path");
   const go = (k: number) => travelTo(() => restingPlace("path", k), 0.7);
+  // In a small window the places share one spot, and the Tab key brings up the one it has reached.
+  const reach = (el: Element, k: number) => el.matches(":focus-visible") && getComputedStyle(el.closest("li")!).opacity === "0" && go(k);
   return (
     <Chapter name="path" id="education" title={way.title} line={way.line}>
       <ol className="way" style={{ "--places": PLACES } as React.CSSProperties}>
@@ -22,6 +24,7 @@ export function Way() {
                 aria-current={stand === k ? "step" : undefined}
                 data-on={pointed === k || undefined}
                 onClick={() => go(k)}
+                onFocus={(e) => reach(e.currentTarget, k)}
                 onPointerEnter={(e) => e.pointerType === "mouse" && pointAt("path", k)}
                 onPointerLeave={(e) => e.pointerType === "mouse" && pointAt("path", -1)}
               >

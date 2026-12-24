@@ -13,14 +13,18 @@ requestAnimationFrame(() => {
   startViewing();
 });
 
-// Paper gets the plain layout, and the screen gets its own back afterwards.
+// Paper gets the plain layout, and the screen gets its own and the reader's place back afterwards.
 const page = document.documentElement;
 let lent = false;
+let at: number | null = null;
 addEventListener("beforeprint", () => {
+  at ??= scrollY; // the page is much shorter on paper, and that moves it
   lent ||= !page.hasAttribute("data-flat");
   page.dataset.flat = "";
 });
 addEventListener("afterprint", () => {
   if (lent) page.removeAttribute("data-flat");
+  if (at !== null) scrollTo({ top: at, behavior: "instant" });
   lent = false;
+  at = null;
 });

@@ -1,6 +1,6 @@
 import { BoxGeometry, Matrix4 } from "three";
 import { describe, expect, it } from "vitest";
-import { GAP } from "./layouts";
+import { archTilt, archY, GAP } from "./layouts";
 import { createPeople } from "./people";
 
 describe("the people at the gap", () => {
@@ -24,8 +24,25 @@ describe("the people at the gap", () => {
       /** and the two in front, business first: across and along */
       two: () => (people.write(1, 0), [at(first), at(first + each)]),
       mood: () => people.look().mood,
+      /** the bodies of the others: across, up from the ground and along */
+      bodies: () => (people.write(1, 0), Array.from({ length: crowd }, (_, i) => (people.mesh.getMatrixAt(i * 3, m), [m.elements[12], m.elements[13] - 0.36, m.elements[14]]))),
     };
   };
+
+  it("climb on and off where the bridge stands on the ground, never through the air", () => {
+    const { pass, bodies, close, sign } = start();
+    let climbs = 0;
+    for (let i = 0; i < 240; i++) {
+      if (i === 40) close(), sign();
+      pass(0.25);
+      for (const [x, y, z] of bodies()) {
+        if (Math.abs(x) < 1.62 || y < 0.25) continue; // on the bridge, or on the ground
+        climbs++;
+        expect(archY(z) - 0.5 / Math.cos(archTilt(z))).toBeLessThan(0.3); // a stone to climb from the ground up
+      }
+    }
+    expect(climbs).toBeGreaterThan(20);
+  });
 
   it("never step into it while the last block is missing", () => {
     const { pass, where, two, mood } = start();

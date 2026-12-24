@@ -1,8 +1,15 @@
 import { Icon } from "@/components/Icon";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { quick, site } from "@/content/site";
 import type { Both } from "@/content/types";
+import { fetchShow, setView } from "@/facts/view";
 import { Say } from "@/translator/Say";
+
+/** The header has no room on a phone to say what its black hole does, so this does. The press moves on to that button, which brings it all back. */
+const onlyFacts = () => {
+  document.querySelector<HTMLElement>(".hole")?.focus({ preventScroll: true });
+  setView("facts");
+};
 
 const Text = ({ of }: { of: Both | string }) => (typeof of === "string" ? of : <Say text={of} />);
 
@@ -47,7 +54,7 @@ export function Quick() {
             </li>
           ))}
         </ul>
-        <div className="quick__actions">
+        <div className="quick__actions actions">
           <a className={buttonVariants({ size: "lg" })} href={`mailto:${site.email}`}>
             <Icon name="mail" />
             Email me
@@ -62,6 +69,9 @@ export function Quick() {
             LinkedIn
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
+          <Button className="quick__short" size="lg" variant="link" onPointerDown={fetchShow} onFocus={fetchShow} onClick={onlyFacts}>
+            Just the facts
+          </Button>
         </div>
       </div>
       <div className="quick__stage" data-stage aria-hidden="true" />
