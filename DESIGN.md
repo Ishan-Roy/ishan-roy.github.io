@@ -103,7 +103,7 @@ Both languages always take up space, so flipping never moves what is below. Keep
 No interface shadows. Depth comes from the model: its blocks are lit and cast one shadow on the page colour.
 
 ## Shapes
-Small, sturdy corners (8px, and 12px round the switch), echoing the softened edges of the blocks.
+Small, sturdy corners (8px, and 12px round the switch), echoing the softened edges of the blocks. The one exception is the skills bar, where skills and search are pills, because there the search is a tube and the skills come out of it.
 
 ## Components
 ### Buttons
@@ -121,6 +121,15 @@ Between chapters it goes in turn: the old words leave, the blocks travel, the ne
 The order is about, experience, skills, projects, then the way here, certificates and contact. Projects run from the three big ones to the smaller ones and end with the apps. The facts page follows the same order for experience, skills and projects.
 
 A chapter title names something Ishan can do, never what the project was called or what was in it. The project is the proof: role, one short paragraph, then one line of skills. Details only insiders would know, such as the names of a client's domains, stay out. The internship shows its three steps as a list, with the one the blocks have come to in bold.
+
+### The skills bar
+Six skills stand at the top of "What I can do for you", the same for both readers, with a search on the right for everything else the site names. Pressing a skill says where it can be seen at work. A skill the page shows no work for says so by offering an answer by email.
+
+Pressing the search by hand opens the list with a show: one of the two people from the bridge, now much larger, runs in from the right, takes hold of the search like a tube and squeezes three times. The other skills flow out as beads in its colour and become pills on the way to their place. Then he rests his hands on the search until it is closed, and closing sends the skills back in. The second time it goes almost twice as fast. The words flow round him, so nothing is ever written on him.
+
+Nobody waits for him. The cursor is in the field from the first moment, typing puts every skill in place at once, and every part of the show can turn round halfway. From the keyboard, without 3D, with reduced motion or when motion is paused, the list simply opens. In windows up to 900px wide the skills come out without him.
+
+The list and its proof are in `src/content/skills.ts`, the show in `src/motion/squeeze.ts`. He is drawn by `src/scene/giant.ts` with a light and a piece of ground of his own, before the blocks, so he changes nothing about the model.
 
 ### The wall
 One wall, two questions: WHY in pale blue and sand on the business side, HOW in pale coffee blocks on the IT side. Its board is always blue and its frame always coffee, and each side stands on a foot in the other colour, so the letters stand out from either side. A button walks round to the other side. The table beside it puts the reader's own words first, so its columns change places.
@@ -170,7 +179,7 @@ An address that does not exist shows the bridge with its last block missing, and
 Without 3D the sections become plain text at their natural height, and controls that need the model go. Readers who set much larger text in their browser get that same plain layout, with the links moved into the menu. Without JavaScript both languages are shown one under the other, a text that is the same in both only once, and all six apps are open. Paper gets the plain layout in dark ink on white, without controls, and with the apps section only if the reader had opened it. From the facts view, paper gets the facts. Without 3D, with reduced motion or when motion is paused, the facts button swaps the views directly.
 
 ## Motion
-Only position, scale and opacity move. Feedback on a press takes 140 to 160ms, things that appear 220 to 320ms, the menu 380ms in and 300ms out. Curves: cubic-bezier(0.23, 1, 0.32, 1) for arriving, cubic-bezier(0.77, 0, 0.175, 1) for travelling. A button keeps its width when its words change.
+Only position, scale and opacity move, and the outline of the search while it is being squeezed. Feedback on a press takes 140 to 160ms, things that appear 220 to 320ms, the menu 380ms in and 300ms out. Curves: cubic-bezier(0.23, 1, 0.32, 1) for arriving, cubic-bezier(0.77, 0, 0.175, 1) for travelling. A button keeps its width when its words change.
 
 ## Do's and Don'ts
 ### Do:

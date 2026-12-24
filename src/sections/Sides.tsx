@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { sides } from "@/content/site";
 import { Say } from "@/translator/Say";
+import { SkillBar } from "./SkillBar";
 
 function Side({ side, name }: { side: typeof sides.forBusiness | typeof sides.forIt; name: "business" | "it" }) {
   return (
@@ -38,6 +39,7 @@ export function Sides() {
       <h2 id="build-title" className="title">
         <Say text={sides.title} />
       </h2>
+      <SkillBar />
       <div className="sides__stage" data-stage aria-hidden="true" />
       <div className="sides__pair">
         <Side side={sides.forBusiness} name="business" />

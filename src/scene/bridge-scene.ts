@@ -25,6 +25,8 @@ import {
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { fit as funnel, sink, smooth, type Mouth } from "@/facts/flow";
 import { alikeCentre, alikeOf, AT, bridge, COUNT, COUNTS, domainCentre, domainOf, KEYSTONE, KEYSTONE_SLOT, KEYSTONE_WAIT, lateOrders, letterOf, path, pileOf, placeCentre, placeOf, PLACES, PRODUCTS, records, rng, round, STEPS, story, tones, type Spot, type StepName } from "./layouts";
+import { createGiant } from "./giant";
+import type { Pose } from "./grip";
 import { createMark } from "./mark";
 import { createPeople } from "./people";
 
@@ -64,6 +66,10 @@ export interface BridgeScene {
   setView(view: View): void;
   point(step: StepName, index: number): void;
   arrange(choice: { piles?: number; stand?: number }): void;
+  /** What the giant at the search is doing. null: he is not here. */
+  giant(pose: Pose | null): void;
+  /** whether he can be seen, so that the picture has to stay on */
+  helps(): boolean;
   /** Bends everything towards the hole: 0 not at all, 1 all of it is in. The model itself carries on as it was. */
   pull(p: number, mouth: Mouth | null): void;
   /** Throws every block out of the hole, glowing, to land where it belongs. */
@@ -111,7 +117,8 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
   sc.right = sc.top = 20;
   sc.far = 90;
   const sky = new HemisphereLight(0xffffff, 0xffffff, 1.25);
-  scene.add(sun, sun.target, new AmbientLight(0xffffff, 0.5), sky);
+  const soft = new AmbientLight(0xffffff, 0.5);
+  scene.add(sun, sun.target, soft, sky);
   // Clear morning over blue, late sun over coffee. [business, IT]
   const SUN = [new Color("#eef4ff"), new Color("#ffeedb")];
   const ABOVE = [new Color("#b9d0ff"), new Color("#d3e0ff")];
@@ -171,6 +178,8 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
   const mark = createMark(mesh.material, geometry, KEYSTONE);
   const people = createPeople(geometry, opts.still);
   scene.add(people.mesh);
+  const giant = createGiant(geometry, { sun, sky, soft, shade: ground.material });
+  let helper: Pose | null = null;
 
   const rand = rng(31);
   const tint = new Color();
@@ -849,13 +858,21 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
     const living = erupting > 0 || pulled.p > 0 || (!still && (view.step < 0.95 || view.step > AT.end - 0.95));
     if (dirty || living || swing > 0.0005) frame();
     dirty = false;
+    giant.write(erupting > 0.8 ? null : helper, camera, canvas.clientWidth, canvas.clientHeight, FAR);
     if (!still) mark.uSigned.value = finished() ? Math.min(READ, mark.uSigned.value + dt / 0.75) : Math.max(0, Math.min(SIGNED, mark.uSigned.value) - dt * 5);
     mark.uHeat.value = 0;
     cool();
     if (erupting > 0 && (erupting -= dt) <= 0) people.cheer();
     suck(mesh, true);
     if (people.mesh.visible) suck(people.mesh, false);
+    if (giant.mesh.visible) {
+      suck(giant.mesh, false);
+      renderer.render(giant.world, camera);
+      renderer.clearDepth(); // the blocks are always in front of him
+      renderer.autoClear = false;
+    }
     renderer.render(scene, camera);
+    renderer.autoClear = true;
     opts.onDraw(view.step, project);
     if (visible && (energy > 0.4 || held >= 0 || turning || living || swing > 0.002 || debt > 0.02)) raf = requestAnimationFrame(tick);
   }
@@ -910,6 +927,15 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
       if (walks && !still && near() === AT.path) vel[KEYSTONE * 3 + 1] += 13; // it hops over
       wake();
     },
+    giant(pose) {
+      helper = pose;
+      dirty = true;
+      wake();
+    },
+    helps() {
+      const box = helper?.pill.getBoundingClientRect();
+      return !!box?.width && box.bottom > -box.height * 2 && box.top < canvas.clientHeight + box.height * 3;
+    },
     pull(p, mouth) {
       Object.assign(pulled, { p, mouth });
       wake();
@@ -927,6 +953,7 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
       canvas.removeEventListener("pointercancel", onCancel);
       canvas.removeEventListener("touchstart", onTouch);
       people.dispose();
+      giant.dispose();
       geometry.dispose();
       mark.dispose();
       mesh.material.dispose();

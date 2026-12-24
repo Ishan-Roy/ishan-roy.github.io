@@ -64,8 +64,9 @@ export function startViewing() {
   listeners.forEach((l) => l());
 }
 
-const subscribe = (l: () => void) => {
+/** Called at the choice itself, while the page still shows what it showed. */
+export const onView = (l: () => void) => {
   listeners.add(l);
   return () => void listeners.delete(l);
 };
-export const useView = () => useSyncExternalStore(subscribe, () => view, (): View => "full");
+export const useView = () => useSyncExternalStore(onView, () => view, (): View => "full");

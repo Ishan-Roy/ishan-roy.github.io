@@ -45,8 +45,9 @@ export function BridgeCanvas() {
       if (now.stand !== getStage().stand) arrange({ stand: now.stand });
       if (now.joined !== getStage().joined) tell({ joined: now.joined });
       stage.scene?.setView(now);
-      stage.scene?.setVisible(!document.hidden && now.seen);
-      el.style.visibility = now.seen ? "" : "hidden"; // asleep, so its last picture must not stay behind the text
+      const seen = now.seen || !!stage.scene?.helps();
+      stage.scene?.setVisible(!document.hidden && seen);
+      el.style.visibility = seen ? "" : "hidden"; // asleep, so its last picture must not stay behind the text
     };
     const sizes = new ResizeObserver(look);
     sizes.observe(main);
