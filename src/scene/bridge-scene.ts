@@ -26,7 +26,7 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 import { fit as funnel, sink, smooth, type Mouth } from "@/facts/flow";
 import { alikeCentre, alikeOf, AT, bridge, COUNT, COUNTS, domainCentre, domainOf, KEYSTONE, KEYSTONE_SLOT, KEYSTONE_WAIT, lateOrders, letterOf, path, pileOf, placeCentre, placeOf, PLACES, PRODUCTS, records, rng, round, STEPS, story, tones, type Spot, type StepName } from "./layouts";
 import { createGiant } from "./giant";
-import type { Pose } from "./grip";
+import type { Paste, Pose } from "./grip";
 import { createMark } from "./mark";
 import { createPeople } from "./people";
 
@@ -66,8 +66,10 @@ export interface BridgeScene {
   setView(view: View): void;
   point(step: StepName, index: number): void;
   arrange(choice: { piles?: number; stand?: number }): void;
-  /** What the giant at the search is doing. null: he is not here. */
-  giant(pose: Pose | null): void;
+  /** What the giant at the search is doing, and what he has squeezed out of it. null: nothing. */
+  giant(pose: Pose | null, paste?: Paste | null): void;
+  /** Someone is about to press the search: draws him once without showing him, so that his first step is as smooth. */
+  expect(): void;
   /** whether he can be seen, so that the picture has to stay on */
   helps(): boolean;
   /** Bends everything towards the hole: 0 not at all, 1 all of it is in. The model itself carries on as it was. */
@@ -180,6 +182,8 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
   scene.add(people.mesh);
   const giant = createGiant(geometry, { sun, sky, soft, shade: ground.material });
   let helper: Pose | null = null;
+  let paste: Paste | null = null;
+  let expected = false;
 
   const rand = rng(31);
   const tint = new Color();
@@ -858,15 +862,15 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
     const living = erupting > 0 || pulled.p > 0 || (!still && (view.step < 0.95 || view.step > AT.end - 0.95));
     if (dirty || living || swing > 0.0005) frame();
     dirty = false;
-    giant.write(erupting > 0.8 ? null : helper, camera, canvas.clientWidth, canvas.clientHeight, FAR);
+    const helped = erupting <= 0.8 && giant.write(helper, paste, camera, canvas.clientWidth, canvas.clientHeight, FAR, side);
     if (!still) mark.uSigned.value = finished() ? Math.min(READ, mark.uSigned.value + dt / 0.75) : Math.max(0, Math.min(SIGNED, mark.uSigned.value) - dt * 5);
     mark.uHeat.value = 0;
     cool();
     if (erupting > 0 && (erupting -= dt) <= 0) people.cheer();
     suck(mesh, true);
     if (people.mesh.visible) suck(people.mesh, false);
-    if (giant.mesh.visible) {
-      suck(giant.mesh, false);
+    if (helped) {
+      for (const mesh of giant.meshes) if (mesh.visible) suck(mesh, false);
       renderer.render(giant.world, camera);
       renderer.clearDepth(); // the blocks are always in front of him
       renderer.autoClear = false;
@@ -927,13 +931,24 @@ export function createBridgeScene(canvas: HTMLCanvasElement, opts: Options): Bri
       if (walks && !still && near() === AT.path) vel[KEYSTONE * 3 + 1] += 13; // it hops over
       wake();
     },
-    giant(pose) {
+    giant(pose, goo = null) {
       helper = pose;
+      paste = goo;
       dirty = true;
       wake();
     },
+    expect() {
+      if (expected || helper || paste) return;
+      expected = true;
+      const parts = [...giant.meshes, ...giant.world.getObjectsByProperty("type", "Mesh")];
+      const shown = parts.map((part) => part.visible);
+      parts.forEach((part) => (part.visible = true));
+      renderer.render(giant.world, camera);
+      parts.forEach((part, n) => (part.visible = shown[n]));
+      renderer.render(scene, camera);
+    },
     helps() {
-      const box = helper?.pill.getBoundingClientRect();
+      const box = (helper ?? paste)?.pill.getBoundingClientRect();
       return !!box?.width && box.bottom > -box.height * 2 && box.top < canvas.clientHeight + box.height * 3;
     },
     pull(p, mouth) {

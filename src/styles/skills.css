@@ -12,7 +12,8 @@
 .finder__search label { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 20px; border-radius: 26px; isolation: isolate; color: var(--ground); cursor: text; outline: 3px solid transparent; outline-offset: 3px; transition: outline-color 150ms; }
 .finder:not([data-moving]) .finder__search label:has(:focus-visible) { outline-color: var(--text); }
 .finder__search input { flex: 1; min-width: 0; height: 100%; background: none; color: inherit; font-size: min(1.0625rem, 6.4vw); font-weight: 560; outline: none; appearance: none; }
-.finder__search input::placeholder { color: inherit; opacity: 1; }
+.finder__search input::placeholder { color: inherit; opacity: var(--print, 1); }
+.finder__search label > .icon { opacity: var(--print, 1); }
 .finder__search input::-webkit-search-cancel-button { display: none; }
 .finder[data-phase="open"] .finder__search label { padding-right: 52px; }
 .finder__close { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 22px; color: var(--ground); transition: transform 150ms var(--out); }
@@ -27,8 +28,8 @@
 /* Set like words in a line, so they can flow round the feet of whoever stands at the search. */
 .finder__rest li { position: relative; display: inline-block; margin: 0 8px 8px 0; vertical-align: top; }
 .finder__rest ul::before { content: ""; float: right; width: calc(var(--search) / 2 + 68px); height: var(--feet, 0px); }
-/* fresh out of the tube a skill is a bead of what is in there */
-.finder[data-moving] .finder__rest li::after { content: ""; position: absolute; inset: 0; border-radius: 22px; background: var(--text); opacity: var(--wet, 0); pointer-events: none; }
+/* fresh out of the tube a skill is still as wet as what is in there */
+.finder[data-moving] .finder__rest .finder__pill { background: color-mix(in srgb, var(--text) calc(var(--wet, 0) * 100%), transparent); color: color-mix(in srgb, var(--ground) clamp(0%, calc(var(--wet, 0) * 600% - 270%), 100%), var(--text)); transition: none; }
 
 @media (max-width: 900px) {
   .finder { --search: 100%; margin-top: 16px; }

@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import { others, search, skills, top, type Skill } from "@/content/skills";
 import { getView, leave, onLand, onlyFacts, onView, placeOf, useView } from "@/facts/view";
 import { isStill, onMotionChange } from "@/motion/motion";
+import { stage } from "@/scene/stage";
 import { clear, finish, isMoving, refit, settle, shakeHead, squeezeOut, takeBack, topBelow } from "@/motion/squeeze";
 
 const ask = (about: string) => `mailto:${site.email}?subject=${encodeURIComponent(about)}`;
@@ -135,7 +136,7 @@ export function SkillBar() {
         <ul className="finder__top" aria-label="My top skills">
           {top.map(pill)}
         </ul>
-        <div className="finder__search">
+        <div className="finder__search" onPointerEnter={(e) => e.pointerType === "mouse" && stage.scene?.expect()}>
           <label onClick={(e) => openUp(e.detail > 0)}>
             <span className="finder__tube" aria-hidden="true" />
             <Icon name="search" />
